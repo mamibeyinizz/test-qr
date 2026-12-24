@@ -1727,6 +1727,8 @@ ayarlar yanlış kayda bağlı kalırdı; bu araç kimlikleri yeni siteye göre 
 - **Paket Sipariş** (`qrms_paket_siparis`) ayarlar grubundadır; içe aktarırken modülün temizleme kuralından geçer,
   rapor nedenini ve numarayı bildirir. Paket başka bir siteden alındıysa modül **kapalı** aktarılır, paketteki
   numara alınmaz (hedefte kayıtlı numara korunur). Aynı siteye geri yüklemede paketteki değer geçerlidir.
+- **Telefon/WhatsApp numaraları:** paket başka bir siteden alındıysa rapor, yazılan her numarayı ve düzeltileceği
+  ekranı listeler; numaralar silinmez. Chatbot'un WhatsApp düğmesi ayarları (`qmo_wa_*`) pakette yoktur, elle girilir.
 - **İletişim bilgileri** (`qrms_iletisim_options`) ayarlar grubundadır; içe aktarırken ayar ekranının temizleme
   kurallarından geçer. Pakette yoksa sitedeki bilgi değişmez.
 - **Kimlik eşleme:** `_thumbnail_id`, `_qmo_banner_gorsel_id`, `_qrmgm_attachment_id`; ayarlarda

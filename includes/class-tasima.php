@@ -1589,6 +1589,62 @@ class QRMS_Tasima {
 	}
 
 	/**
+	 * Başka siteden yazılan ayardaki telefon/WhatsApp numaralarını rapor satırlarına çevirir.
+	 *
+	 * Numaralar silinmez; yalnız nereden düzeltileceği söylenir.
+	 *
+	 * @param string $ad    Ayar adı.
+	 * @param mixed  $deger Yazılan değer.
+	 * @return string[]
+	 */
+	private static function numara_uyarilari( $ad, $deger ) {
+		if ( ! is_array( $deger ) ) {
+			return array();
+		}
+
+		$sosyal  = isset( $deger['social_media']['whatsapp'] ) ? $deger['social_media']['whatsapp'] : '';
+		$alanlar = array();
+		switch ( $ad ) {
+			case 'qrms_iletisim_options':
+				$ekran     = __( 'Header & Footer → İletişim Sayfası', 'qrms' );
+				$alanlar[] = array( __( 'Telefon', 'qrms' ), isset( $deger['phone'] ) ? $deger['phone'] : '', $ekran );
+				$alanlar[] = array( __( 'WhatsApp', 'qrms' ), isset( $deger['whatsapp'] ) ? $deger['whatsapp'] : '', $ekran );
+				break;
+			case 'hfb_header_options':
+				$ekran     = __( 'Header & Footer → Header', 'qrms' );
+				$alanlar[] = array( __( 'Arama düğmesi telefonu', 'qrms' ), isset( $deger['cta_phone'] ) ? $deger['cta_phone'] : '', $ekran );
+				$alanlar[] = array( __( 'Sosyal medya WhatsApp', 'qrms' ), $sosyal, $ekran );
+				break;
+			case 'hfb_footer_options':
+				$ekran     = __( 'Header & Footer → Footer', 'qrms' );
+				$alanlar[] = array( __( 'Telefon', 'qrms' ), isset( $deger['phone'] ) ? $deger['phone'] : '', $ekran );
+				$alanlar[] = array( __( 'Sosyal medya WhatsApp', 'qrms' ), $sosyal, $ekran );
+				break;
+			case 'splash_screen_options':
+				$linkler = isset( $deger['button_links'] ) && is_array( $deger['button_links'] ) ? $deger['button_links'] : array();
+				foreach ( $linkler as $buton => $link ) {
+					if ( is_string( $link ) && preg_match( '#^(tel:|whatsapp:|https?://(wa\.me|api\.whatsapp\.com)/)#i', $link ) ) {
+						/* translators: %d: button number */
+						$alanlar[] = array( sprintf( __( 'Buton %d bağlantısı', 'qrms' ), (int) str_replace( 'btn', '', $buton ) ), $link, __( 'Açılış Ekranı → Butonlar & Bağlantılar', 'qrms' ) );
+					}
+				}
+				$alanlar[] = array( __( 'Sosyal medya WhatsApp', 'qrms' ), $sosyal, __( 'Açılış Ekranı → Sosyal Medya Bağlantısı', 'qrms' ) );
+				break;
+		}
+
+		$satirlar = array();
+		foreach ( $alanlar as $alan ) {
+			list( $etiket, $numara, $ekran ) = $alan;
+			if ( is_scalar( $numara ) && '' !== trim( (string) $numara ) ) {
+				/* translators: 1: field, 2: number, 3: admin screen */
+				$satirlar[] = sprintf( __( 'Başka sitenin numarası yazıldı. %1$s: %2$s. Düzeltin: %3$s.', 'qrms' ), $etiket, $numara, $ekran );
+			}
+		}
+
+		return $satirlar;
+	}
+
+	/**
 	 * Paketteki Paket Sipariş ayarını modülün temizleme kuralından geçirir.
 	 *
 	 * Paket başka bir siteden geliyorsa modül kapalı aktarılır ve paketteki numara
@@ -1757,6 +1813,7 @@ class QRMS_Tasima {
 			'show_on_front' => get_option( 'show_on_front' ),
 			'page_on_front' => (int) get_option( 'page_on_front' ),
 		);
+		$ayni_site = untrailingslashit( $kaynak['home'] ) === $hedef;
 		foreach ( (array) $d['paket']['secenekler'] as $ad => $deger ) {
 			if ( ! self::secenek_izinli( $ad ) ) {
 				continue; // Paket elle değiştirilmiş olsa bile izin listesi dışı yazılmaz.
@@ -1771,8 +1828,7 @@ class QRMS_Tasima {
 				}
 			}
 			if ( 'qrms_paket_siparis' === $ad ) {
-				$ayni_site = untrailingslashit( $kaynak['home'] ) === $hedef;
-				$deger     = self::paket_siparis_temizle( $deger, $ayni_site );
+				$deger = self::paket_siparis_temizle( $deger, $ayni_site );
 				if ( null === $deger ) {
 					continue; // Bozuk değer mevcut ayarı silmesin.
 				}
@@ -1783,6 +1839,12 @@ class QRMS_Tasima {
 			}
 			update_option( $ad, $deger );
 			$yazilan++;
+			if ( ! $ayni_site ) {
+				$d['uyarilar'] = array_merge( $d['uyarilar'], self::numara_uyarilari( $ad, $deger ) );
+			}
+		}
+		if ( ! $ayni_site && $d['paket']['secenekler'] ) {
+			$d['uyarilar'][] = __( 'Chatbot’un WhatsApp düğmesi ayarları pakette taşınmaz, elle girilmeli: QR Chatbot → Görünürlük → WhatsApp Sohbeti.', 'qrms' );
 		}
 		$d['sayac']['secenek'] = $yazilan;
 

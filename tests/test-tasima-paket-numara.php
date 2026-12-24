@@ -20,3 +20,17 @@ qrms_test(
 		qrms_assert_same( null, $temizle->invoke( null, 'metin', false ), 'bozuk değer yazılmaz' );
 	}
 );
+
+qrms_test(
+	'taşıma: yazılan numara ekranıyla listelenir; boş alan ve numara olmayan bağlantı listelenmez',
+	function () {
+		$liste = new ReflectionMethod( 'QRMS_Tasima', 'numara_uyarilari' );
+		$liste->setAccessible( true );
+
+		$r = $liste->invoke( null, 'splash_screen_options', array( 'button_links' => array( 'btn1' => 'https://ornek.test', 'btn2' => 'tel:+905551112233' ), 'social_media' => array( 'whatsapp' => '' ) ) );
+		qrms_assert_same( 1, count( $r ), 'yalnız tel bağlantısı' );
+		qrms_assert_contains( 'Butonlar & Bağlantılar', $r[0], 'ekran' );
+		qrms_assert_same( array(), $liste->invoke( null, 'hfb_header_options', 'metin' ), 'bozuk değer' );
+		qrms_assert_same( array(), $liste->invoke( null, 'blogname', array( 'phone' => '1' ) ), 'ilgisiz ayar' );
+	}
+);

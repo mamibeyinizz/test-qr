@@ -291,7 +291,7 @@ qrms_test(
 
 		$d = qrms_tasima_calistir( array(), array( 'blogname' => 'Yeni ad' ) );
 		qrms_assert_same( $mevcut, get_option( $ad ), 'eski paket' );
-		qrms_assert_same( array(), $d['uyarilar'], 'ayar gelmediyse hatırlatma yok' );
+		qrms_assert_false( false !== strpos( implode( ' ', $d['uyarilar'] ), 'Paket Sipariş' ), 'ayar gelmediyse Paket Sipariş hatırlatması yok' );
 		qrms_tasima_calistir( array(), array( $ad => 'bozuk' ) );
 		qrms_assert_same( $mevcut, get_option( $ad ), 'bozuk değer' );
 
@@ -331,5 +331,41 @@ qrms_test(
 		$y = get_option( $ad );
 		qrms_assert_same( array( '905321111111', true ), array( $y['wa_numara'], $y['enabled'] ), 'aynı site: paketteki değer' );
 		unset( $GLOBALS['qrms_test']['options'][ $ad ] );
+	}
+);
+
+qrms_test(
+	'numaralar: başka siteden gelen pakette her numara ekranıyla listelenir, silinmez',
+	function () {
+		$paket = array(
+			'qrms_iletisim_options' => array( 'phone' => '0212 111 00 01', 'whatsapp' => '0532 111 00 02' ),
+			'hfb_header_options'    => array( 'cta_phone' => '0212 111 00 03', 'social_media' => array( 'whatsapp' => 'https://wa.me/905321110004' ) ),
+			'hfb_footer_options'    => array( 'phone' => '0212 111 00 05', 'social_media' => array( 'whatsapp' => '' ) ),
+			'splash_screen_options' => array(
+				'button_links' => array( 'btn1' => 'https://ornek.test/menu', 'btn2' => 'tel:+905321110006' ),
+				'social_media' => array( 'whatsapp' => 'https://wa.me/905321110007', 'instagram' => 'https://instagram.com/x' ),
+			),
+		);
+
+		qrms_tasima_hazirla();
+		$d     = qrms_tasima_calistir( array(), $paket );
+		$rapor = implode( "\n", $d['uyarilar'] );
+		foreach ( array( '00 01', '00 02', '00 03', '1110004', '00 05', '1110006', '1110007' ) as $n ) {
+			qrms_assert_contains( $n, $rapor, "listelenir: $n" );
+		}
+		qrms_assert_same( 8, count( $d['uyarilar'] ), '7 numara + chatbot satırı; boş alan ve numara olmayan bağlantı yok' );
+		foreach ( array( 'İletişim Sayfası', 'Header & Footer → Header', 'Header & Footer → Footer', 'Butonlar & Bağlantılar', 'Sosyal Medya Bağlantısı', 'elle girilmeli' ) as $ekran ) {
+			qrms_assert_contains( $ekran, $rapor, "ekran: $ekran" );
+		}
+		qrms_assert_same( '0212 111 00 05', get_option( 'hfb_footer_options' )['phone'], 'numara silinmez' );
+		qrms_assert_same( 'tel:+905321110006', get_option( 'splash_screen_options' )['button_links']['btn2'], 'bağlantı silinmez' );
+
+		qrms_tasima_hazirla();
+		$d = qrms_tasima_calistir( array(), $paket, untrailingslashit( home_url() ) );
+		qrms_assert_same( array(), $d['uyarilar'], 'aynı site: liste yok' );
+
+		foreach ( array_keys( $paket ) as $ad ) {
+			unset( $GLOBALS['qrms_test']['options'][ $ad ] );
+		}
 	}
 );
