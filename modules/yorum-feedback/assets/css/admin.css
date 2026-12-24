@@ -1,0 +1,1926 @@
+/**
+ * Yorum & Feedback — yönetim ekranlarının stilleri.
+ *
+ * v4.2.1'e kadar bu kuralların tamamı includes/admin/menu.php içinden
+ * wp_add_inline_style() ile basılıyordu. Suite'e taşınırken gerçek bir dosyaya
+ * alındı: restoran-menu modülündeki desenin aynısı (assets/css/admin-ui.css),
+ * böylece kurallar tarayıcıda önbelleklenebiliyor ve mobil davranış tek yerden
+ * yönetilebiliyor.
+ *
+ * Kapsam: `.qrm-pro-wrap` sınıfını taşıyan ekranlar — Tüm Yorumlar,
+ * Ayarlar & Puanlama, Google & Ödül Sistemi. Formlar ekranı kendi
+ * `qrm-cf-*` stillerini kullanır. Hub ekranı suite'in ortak `.qrms-hub-*` bileşenini
+ * kullanır (assets/css/admin.css). "Formlar" ekranlarının kendi `qrm-cf-*` stilleri
+ * kaynağındaki satır içi bloklarda durur; oradaki mobil kuralları da aynı
+ * bloklarda, ezmek istedikleri kuralın yanında tutulur.
+ */
+
+/* --------------------------------------------------------------------------
+ * 1. Ortak yerleşim
+ * ------------------------------------------------------------------------ */
+
+.qrm-pro-wrap {
+	margin-top: 20px;
+	max-width: 1200px;
+}
+
+.qrm-pro-wrap .qrm-lead {
+	color: #646970;
+	font-size: 13px;
+	margin: 4px 0 20px;
+	max-width: 70ch;
+}
+
+.qrm-card {
+	background: #fff;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 );
+	margin-bottom: 20px;
+	padding: 20px;
+}
+
+.qrm-card > h3:first-child {
+	margin-top: 0;
+}
+
+.qrm-card-row {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 20px;
+}
+
+.qrm-card-row > .qrm-card {
+	flex: 1 1 320px;
+}
+
+/* --------------------------------------------------------------------------
+ * 2. İstatistik kutuları (Ödül kodları)
+ * ------------------------------------------------------------------------ */
+
+.qrm-insight-grid {
+	display: grid;
+	gap: 20px;
+	grid-template-columns: repeat( auto-fit, minmax( 250px, 1fr ) );
+	margin-bottom: 20px;
+}
+
+.qrm-stat-box {
+	background: #fff;
+	border-left: 4px solid #3b82f6;
+	border-radius: 8px;
+	box-shadow: 0 1px 3px rgba( 0, 0, 0, 0.1 );
+	padding: 20px;
+}
+
+.qrm-stat-box h3 {
+	color: #6b7280;
+	font-size: 14px;
+	margin: 0 0 10px;
+}
+
+.qrm-stat-box .value {
+	color: #111827;
+	font-size: 24px;
+	font-weight: bold;
+	line-height: 1.15;
+}
+
+.qrm-stat-box .value a {
+	text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+ * 3. Rozetler ve durum etiketleri
+ * ------------------------------------------------------------------------ */
+
+.qrm-google-pill {
+	background: #e8f0fe;
+	border-radius: 20px;
+	color: #1a73e8;
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 700;
+	margin-left: 6px;
+	padding: 2px 7px;
+	vertical-align: middle;
+}
+
+.qrm-source-pill {
+	background: #f3e8ff;
+	color: #7e22ce;
+}
+
+.qrm-code-pill {
+	background: #f3f4f6;
+	border: 1px dashed #9ca3af;
+	border-radius: 6px;
+	display: inline-block;
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-weight: 700;
+	letter-spacing: 1px;
+	padding: 3px 9px;
+}
+
+.qrm-status-active {
+	color: #166534;
+	font-weight: 700;
+}
+
+.qrm-status-used {
+	color: #6b7280;
+	font-weight: 700;
+}
+
+.qrm-status-revoked {
+	color: #b91c1c;
+	font-weight: 700;
+}
+
+.qrm-status-expired {
+	color: #b45309;
+	font-weight: 700;
+}
+
+.qrm-status-approved {
+	color: #166534;
+	font-weight: 700;
+}
+
+.qrm-status-pending {
+	color: #b45309;
+	font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+ * 3b. Yorum iş akışı (Tüm Yorumlar)
+ * ------------------------------------------------------------------------ */
+
+.qrm-wf-cell {
+	vertical-align: top;
+}
+
+.qrm-wf-controls {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	max-width: 190px;
+}
+
+.qrm-cf-row-note {
+	display: block;
+	max-width: 190px;
+	font-size: 12px;
+	font-style: italic;
+	color: #787c82;
+}
+
+.qrm-wf-controls select {
+	font-size: 12px;
+	max-width: 100%;
+	width: 100%;
+}
+
+.qrm-wf-note-toggle {
+	align-self: flex-start;
+	position: relative;
+}
+
+.qrm-wf-note-toggle.has-note,
+.qrm-wf-note-toggle.is-open {
+	border-color: #2271b1;
+	color: #2271b1;
+}
+
+.qrm-wf-note-dot {
+	background: #2271b1;
+	border-radius: 50%;
+	display: inline-block;
+	height: 6px;
+	margin-left: 4px;
+	vertical-align: middle;
+	width: 6px;
+}
+
+.qrm-wf-save-status {
+	color: #646970;
+	display: block;
+	font-size: 11px;
+	margin-top: 4px;
+	min-height: 14px;
+}
+
+.qrm-wf-save-saving {
+	color: #646970;
+}
+
+.qrm-wf-save-ok {
+	color: #166534;
+}
+
+.qrm-wf-save-error {
+	color: #b32d2e;
+}
+
+.qrm-wf-resolved-at {
+	color: #646970;
+	display: block;
+	font-size: 11px;
+	margin-top: 4px;
+}
+
+.qrm-wf-note-row td {
+	background: #f6f7f7;
+	border-top: none;
+	padding: 0 12px 12px;
+}
+
+.qrm-wf-note {
+	box-sizing: border-box;
+	font-size: 13px;
+	margin-top: 4px;
+	max-width: 100%;
+	width: 100%;
+}
+
+.qrm-review-row-block + .qrm-review-row-block .qrm-review-row td {
+	border-top: 1px solid #c3c4c7;
+}
+
+/* --------------------------------------------------------------------------
+ * 4. Müşteri bilgileri form alanları (sürükle-bırak)
+ * ------------------------------------------------------------------------ */
+
+.qrm-field-row {
+	align-items: center;
+	background: #f9fafb;
+	border: 1px solid #e5e7eb;
+	border-radius: 6px;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 15px;
+	margin-bottom: 10px;
+	padding: 15px;
+}
+
+.qrm-field-row input[type="text"] {
+	flex: 1 1 200px;
+}
+
+.qrm-field-handle {
+	color: #9ca3af;
+	cursor: move;
+	/* Dokunmatikte sürükleme, tarayıcının kaydırma jestini kapatmayı gerektirir. */
+	touch-action: none;
+}
+
+.qrm-field-width {
+	align-items: center;
+	display: flex;
+	font-size: 13px;
+	gap: 6px;
+	margin-left: auto;
+}
+
+.qrm-field-width select {
+	font-size: 13px;
+	max-width: 180px;
+}
+
+/* Sürükle-bırakın erişilebilir karşılığı. */
+.qrm-field-move {
+	display: inline-flex;
+	gap: 4px;
+}
+
+.qrm-field-move .button {
+	line-height: 1;
+	min-width: 30px;
+	padding: 2px 6px;
+}
+
+.qrm-field-move .button[disabled] {
+	opacity: 0.4;
+}
+
+/* --------------------------------------------------------------------------
+ * 5. Boş durum
+ * ------------------------------------------------------------------------ */
+
+.qrm-empty {
+	color: #646970;
+	padding: 32px 20px;
+	text-align: center;
+}
+
+.qrm-empty strong {
+	color: #1d2327;
+	display: block;
+	font-size: 15px;
+	margin-bottom: 6px;
+}
+
+.qrm-empty p {
+	margin: 0 auto;
+	max-width: 60ch;
+}
+
+.qrm-empty code {
+	background: #f3f4f6;
+	border: 1px solid #d1d5db;
+	border-radius: 4px;
+	padding: 2px 7px;
+}
+
+/* --------------------------------------------------------------------------
+ * 6. Mobil: geniş tablolar kart görünümüne döner
+ *
+ * WordPress'in kendi `.widefat` tablosu dar ekranda sütunları sıkıştırır ve
+ * yorum metni okunamaz hâle gelir. `.qrm-table-cards` işaretli tablolarda her
+ * satır bir karta, her hücre "etiket + değer" satırına dönüşür; etiket
+ * `data-label` özniteliğinden gelir.
+ * ------------------------------------------------------------------------ */
+
+@media screen and ( max-width: 782px ) {
+
+	.qrm-pro-wrap {
+		margin-right: 10px;
+	}
+
+	.qrm-card {
+		padding: 16px 14px;
+	}
+
+	.qrm-card-row {
+		gap: 0;
+	}
+
+	.qrm-insight-grid {
+		gap: 12px;
+		grid-template-columns: 1fr;
+	}
+
+	.qrm-stat-box {
+		padding: 16px;
+	}
+
+	.qrm-stat-box .value {
+		font-size: 26px;
+	}
+
+	/* form-table dar ekranda iki sütuna sıkışır; etiket ve alan alt alta iner. */
+	.qrm-pro-wrap .form-table,
+	.qrm-pro-wrap .form-table tbody,
+	.qrm-pro-wrap .form-table tr,
+	.qrm-pro-wrap .form-table th,
+	.qrm-pro-wrap .form-table td {
+		display: block;
+		width: auto;
+	}
+
+	.qrm-pro-wrap .form-table th {
+		padding-bottom: 2px;
+	}
+
+	.qrm-pro-wrap .form-table td {
+		padding-top: 2px;
+	}
+
+	.qrm-pro-wrap .form-table .regular-text,
+	.qrm-pro-wrap .form-table select {
+		max-width: 100%;
+		width: 100%;
+	}
+
+	.qrm-fp-group.half {
+		flex: 1 1 100%;
+	}
+
+	.qrm-field-width {
+		margin-left: 0;
+		width: 100%;
+	}
+
+	.qrm-field-width select {
+		max-width: none;
+		width: 100%;
+	}
+
+	/* Kart tablosu. */
+	.qrm-table-cards,
+	.qrm-table-cards tbody,
+	.qrm-table-cards tr,
+	.qrm-table-cards td {
+		display: block;
+		width: auto;
+	}
+
+	.qrm-table-cards thead {
+		/* Başlıklar hücre başına data-label olarak tekrar ettiği için gizlenir. */
+		display: none;
+	}
+
+	.qrm-table-cards tr {
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		margin-bottom: 12px;
+		padding: 6px 4px;
+	}
+
+	/* Şeritli arka plan kart görünümünde satırları okunmaz kılıyor. */
+	.qrm-table-cards.striped > tbody > tr:nth-child( odd ),
+	.qrm-table-cards > tbody > tr:nth-child( odd ) {
+		background: #fff;
+	}
+
+	.qrm-table-cards td {
+		border: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		padding: 7px 12px;
+	}
+
+	.qrm-table-cards td::before {
+		color: #646970;
+		content: attr( data-label );
+		flex: 0 0 34%;
+		font-size: 12px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.qrm-table-cards td[data-label=""]::before {
+		display: none;
+	}
+
+	.qrm-table-cards td > * {
+		flex: 1 1 55%;
+	}
+
+	.qrm-table-cards .qrm-row-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.qrm-table-cards .qrm-row-actions .button {
+		flex: 1 1 auto;
+		text-align: center;
+	}
+
+	/* Kart görünümünde yorum metni tam genişlik alır. */
+	.qrm-table-cards td.qrm-cell-block {
+		display: block;
+	}
+
+	.qrm-table-cards td.qrm-cell-block::before {
+		display: block;
+		flex: none;
+		margin-bottom: 4px;
+	}
+}
+
+/*
+ * Ödül kodları listesi (.qrm-reward-codes-table) aynı deseni kullanıyor:
+ * .widefat.fixed + Oluşturulma 130 + Kod 140 + Durum 110 + Kullanım 130 +
+ * İşlemler 250 = 760px sabit sütun. 783–1150px arası E-posta/İndirim
+ * sütunları ezilir. Kart görünümü 782px'te zaten var; eşiği Tüm Yorumlar
+ * tablosuyla aynı 1150px'e çekilir. Masaüstünde .qrm-table-scroll kaydırır.
+ */
+@media screen and ( max-width: 1150px ) {
+
+	.qrm-reward-codes-table,
+	.qrm-reward-codes-table tbody,
+	.qrm-reward-codes-table tr,
+	.qrm-reward-codes-table td {
+		display: block;
+		width: auto;
+	}
+
+	.qrm-reward-codes-table thead {
+		display: none;
+	}
+
+	.qrm-reward-codes-table tr {
+		background: #fff;
+		border: 1px solid #dcdcde;
+		border-radius: 8px;
+		margin-bottom: 12px;
+		padding: 6px 4px;
+	}
+
+	.qrm-reward-codes-table.striped > tbody > tr:nth-child( odd ),
+	.qrm-reward-codes-table > tbody > tr:nth-child( odd ) {
+		background: #fff;
+	}
+
+	.qrm-reward-codes-table td {
+		border: 0;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 12px;
+		padding: 7px 12px;
+	}
+
+	.qrm-reward-codes-table td::before {
+		color: #646970;
+		content: attr( data-label );
+		flex: 0 0 34%;
+		font-size: 12px;
+		font-weight: 600;
+		text-transform: uppercase;
+	}
+
+	.qrm-reward-codes-table td[data-label=""]::before {
+		display: none;
+	}
+
+	.qrm-reward-codes-table td > * {
+		flex: 1 1 55%;
+	}
+
+	.qrm-reward-codes-table .qrm-row-actions {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px;
+	}
+
+	.qrm-reward-codes-table .qrm-row-actions .button {
+		flex: 1 1 auto;
+		text-align: center;
+	}
+}
+
+@media screen and ( max-width: 480px ) {
+
+	.qrm-pro-wrap {
+		margin-right: 6px;
+	}
+
+	.qrm-table-cards td {
+		display: block;
+	}
+
+	.qrm-table-cards td::before {
+		display: block;
+		margin-bottom: 2px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+ * 7. Dokunmatik: parmakla rahat kullanılabilir hedef boyutları
+ * ------------------------------------------------------------------------ */
+
+@media ( pointer: coarse ) {
+
+	.qrm-pro-wrap .button,
+	.qrm-pro-wrap .button-primary,
+	.qrm-pro-wrap .button-secondary,
+	.qrm-pro-wrap .nav-tab {
+		min-height: 44px;
+		padding: 10px 18px;
+	}
+
+	.qrm-pro-wrap .button-small {
+		min-height: 40px;
+	}
+
+	.qrm-pro-wrap input[type="text"],
+	.qrm-pro-wrap input[type="email"],
+	.qrm-pro-wrap input[type="url"],
+	.qrm-pro-wrap input[type="number"],
+	.qrm-pro-wrap input[type="search"],
+	.qrm-pro-wrap select,
+	.qrm-pro-wrap textarea {
+		/* 16px: iOS Safari daha küçük yazı boyutlarında alana yakınlaşır. */
+		font-size: 16px;
+		min-height: 44px;
+	}
+
+	.qrm-pro-wrap input[type="checkbox"],
+	.qrm-pro-wrap input[type="radio"] {
+		height: 24px;
+		width: 24px;
+	}
+
+	.qrm-pro-wrap .qrm-field-handle {
+		font-size: 28px;
+		height: 28px;
+		padding: 8px;
+		width: 28px;
+	}
+}
+
+/* =====================================================================
+   MÜŞTERİ BİLGİLERİ FORMU — CANLI ÖNİZLEME
+
+   Geniş ekranda ayarlar solda, önizleme sağda yapışkan durur: restoran
+   sahibi etiketi yazarken sonucunu aynı anda görür. Dar ekranda iki
+   sütun okunmaz olacağı için önizleme ayarların altına iner.
+===================================================================== */
+
+.qrm-fp-layout {
+	align-items: start;
+	display: grid;
+	gap: 24px;
+	grid-template-columns: minmax(0, 1fr) 380px;
+}
+
+.qrm-fp-settings {
+	min-width: 0;
+}
+
+.qrm-fp-sticky {
+	position: sticky;
+	top: 46px; /* WP yönetim çubuğu */
+}
+
+.qrm-fp-heading {
+	font-size: 14px;
+	margin: 0 0 4px;
+}
+
+.qrm-fp-note {
+	color: #646970;
+	font-size: 12px;
+	line-height: 1.6;
+	margin: 0 0 12px;
+}
+
+/* Önizleme kutusu frontend formun sadeleştirilmiş karşılığıdır; renkler
+   ayarlardan gelen custom property'lerle sürülür. */
+.qrm-fp-box {
+	--qrm-fp-btn: #10b981;
+	--qrm-fp-btn-text: #ffffff;
+
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 14px;
+	box-shadow: 0 2px 10px rgba( 0, 0, 0, .06 );
+	color: #1e293b;
+	padding: 20px;
+}
+
+.qrm-fp-box.is-dark {
+	background: #1f2937;
+	border-color: #374151;
+	color: #f3f4f6;
+}
+
+.qrm-fp-title {
+	font-size: 17px;
+	font-weight: 700;
+	margin-bottom: 16px;
+}
+
+.qrm-fp-fields {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+}
+
+.qrm-fp-group {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 100%;
+	gap: 5px;
+	min-width: 0;
+}
+
+/* Ad / telefon / masa no varsayılanı yarım; restoran sahibi Sütun seçimiyle değiştirir. */
+.qrm-fp-group.half {
+	flex: 1 1 calc( 50% - 6px );
+}
+
+.qrm-fp-group > label {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qrm-fp-req {
+	color: #d63638;
+}
+
+.qrm-fp-box input[type="text"],
+.qrm-fp-box textarea {
+	background: #f8fafc;
+	border: 1px solid #cbd5e1;
+	border-radius: 8px;
+	color: inherit;
+	font-size: 13px;
+	padding: 8px 10px;
+	width: 100%;
+}
+
+.qrm-fp-box.is-dark input[type="text"],
+.qrm-fp-box.is-dark textarea {
+	background: #111827;
+	border-color: #4b5563;
+}
+
+.qrm-fp-check label {
+	align-items: center;
+	display: flex;
+	font-size: 13px;
+	gap: 8px;
+}
+
+.qrm-fp-captcha {
+	display: flex;
+	flex-direction: column;
+	gap: 5px;
+	margin-top: 16px;
+}
+
+.qrm-fp-captcha label {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qrm-fp-empty {
+	color: #646970;
+	font-size: 12px;
+	font-style: italic;
+	margin: 0;
+}
+
+.qrm-fp-submit {
+	background: var( --qrm-fp-btn );
+	border: none;
+	border-radius: 10px;
+	color: var( --qrm-fp-btn-text );
+	font-size: 14px;
+	font-weight: 600;
+	margin-top: 16px;
+	padding: 11px 18px;
+	width: 100%;
+}
+
+/* Önizleme alanları tıklanamaz: burası bir resim, form değil. */
+.qrm-fp-box input,
+.qrm-fp-box textarea,
+.qrm-fp-box button {
+	cursor: default;
+	opacity: 1;
+}
+
+@media screen and ( max-width: 1100px ) {
+	.qrm-fp-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.qrm-fp-sticky {
+		position: static;
+	}
+
+	.qrm-fp-box {
+		max-width: 460px;
+	}
+}
+
+/* --------------------------------------------------------------------------
+ * 8. Yorum raporu (?view=rapor)
+ * ------------------------------------------------------------------------ */
+
+.qrm-dashboard-views {
+	margin-bottom: 14px;
+}
+
+/* Liste araç çubuğu — tarih, arama, CSV dışa aktarım */
+.qrm-list-toolbar {
+	margin: 16px 0;
+	padding: 14px 16px;
+}
+
+.qrm-list-toolbar-row {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 14px;
+}
+
+.qrm-list-toolbar label {
+	display: flex;
+	flex-direction: column;
+	font-size: 12px;
+	gap: 4px;
+}
+
+.qrm-list-toolbar-label {
+	color: #50575e;
+	font-weight: 600;
+}
+
+.qrm-list-toolbar-search {
+	flex: 1 1 180px;
+	min-width: 140px;
+}
+
+.qrm-export-csv-form {
+	display: inline;
+	margin: 0;
+}
+
+.qrm-consent-block-head {
+	align-items: flex-start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px;
+	justify-content: space-between;
+	margin-bottom: 12px;
+}
+
+.qrm-consent-block-head h3 {
+	margin: 0;
+}
+
+.qrm-consent-link {
+	margin-left: 6px;
+	white-space: nowrap;
+}
+
+.qrm-consent-revoke-form {
+	margin: 0;
+}
+
+.qrm-report-heading {
+	font-size: 1.2em;
+	margin: 8px 0 6px;
+}
+
+.qrm-report-filters {
+	margin-bottom: 16px;
+}
+
+.qrm-report-filter-row {
+	align-items: flex-end;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 12px 16px;
+}
+
+.qrm-report-filter-label {
+	color: #646970;
+	display: block;
+	font-size: 12px;
+	margin-bottom: 4px;
+}
+
+.qrm-empty-inline {
+	color: #646970;
+	margin: 0;
+}
+
+/* .widefat.fixed tabloları tablet'te sıkıştırmak yerine kaydır.
+ * Kart eşiği olan tablolar (yorum listesi, ödül kodları, gönderimler)
+ * dar ekranda zaten display:block'a iner; bu sarmalayıcı o durumda zararsızdır. */
+.qrm-table-scroll {
+	-webkit-overflow-scrolling: touch;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+.qrm-table-scroll .wp-list-table.fixed th {
+	overflow-wrap: break-word;
+	white-space: normal;
+	word-break: normal;
+}
+
+.qrm-report-table th,
+.qrm-consent-table th,
+.qrm-reward-codes-table th {
+	min-width: 6.5em;
+}
+
+.qrm-hour-chart {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.qrm-hour-row {
+	align-items: center;
+	display: grid;
+	gap: 8px;
+	grid-template-columns: 44px 1fr auto;
+}
+
+.qrm-hour-label {
+	color: #50575e;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+}
+
+.qrm-hour-bar-wrap {
+	background: #f0f0f1;
+	border-radius: 4px;
+	height: 10px;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.qrm-hour-bar {
+	background: linear-gradient(90deg, #2271b1, #3582c4);
+	border-radius: 4px;
+	height: 100%;
+	min-width: 2px;
+	transition: width 0.2s ease;
+}
+
+.qrm-hour-meta {
+	color: #50575e;
+	font-size: 12px;
+	font-variant-numeric: tabular-nums;
+	white-space: nowrap;
+}
+
+.qrm-shifts-table input.small-text {
+	width: 72px;
+}
+
+@media screen and ( max-width: 782px ) {
+	.qrm-hour-row {
+		grid-template-columns: 40px 1fr;
+	}
+
+	.qrm-hour-meta {
+		grid-column: 2;
+	}
+}
+
+/* --------------------------------------------------------------------------
+ * 9. Kriter trend grafikleri (inline SVG)
+ * ------------------------------------------------------------------------ */
+
+.qrm-trend-block .qrm-trend-subheading {
+	font-size: 14px;
+	margin: 20px 0 10px;
+}
+
+.qrm-trend-block .qrm-trend-subheading:first-of-type {
+	margin-top: 8px;
+}
+
+.qrm-trend-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.qrm-trend-chart-card {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 12px 12px 8px;
+}
+
+.qrm-trend-chart-title {
+	font-size: 13px;
+	font-weight: 600;
+	margin-bottom: 8px;
+}
+
+.qrm-trend-scroll {
+	-webkit-overflow-scrolling: touch;
+	overflow-x: auto;
+	overflow-y: hidden;
+}
+
+.qrm-trend-svg {
+	display: block;
+	max-width: none;
+}
+
+.qrm-trend-svg line.qrm-trend-grid {
+	stroke: #e0e0e0;
+	stroke-width: 1;
+}
+
+.qrm-trend-line {
+	fill: none;
+	stroke-width: 2;
+}
+
+.qrm-trend-axis,
+.qrm-trend-label {
+	fill: #646970;
+	font-size: 10px;
+}
+
+.qrm-trend-dot {
+	cursor: default;
+}
+
+.qrm-trend-drop-notice {
+	margin: 12px 0 16px;
+}
+
+.qrm-trend-drop-list {
+	list-style: disc;
+	margin: 0 0 8px 20px;
+}
+
+/* Yorum listesi — eklenen görseller (v4.2.8) */
+.qrm-admin-review-media {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+	margin-top: 8px;
+}
+
+.qrm-admin-media-thumb {
+	display: block;
+	line-height: 0;
+	border-radius: 6px;
+	overflow: hidden;
+	border: 1px solid #dcdcde;
+}
+
+.qrm-admin-media-thumb img {
+	display: block;
+	width: 48px;
+	height: 48px;
+	object-fit: cover;
+}
+
+.qrm-admin-media-thumb:hover {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* Hızlı kurulum — hedef alan vurgusu (Ödül Sistemi) */
+@keyframes qrm-highlight-pulse {
+	0%   { outline-color: #f59e0b; background-color: rgba(245, 158, 11, 0.18); }
+	70%  { outline-color: #f59e0b; background-color: rgba(245, 158, 11, 0.10); }
+	100% { outline-color: transparent; background-color: transparent; }
+}
+
+.qrm-highlight {
+	outline: 2px solid #f59e0b;
+	outline-offset: 2px;
+	background-color: rgba(245, 158, 11, 0.12);
+	animation: qrm-highlight-pulse 2s ease-out forwards;
+	border-radius: 4px;
+}
+
+/* --------------------------------------------------------------------------
+ * 10. Tüm Yorumlar — premium liste arayüzü
+ *
+ * Ekranın tamamı `.qrm-reviews-screen` altında kapsanır; WordPress'in
+ * `.widefat` tablo görünümü burada bir kart listesine çevrilir. Tablo
+ * etiketleri (table/tbody/tr/td) korunur — iş akışı JS'i satır bloklarını
+ * onların üzerinden bulur — yalnızca görüntüleme modeli değişir.
+ *
+ * Renk, boşluk ve tipografi değerleri tek bir jeton kümesinden gelir; hiçbir
+ * kural `.qrm-pro-wrap` kapsamının dışına çıkmaz, yani diğer QRMS ekranları
+ * ve WordPress'in kendi ekranları etkilenmez.
+ * ------------------------------------------------------------------------ */
+
+.qrm-pro-wrap {
+	--qrm-space-1: 4px;
+	--qrm-space-2: 8px;
+	--qrm-space-3: 12px;
+	--qrm-space-4: 16px;
+	--qrm-space-5: 24px;
+	--qrm-space-6: 32px;
+	--qrm-radius: 10px;
+	--qrm-radius-sm: 6px;
+	--qrm-border: #dfe1e5;
+	--qrm-border-soft: #eceef0;
+	--qrm-surface: #fff;
+	--qrm-surface-muted: #f6f7f8;
+	--qrm-text: #1d2327;
+	--qrm-text-soft: #50575e;
+	--qrm-text-faint: #787c82;
+	--qrm-primary: #2271b1;
+	--qrm-success: #0f7b46;
+	--qrm-success-bg: #e7f5ed;
+	--qrm-warning: #8a5a00;
+	--qrm-warning-bg: #fdf3e0;
+	--qrm-danger: #b32d2e;
+	--qrm-danger-bg: #fdeceb;
+	--qrm-shadow: 0 1px 2px rgba( 16, 24, 40, 0.05 );
+}
+
+/* Sayfa başlığı ------------------------------------------------------------ */
+
+.qrm-reviews-screen .qrm-page-head {
+	margin: 0 0 var(--qrm-space-4);
+}
+
+.qrm-reviews-screen .qrm-page-title {
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin: 0;
+	padding: 0;
+}
+
+.qrm-reviews-screen .qrm-page-sub {
+	color: var(--qrm-text-soft);
+	font-size: 13px;
+	margin: var(--qrm-space-1) 0 0;
+}
+
+/* Ana navigasyon (Liste / Rapor) ------------------------------------------- */
+
+.qrm-pro-wrap .qrm-dashboard-views {
+	border-bottom: 1px solid var(--qrm-border);
+	display: flex;
+	gap: var(--qrm-space-5);
+	margin: 0 0 var(--qrm-space-4);
+	overflow-x: auto;
+	padding: 0;
+	-webkit-overflow-scrolling: touch;
+}
+
+.qrm-pro-wrap .qrm-dashboard-views .nav-tab {
+	background: none;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	border-radius: 0;
+	color: var(--qrm-text-soft);
+	font-size: 14px;
+	font-weight: 500;
+	margin: 0;
+	padding: var(--qrm-space-2) 0 10px;
+	white-space: nowrap;
+}
+
+.qrm-pro-wrap .qrm-dashboard-views .nav-tab:hover {
+	color: var(--qrm-text);
+}
+
+.qrm-pro-wrap .qrm-dashboard-views .nav-tab-active,
+.qrm-pro-wrap .qrm-dashboard-views .nav-tab-active:hover {
+	border-bottom-color: var(--qrm-primary);
+	color: var(--qrm-text);
+	font-weight: 600;
+}
+
+.qrm-pro-wrap .qrm-dashboard-views .nav-tab:focus-visible {
+	box-shadow: none;
+	outline: 2px solid var(--qrm-primary);
+	outline-offset: 2px;
+}
+
+/* Filtre seviyesi: segment kontrolü + durum çipleri ------------------------ */
+
+.qrm-reviews-screen .qrm-filterbar {
+	display: flex;
+	flex-direction: column;
+	gap: var(--qrm-space-3);
+	margin-bottom: var(--qrm-space-4);
+}
+
+.qrm-reviews-screen .qrm-seg {
+	background: var(--qrm-surface-muted);
+	width: fit-content;
+	border: 1px solid var(--qrm-border);
+	border-radius: var(--qrm-radius);
+	display: flex;
+	gap: var(--qrm-space-1);
+	max-width: 100%;
+	padding: var(--qrm-space-1);
+}
+
+.qrm-reviews-screen .qrm-seg-item {
+	align-items: center;
+	min-width: 130px;
+	border-radius: var(--qrm-radius-sm);
+	color: var(--qrm-text-soft);
+	display: flex;
+	flex: 0 1 auto;
+	gap: var(--qrm-space-2);
+	font-size: 13px;
+	font-weight: 500;
+	justify-content: center;
+	min-height: 36px;
+	padding: 6px 10px;
+	text-align: center;
+	text-decoration: none;
+}
+
+.qrm-reviews-screen .qrm-seg-item:hover {
+	background: rgba( 255, 255, 255, 0.7 );
+	color: var(--qrm-text);
+}
+
+.qrm-reviews-screen .qrm-seg-item.is-active {
+	background: var(--qrm-surface);
+	box-shadow: var(--qrm-shadow);
+	color: var(--qrm-text);
+	font-weight: 600;
+}
+
+.qrm-reviews-screen .qrm-seg-item:focus-visible,
+.qrm-reviews-screen .qrm-chip:focus-visible {
+	outline: 2px solid var(--qrm-primary);
+	outline-offset: 1px;
+}
+
+.qrm-reviews-screen .qrm-seg-count {
+	background: #e6e8ea;
+	border-radius: 20px;
+	color: var(--qrm-text-soft);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 18px;
+	min-width: 18px;
+	padding: 0 6px;
+}
+
+.qrm-reviews-screen .qrm-seg-item.is-active .qrm-seg-count {
+	background: #e0e4e8;
+	color: var(--qrm-text);
+}
+
+.qrm-reviews-screen .qrm-seg-item--olumlu.is-active .qrm-seg-count {
+	background: var(--qrm-success-bg);
+	color: var(--qrm-success);
+}
+
+.qrm-reviews-screen .qrm-seg-item--olumsuz.is-active .qrm-seg-count {
+	background: var(--qrm-danger-bg);
+	color: var(--qrm-danger);
+}
+
+.qrm-reviews-screen .qrm-chiprow {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--qrm-space-2) var(--qrm-space-3);
+}
+
+.qrm-reviews-screen .qrm-chiprow-label {
+	color: var(--qrm-text-faint);
+	flex: 0 0 auto;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qrm-reviews-screen .qrm-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--qrm-space-2);
+}
+
+.qrm-reviews-screen .qrm-chip {
+	align-items: center;
+	background: var(--qrm-surface);
+	border: 1px solid var(--qrm-border);
+	border-radius: 20px;
+	color: var(--qrm-text-soft);
+	display: inline-flex;
+	font-size: 12px;
+	gap: 6px;
+	line-height: 1.4;
+	min-height: 30px;
+	padding: 4px 12px;
+	text-decoration: none;
+}
+
+.qrm-reviews-screen .qrm-chip:hover {
+	border-color: #c3c4c7;
+	color: var(--qrm-text);
+}
+
+.qrm-reviews-screen .qrm-chip.is-active {
+	background: #f0f6fb;
+	border-color: var(--qrm-primary);
+	color: #14527f;
+	font-weight: 600;
+}
+
+.qrm-reviews-screen .qrm-chip--warning.is-active {
+	background: var(--qrm-warning-bg);
+	border-color: #d9a441;
+	color: var(--qrm-warning);
+}
+
+.qrm-reviews-screen .qrm-chip--success.is-active {
+	background: var(--qrm-success-bg);
+	border-color: #5aa981;
+	color: var(--qrm-success);
+}
+
+.qrm-reviews-screen .qrm-chip-count {
+	color: inherit;
+	font-size: 11px;
+	font-weight: 600;
+	opacity: 0.75;
+}
+
+/* Filtre araç çubuğu -------------------------------------------------------- */
+
+.qrm-reviews-screen .qrm-list-toolbar {
+	background: var(--qrm-surface);
+	border: 1px solid var(--qrm-border);
+	border-radius: var(--qrm-radius);
+	box-shadow: var(--qrm-shadow);
+	margin: 0 0 var(--qrm-space-4);
+	padding: var(--qrm-space-3) var(--qrm-space-4);
+}
+
+.qrm-reviews-screen .qrm-list-toolbar-row {
+	align-items: end;
+	display: grid;
+	gap: var(--qrm-space-3);
+	grid-template-columns: minmax( 220px, 2fr ) repeat( 2, minmax( 130px, 1fr ) ) minmax( 130px, 1fr ) auto;
+}
+
+.qrm-reviews-screen .qrm-field {
+	display: flex;
+	flex-direction: column;
+	gap: var(--qrm-space-1);
+	min-width: 0;
+}
+
+.qrm-reviews-screen .qrm-field-label {
+	color: var(--qrm-text-soft);
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qrm-reviews-screen .qrm-field input,
+.qrm-reviews-screen .qrm-field select {
+	box-sizing: border-box;
+	max-width: 100%;
+	min-height: 34px;
+	width: 100%;
+}
+
+.qrm-reviews-screen .qrm-toolbar-actions {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--qrm-space-2);
+}
+
+.qrm-reviews-screen .qrm-toolbar-actions .button {
+	margin: 0;
+}
+
+.qrm-reviews-screen .qrm-toolbar-reset {
+	color: var(--qrm-text-faint);
+	font-size: 12px;
+	text-decoration: none;
+	white-space: nowrap;
+}
+
+.qrm-reviews-screen .qrm-toolbar-reset:hover {
+	color: var(--qrm-primary);
+	text-decoration: underline;
+}
+
+/* Yorum kartları ------------------------------------------------------------ */
+
+.qrm-reviews-screen .qrm-review-workflow-table,
+.qrm-reviews-screen .qrm-review-workflow-table > tbody,
+.qrm-reviews-screen .qrm-review-workflow-table td {
+	display: block;
+	width: auto;
+}
+
+.qrm-reviews-screen .qrm-review-workflow-table {
+	background: none;
+	border: 0;
+	box-shadow: none;
+}
+
+.qrm-reviews-screen .qrm-review-workflow-table thead {
+	display: none;
+}
+
+.qrm-reviews-screen .qrm-review-row-block {
+	background: var(--qrm-surface);
+	border: 1px solid var(--qrm-border);
+	border-radius: var(--qrm-radius);
+	box-shadow: var(--qrm-shadow);
+	margin-bottom: var(--qrm-space-3);
+}
+
+.qrm-reviews-screen .qrm-review-row-block:hover {
+	border-color: #cdd0d4;
+}
+
+/* Şeritli arka plan kart görünümünde satırları okunmaz kılıyor. */
+.qrm-reviews-screen .qrm-review-workflow-table.striped > tbody > tr,
+.qrm-reviews-screen .qrm-review-workflow-table > tbody > tr {
+	background: none;
+}
+
+.qrm-reviews-screen .qrm-review-row-block + .qrm-review-row-block .qrm-review-row td {
+	border-top: 0;
+}
+
+.qrm-reviews-screen .qrm-review-row {
+	display: grid;
+	gap: var(--qrm-space-3) var(--qrm-space-4);
+	grid-template-columns: 84px minmax( 0, 1fr ) 108px 200px 140px;
+	padding: var(--qrm-space-4);
+}
+
+.qrm-reviews-screen .qrm-review-row > td {
+	border: 0;
+	min-width: 0;
+	padding: 0;
+}
+
+/* Puan ---------------------------------------------------------------------- */
+
+.qrm-reviews-screen .qrm-review-row > .qrm-cell-score {
+	align-items: flex-start;
+	display: flex;
+	flex-direction: column;
+	gap: var(--qrm-space-2);
+}
+
+.qrm-reviews-screen .qrm-score {
+	align-items: baseline;
+	background: var(--qrm-surface-muted);
+	border: 1px solid var(--qrm-border-soft);
+	border-radius: var(--qrm-radius-sm);
+	display: inline-flex;
+	gap: 3px;
+	padding: 6px 10px;
+}
+
+.qrm-reviews-screen .qrm-score-value {
+	color: var(--qrm-text);
+	font-size: 20px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+	line-height: 1.1;
+}
+
+.qrm-reviews-screen .qrm-score-star {
+	font-size: 13px;
+	line-height: 1;
+}
+
+.qrm-reviews-screen .qrm-score--pos {
+	background: var(--qrm-success-bg);
+	border-color: #cbe7d8;
+}
+
+.qrm-reviews-screen .qrm-score--pos .qrm-score-value,
+.qrm-reviews-screen .qrm-score--pos .qrm-score-star {
+	color: var(--qrm-success);
+}
+
+.qrm-reviews-screen .qrm-score--neg {
+	background: var(--qrm-danger-bg);
+	border-color: #f2cfcd;
+}
+
+.qrm-reviews-screen .qrm-score--neg .qrm-score-value,
+.qrm-reviews-screen .qrm-score--neg .qrm-score-star {
+	color: var(--qrm-danger);
+}
+
+.qrm-reviews-screen .qrm-pill {
+	border-radius: 20px;
+	display: inline-block;
+	font-size: 10px;
+	font-weight: 700;
+	letter-spacing: 0.2px;
+	padding: 2px 7px;
+	vertical-align: middle;
+}
+
+.qrm-reviews-screen .qrm-pill--google {
+	background: #e8f0fe;
+	color: #13458f;
+}
+
+.qrm-reviews-screen .qrm-pill--source {
+	background: #f2ecfb;
+	color: #5b21b6;
+	margin-left: var(--qrm-space-2);
+}
+
+/* Yorum gövdesi ------------------------------------------------------------- */
+
+.qrm-reviews-screen .qrm-rv-customer {
+	color: var(--qrm-text);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	overflow-wrap: anywhere;
+}
+
+.qrm-reviews-screen .qrm-rv-meta {
+	color: var(--qrm-text-faint);
+	display: flex;
+	flex-wrap: wrap;
+	font-size: 12px;
+	gap: 4px;
+	margin-top: 2px;
+}
+
+.qrm-reviews-screen .qrm-rv-text {
+	color: var(--qrm-text);
+	font-size: 13px;
+	line-height: 1.55;
+	margin: var(--qrm-space-2) 0 0;
+	overflow-wrap: anywhere;
+}
+
+.qrm-reviews-screen .qrm-rv-criteria {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--qrm-space-1) var(--qrm-space-2);
+	list-style: none;
+	margin: var(--qrm-space-2) 0 0;
+	padding: 0;
+}
+
+.qrm-reviews-screen .qrm-rv-criteria li {
+	background: var(--qrm-surface-muted);
+	border-radius: var(--qrm-radius-sm);
+	color: var(--qrm-text-soft);
+	font-size: 11px;
+	line-height: 1.6;
+	margin: 0;
+	padding: 2px 8px;
+	white-space: nowrap;
+}
+
+.qrm-reviews-screen .qrm-rv-criteria-value {
+	color: var(--qrm-text);
+	font-variant-numeric: tabular-nums;
+	font-weight: 700;
+}
+
+/* Durum --------------------------------------------------------------------- */
+
+.qrm-reviews-screen .qrm-status {
+	align-items: center;
+	border-radius: 20px;
+	display: inline-flex;
+	font-size: 12px;
+	font-weight: 600;
+	gap: 6px;
+	padding: 3px 10px;
+	white-space: nowrap;
+}
+
+.qrm-reviews-screen .qrm-status-dot {
+	border-radius: 50%;
+	flex: 0 0 auto;
+	height: 6px;
+	width: 6px;
+}
+
+.qrm-reviews-screen .qrm-status-approved {
+	background: var(--qrm-success-bg);
+	color: var(--qrm-success);
+}
+
+.qrm-reviews-screen .qrm-status-approved .qrm-status-dot {
+	background: var(--qrm-success);
+}
+
+.qrm-reviews-screen .qrm-status-pending {
+	background: var(--qrm-warning-bg);
+	color: var(--qrm-warning);
+}
+
+.qrm-reviews-screen .qrm-status-pending .qrm-status-dot {
+	background: #c07c12;
+}
+
+/* İş akışı ------------------------------------------------------------------ */
+
+.qrm-reviews-screen .qrm-wf-controls {
+	gap: var(--qrm-space-2);
+	max-width: none;
+}
+
+.qrm-reviews-screen .qrm-wf-controls select {
+	min-height: 32px;
+}
+
+.qrm-reviews-screen .qrm-cf-row-note {
+	color: var(--qrm-text-faint);
+	font-size: 11px;
+	font-style: normal;
+	max-width: none;
+}
+
+.qrm-reviews-screen .qrm-wf-note-row td {
+	background: var(--qrm-surface-muted);
+	border-radius: 0 0 var(--qrm-radius) var(--qrm-radius);
+	border-top: 1px solid var(--qrm-border-soft);
+	padding: var(--qrm-space-3) var(--qrm-space-4);
+}
+
+/* İşlemler ------------------------------------------------------------------ */
+
+.qrm-reviews-screen .qrm-review-row > .qrm-row-actions {
+	align-content: start;
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--qrm-space-2);
+	justify-content: flex-end;
+}
+
+.qrm-reviews-screen .qrm-row-actions .button {
+	margin: 0;
+}
+
+.qrm-reviews-screen .qrm-btn-danger {
+	background: transparent;
+	border-color: #e0c3c2;
+	color: var(--qrm-danger);
+}
+
+.qrm-reviews-screen .qrm-btn-danger:hover,
+.qrm-reviews-screen .qrm-btn-danger:focus {
+	background: var(--qrm-danger-bg);
+	border-color: var(--qrm-danger);
+	color: #8a1f20;
+}
+
+/* Boş durum ve sayfalama ---------------------------------------------------- */
+
+.qrm-reviews-screen .qrm-review-workflow-table .qrm-empty {
+	background: var(--qrm-surface);
+	border: 1px dashed var(--qrm-border);
+	border-radius: var(--qrm-radius);
+	padding: var(--qrm-space-6) var(--qrm-space-4);
+}
+
+.qrm-reviews-screen .qrm-tablenav {
+	margin-top: var(--qrm-space-4);
+}
+
+.qrm-reviews-screen .qrm-tablenav .tablenav-pages {
+	float: none;
+	margin: 0;
+	text-align: right;
+}
+
+/* Küçük masaüstü / tablet: aksiyon ve durum alanı ikinci satıra iner -------- */
+
+@media screen and ( max-width: 1100px ) {
+
+	.qrm-reviews-screen .qrm-review-row {
+		grid-template-columns: 84px minmax( 0, 1fr ) auto;
+		grid-template-areas:
+			"score main status"
+			"wf wf actions";
+	}
+
+	.qrm-reviews-screen .qrm-cell-score { grid-area: score; }
+	.qrm-reviews-screen .qrm-cell-main { grid-area: main; }
+	.qrm-reviews-screen .qrm-review-row > .qrm-cell-status { grid-area: status; text-align: right; }
+	.qrm-reviews-screen .qrm-wf-cell { grid-area: wf; }
+	.qrm-reviews-screen .qrm-review-row > .qrm-row-actions { grid-area: actions; align-items: center; }
+
+	.qrm-reviews-screen .qrm-wf-controls {
+		align-items: center;
+		flex-direction: row;
+		flex-wrap: wrap;
+	}
+
+	.qrm-reviews-screen .qrm-wf-controls select {
+		flex: 0 1 200px;
+		width: auto;
+	}
+
+	.qrm-reviews-screen .qrm-wf-save-status,
+	.qrm-reviews-screen .qrm-wf-resolved-at {
+		display: inline-block;
+		margin-right: var(--qrm-space-2);
+	}
+
+	.qrm-reviews-screen .qrm-list-toolbar-row {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	}
+
+	.qrm-reviews-screen .qrm-field--search {
+		grid-column: 1 / -1;
+	}
+
+	.qrm-reviews-screen .qrm-toolbar-actions {
+		grid-column: 1 / -1;
+		justify-content: flex-end;
+	}
+}
+
+/* Telefon ------------------------------------------------------------------- */
+
+@media screen and ( max-width: 782px ) {
+
+	.qrm-pro-wrap {
+		margin-right: 12px;
+		overflow-x: hidden;
+	}
+
+	.qrm-reviews-screen .qrm-page-title {
+		font-size: 20px;
+	}
+
+	.qrm-reviews-screen .qrm-seg {
+		flex-wrap: wrap;
+	}
+
+	.qrm-reviews-screen .qrm-seg-item {
+		flex: 1 1 100px;
+	}
+
+	.qrm-reviews-screen .qrm-list-toolbar {
+		padding: var(--qrm-space-3);
+	}
+
+	.qrm-reviews-screen .qrm-review-row {
+		gap: var(--qrm-space-3);
+		grid-template-columns: auto minmax( 0, 1fr );
+		grid-template-areas:
+			"score status"
+			"main main"
+			"wf wf"
+			"actions actions";
+		padding: var(--qrm-space-3);
+	}
+
+	.qrm-reviews-screen .qrm-review-row > .qrm-cell-status {
+		align-self: center;
+	}
+
+	/* Silme, yanlış dokunmayı azaltmak için ana aksiyonun karşı ucunda durur. */
+	.qrm-reviews-screen .qrm-review-row > .qrm-row-actions {
+		border-top: 1px solid var(--qrm-border-soft);
+		justify-content: space-between;
+		padding-top: var(--qrm-space-3);
+	}
+
+	.qrm-reviews-screen .qrm-row-actions .button {
+		flex: 0 1 auto;
+		text-align: center;
+	}
+
+	.qrm-reviews-screen .qrm-wf-cell::before {
+		color: var(--qrm-text-faint);
+		content: attr( data-label );
+		display: block;
+		font-size: 11px;
+		font-weight: 600;
+		margin-bottom: var(--qrm-space-1);
+	}
+
+	.qrm-reviews-screen .qrm-tablenav .tablenav-pages {
+		text-align: left;
+	}
+}
+
+@media screen and ( max-width: 600px ) {
+
+	.qrm-reviews-screen .qrm-list-toolbar-row {
+		grid-template-columns: repeat( 2, minmax( 0, 1fr ) );
+	}
+
+	.qrm-reviews-screen .qrm-field--table {
+		grid-column: 1 / -1;
+	}
+
+	/* Native tarih kontrolü daraldığında taşmasın. */
+	.qrm-reviews-screen .qrm-field--date input {
+		min-width: 0;
+	}
+
+	.qrm-reviews-screen .qrm-toolbar-actions {
+		justify-content: stretch;
+	}
+
+	.qrm-reviews-screen .qrm-toolbar-actions .button {
+		flex: 1 1 140px;
+	}
+
+	.qrm-reviews-screen .qrm-export-csv-form {
+		display: flex;
+		flex: 1 1 140px;
+	}
+
+	.qrm-reviews-screen .qrm-export-csv-form .button {
+		width: 100%;
+	}
+
+	.qrm-reviews-screen .qrm-wf-controls select {
+		flex: 1 1 100%;
+		width: 100%;
+	}
+}
+
+@media screen and ( max-width: 400px ) {
+
+	.qrm-pro-wrap {
+		margin-right: 8px;
+	}
+
+	.qrm-reviews-screen .qrm-seg-item {
+		flex: 1 1 100%;
+		justify-content: space-between;
+	}
+}
+
+@media ( prefers-reduced-motion: no-preference ) {
+
+	.qrm-reviews-screen .qrm-seg-item,
+	.qrm-reviews-screen .qrm-chip,
+	.qrm-reviews-screen .qrm-review-row-block {
+		transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+	}
+}
+
+/* Kart görünümünde satır kapsayıcıları da blok akar. */
+.qrm-reviews-screen .qrm-review-workflow-table > tbody > tr.no-items,
+.qrm-reviews-screen .qrm-wf-note-row {
+	display: block;
+}
+
+
+/* Dar ekran taşmaları: uzun bağlantı/kod metni ve sabit genişlikli alanlar kartı
+   ekrandan taşırıyor, panel içeriği (overflow-x:hidden) cümleleri yarım kesiyordu. */
+@media screen and ( max-width: 782px ) {
+	.qrm-pro-wrap .qrm-card,
+	.qrm-pro-wrap .form-table,
+	.qrm-pro-wrap .form-table tbody,
+	.qrm-pro-wrap .form-table tr,
+	.qrm-pro-wrap .form-table th,
+	.qrm-pro-wrap .form-table td {
+		box-sizing: border-box;
+		max-width: 100%;
+		min-width: 0;
+	}
+
+	.qrm-pro-wrap code,
+	.qrm-pro-wrap .description,
+	.qrm-pro-wrap .qrm-card li,
+	.qrm-pro-wrap .qrm-card p {
+		overflow-wrap: anywhere;
+		word-break: break-word;
+	}
+
+	.qrm-pro-wrap input[type="text"],
+	.qrm-pro-wrap input[type="email"],
+	.qrm-pro-wrap input[type="url"],
+	.qrm-pro-wrap input[type="tel"],
+	.qrm-pro-wrap input[type="search"],
+	.qrm-pro-wrap input[type="number"],
+	.qrm-pro-wrap select,
+	.qrm-pro-wrap textarea,
+	.qrm-pro-wrap .regular-text,
+	.qrm-pro-wrap .large-text {
+		box-sizing: border-box;
+		max-width: 100%;
+	}
+
+	/* Geniş tablolar kartın içinde yatay kayar; sayfayı taşırmaz. */
+	.qrm-pro-wrap table.widefat {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+}
+
+/* Kriter etiketi ile değer arasında boşluk (örn. "Lezzet 5") */
+.qrm-reviews-screen .qrm-rv-criteria-name { margin-inline-end: 4px; }
+.qrm-reviews-screen .qrm-rv-criteria li { font-size: 12px; }
+
+/* Liste / Rapor sekmeleri: kısa etiketlerde de yeterli yatay hedef */
+.qrm-reviews-screen .nav-tab-wrapper .nav-tab { min-width: 56px; text-align: center; box-sizing: border-box; }
+
+/* --------------------------------------------------------------------------
+ * Ayarlar & Puanlama: bölümler, bölüm gezintisi, katlanır gelişmiş kartlar
+ * ------------------------------------------------------------------------ */
+.qrm-pro-wrap .qrm-set-nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 24px; }
+.qrm-pro-wrap .qrm-set-nav a {
+	display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; box-sizing: border-box;
+	border: 1px solid #d5ddd8; border-radius: 999px; background: #fff; color: #173226;
+	font-weight: 700; text-decoration: none;
+}
+.qrm-pro-wrap .qrm-set-nav a:hover, .qrm-pro-wrap .qrm-set-nav a:focus-visible { border-color: #173226; background: #f2f6f3; }
+.qrm-pro-wrap .qrm-set-section { margin: 0 0 32px; scroll-margin-top: 120px; }
+.qrm-pro-wrap .qrm-set-section-title { margin: 0 0 4px; }
+.qrm-pro-wrap .qrm-set-section-desc { margin: 0 0 16px; color: #4b5a52; max-width: 70ch; }
+.qrm-pro-wrap details.qrm-set-adv > summary {
+	display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; list-style: none;
+}
+.qrm-pro-wrap details.qrm-set-adv > summary::-webkit-details-marker { display: none; }
+.qrm-pro-wrap details.qrm-set-adv > summary::before {
+	content: ""; flex: 0 0 auto; width: 8px; height: 8px; margin-inline-end: 2px;
+	border-right: 2px solid #4b5a52; border-bottom: 2px solid #4b5a52; transform: rotate(-45deg); transition: transform .15s ease;
+}
+.qrm-pro-wrap details.qrm-set-adv[open] > summary::before { transform: rotate(45deg); }
+.qrm-pro-wrap details.qrm-set-adv > summary h3 { margin: 0; }
+.qrm-pro-wrap .qrm-set-adv-tag {
+	font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+	color: #4b5a52; background: #eef2ef; border-radius: 999px; padding: 3px 10px;
+}
+.qrm-pro-wrap details.qrm-set-adv[open] > summary { margin-bottom: 8px; }
+@media (prefers-reduced-motion: reduce) { .qrm-pro-wrap details.qrm-set-adv > summary::before { transition: none; } }

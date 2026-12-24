@@ -1,0 +1,323 @@
+/**
+ * QR Menu Suite — panel tipografi ölçeği (tek kaynak).
+ *
+ * Tüm modüller aynı 11 rolü kullanır; boyut ve kalınlık büyükten küçüğe iner.
+ * Kapsam: premium panel içeriği (#qrms-shell-content) ve başlık şeridi.
+ * Kapsam dışı: önizleme/maket alanları ([class*="onizleme"], [class*="preview"]).
+ *
+ * Roller (masaüstü / mobil ≤782, kalınlık, satır aralığı):
+ *  1 Sayfa başlığı  h1 (yalnız panel)   26 / 22  800  1.2
+ *  2 Metrik sayı    span                24 / 22  800  1.1  tabular
+ *  3 Bölüm başlığı  h2                  20 / 18  700  1.3
+ *  4 Kart başlığı   h3                  17 / 17  700  1.35
+ *  5 Alt başlık     h4–h6               15       700  1.4
+ *  6 Gövde          p, li               15       400  1.55
+ *  7 Form alanı     input/select        16       400  1.4
+ *  8 Buton                              14 / 15  700  1.2  ≥44px
+ *  9 Etiket/bağlantı label, a           14       600  1.4
+ * 10 Yardımcı       açıklama, hücre     13       400  1.45
+ * 11 Üst etiket     breadcrumb, th      12       700  1.3  BÜYÜK HARF .08em
+ *
+ * OKH-1 — Okunabilirlik ve Hiyerarşi Kuralı (ayrıntı: docs/okunabilirlik-ve-hiyerarsi-kurali.md)
+ *  R1 Yalnız bu 11 rolün boyutları kullanılır; hiçbir metin 12px altına inmez.
+ *  R2 Sayfada tek H1; seviye atlanmaz; üst seviye daha büyük VE gövdeden en az 2px büyük.
+ *  R3 Akan metin en çok 75 karakter (75ch); gövde satır aralığı ≥ 1.5, başlık 1.2–1.35.
+ *  R4 Başlık → içerik boşluğu: H2 14px, H3 10px, H4 8px (0–6px "yapışık" başlık yasak).
+ *  R5 Kutu içindeki metin kenardan en az 12px (yatay) / 8px (dikey) uzakta durur.
+ *  R6 Kontrast: normal metin ≥ 4.5:1, ≥ 24px (ya da ≥ 18.66px kalın) ≥ 3:1.
+ *  R7 Dokunma hedefi ≥ 44px (telefon).
+ */
+
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../fonts/manrope-var-latin-ext.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Manrope"; font-style: normal; font-weight: 200 800; font-display: swap; src: url("../fonts/manrope-var-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+body.qrms-premium-shell-active {
+	--qa-font: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--qa-fs-sayfa: 26px;  --qa-fs-metrik: 24px; --qa-fs-bolum: 20px; --qa-fs-kart: 17px;
+	--qa-fs-alt: 15px;    --qa-fs-govde: 15px;  --qa-fs-alan: 16px;  --qa-fs-buton: 14px;
+	--qa-fs-etiket: 14px; --qa-fs-yardim: 13px; --qa-fs-ust: 12px;
+	--qa-ink: #16231d;
+	--qa-ink-soft: #4b5a52;
+	--qa-gold-ink: #7f6419;
+	--qa-link: #173226;
+	font-family: var(--qa-font);
+}
+@media (max-width: 782px) {
+	body.qrms-premium-shell-active {
+		--qa-fs-sayfa: 22px; --qa-fs-metrik: 22px; --qa-fs-bolum: 18px; --qa-fs-kart: 17px; --qa-fs-buton: 15px;
+	}
+}
+
+/* Yazı tipi: panelin tamamı Manrope (ikon fontları ve kod hariç). */
+body.qrms-premium-shell-active #qrms-shell :is(div, p, span, a, li, label, td, th, h1, h2, h3, h4, h5, h6, strong, b, em, small, summary, legend, button, input, select, textarea, option):not(.dashicons):not([class*="dashicons-"]):not([class^="ab-"]):not([class*="onizleme"] *):not([class*="preview"] *):not(.qrms-lp *) {
+	font-family: var(--qa-font);
+}
+
+/* 1 — Sayfa başlığı */
+body.qrms-premium-shell-active .qrms-shell__title {
+	font-size: var(--qa-fs-sayfa); font-weight: 800; line-height: 1.2; letter-spacing: -0.01em; color: var(--qa-ink);
+}
+
+/* Modülün kendi H1'i panel başlığının tekrarıdır: görünmez (erişilebilirlik ağacında zaten gizliydi). */
+body.qrms-premium-shell-active #qrms-shell-content .qrms-baslik-tekrar { display: none !important; }
+
+/* 2 — Metrik sayı */
+body.qrms-premium-shell-active #qrms-shell-content :is(.qrms-hub-stat-value, .qrms-stat-value, .qrms-an-card-value, .qrm-score-value, .qrms-mm-kutu-sayi, .qrms-detail-value) {
+	font-size: var(--qa-fs-metrik); font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; color: var(--qa-ink);
+}
+
+/* 3–5 — Başlıklar (seviyeler sunucuda sıraya sokulur; bkz. QRMS_Admin_Shell::basliklari_duzenle) */
+body.qrms-premium-shell-active #qrms-shell-content h2:not([class*="onizleme"] *):not([class*="preview"] *) {
+	font-size: var(--qa-fs-bolum); font-weight: 700; line-height: 1.3; letter-spacing: -0.005em; text-transform: none; color: var(--qa-ink); text-wrap: balance;
+}
+body.qrms-premium-shell-active #qrms-shell-content h3:not([class*="onizleme"] *):not([class*="preview"] *) {
+	font-size: var(--qa-fs-kart); font-weight: 700; line-height: 1.35; letter-spacing: 0; text-transform: none; color: var(--qa-ink); text-wrap: balance;
+}
+body.qrms-premium-shell-active #qrms-shell-content :is(h4, h5, h6):not([class*="onizleme"] *):not([class*="preview"] *) {
+	font-size: var(--qa-fs-alt); font-weight: 700; line-height: 1.4; letter-spacing: 0; text-transform: none; color: var(--qa-ink);
+}
+
+/* 6 — Gövde */
+body.qrms-premium-shell-active #qrms-shell-content :is(p, li:not(.subsubsub li), dd):not([class*="onizleme"] *):not([class*="preview"] *) {
+	font-size: var(--qa-fs-govde); font-weight: 400; line-height: 1.55; text-wrap: pretty;
+}
+
+/* 10 — Yardımcı metin (açıklama, ipucu, tablo hücresi) */
+body.qrms-premium-shell-active #qrms-shell-content :is(.description, [class*="-desc"], [class*="-hint"], [class*="muted"], [class*="aciklama"], small, td, .qrms-overview-group-count, .qrms-overview-state):not([class*="onizleme"] *):not([class*="preview"] *) {
+	font-size: var(--qa-fs-yardim); line-height: 1.45;
+}
+body.qrms-premium-shell-active #qrms-shell-content :is(.description, [class*="-desc"], [class*="-hint"], [class*="muted"], [class*="aciklama"], small) {
+	font-weight: 400; color: var(--qa-ink-soft);
+}
+
+/* 7 — Form alanı (16px: iOS yakınlaştırmasını önler) */
+body.qrms-premium-shell-active #qrms-shell-content :is(input[type="text"], input[type="search"], input[type="email"], input[type="url"], input[type="tel"], input[type="number"], input[type="password"], input[type="date"], input[type="time"], select, textarea):not([class*="onizleme"] *) {
+	font-size: var(--qa-fs-alan); font-weight: 400; line-height: 1.4; min-height: 44px;
+}
+body.qrms-premium-shell-active #qrms-shell-content textarea { min-height: 88px; }
+
+/* 9 — Etiket ve bağlantı */
+body.qrms-premium-shell-active #qrms-shell-content label:not([class*="onizleme"] *):not(.screen-reader-text):not(.qrms-shell__sr-only) {
+	font-size: var(--qa-fs-etiket); font-weight: 600; line-height: 1.4;
+}
+body.qrms-premium-shell-active #qrms-shell-content label:has(> input[type="checkbox"], > input[type="radio"]) {
+	font-size: var(--qa-fs-govde); font-weight: 400;
+}
+body.qrms-premium-shell-active #qrms-shell :is(a, a:hover, a:focus, a:active, a:visited) {
+	text-decoration: none;
+}
+/* Renk yalnız düz metin bağlantılarına: düğme gibi boyanmış bağlantıların (Ürün Ekle, sekmeler) yazı rengine dokunulmaz. */
+body.qrms-premium-shell-active #qrms-shell-content :is(p, li:not(.subsubsub li):not([class*="tab"]), td, .description, label, .notice) > a:not(.button):not([class*="btn"]):not([class*="card"]):not([class*="action"]) {
+	font-weight: 600; color: var(--qa-link);
+}
+body.qrms-premium-shell-active #qrms-shell-content :is(p, li:not(.subsubsub li):not([class*="tab"]), td, .description, label, .notice) > a:not(.button):not([class*="btn"]):not([class*="card"]):not([class*="action"]):hover { color: var(--qa-gold-ink); }
+
+/* 8 — Buton (en az 44px dokunma hedefi) */
+body.qrms-premium-shell-active #qrms-shell-content :is(.button, button:not([class*="dashicons"]):not(.notice-dismiss):not([aria-hidden="true"]), input[type="submit"], input[type="button"], [class*="-btn"]:is(a, button)):not([class*="onizleme"] *):not([class*="preview"] *):not(.wp-color-result):not(.qrms-oz__kapat) {
+	font-size: var(--qa-fs-buton); font-weight: 700; line-height: 1.2; min-height: 44px;
+	display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;
+}
+body.qrms-premium-shell-active #qrms-shell-content .button { padding-inline: 16px; }
+
+/* 11 — Üst etiket */
+body.qrms-premium-shell-active :is(.qrms-shell__breadcrumb, #qrms-shell-content thead th, #qrms-shell-content tfoot th, #qrms-shell-content [class*="stat-label"], #qrms-shell-content [class*="card-label"], #qrms-shell-content [class*="eyebrow"]):not([class*="onizleme"] *) {
+	font-size: var(--qa-fs-ust); font-weight: 700; line-height: 1.3; letter-spacing: 0.08em; text-transform: uppercase; color: var(--qa-ink-soft);
+}
+
+/* Dokunma hedefleri: liste tablosu ve kart bağlantıları */
+body.qrms-premium-shell-active #qrms-shell-content :is(.row-actions a, .wp-list-table td a:not(.row-title), .wp-list-table th a:not(.row-title), .qrms-hub-links a, .subsubsub a, .tablenav a, .qrms-back-link, [class*="links"] a, .qrms-tab, [class*="modnav"] a, .qrms-subpage a) {
+	display: inline-flex; align-items: center; min-height: 44px;
+}
+body.qrms-premium-shell-active #qrms-shell-content .check-column :is(label, input) { cursor: pointer; }
+
+/* Sayılar */
+body.qrms-premium-shell-active #qrms-shell-content :is(td, [class*="sayi"], [class*="count"], [class*="price"], [class*="fiyat"]) { font-variant-numeric: tabular-nums; }
+
+/* Ekrandan kaldırılan ama ekran okuyucuda kalan başlıklar (modül stilleri ezmesin). */
+body.qrms-premium-shell-active #qrms-shell-content .qrms-shell__sr-only {
+	position: absolute !important; width: 1px !important; height: 1px !important; padding: 0 !important; margin: -1px !important;
+	border: 0 !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important;
+}
+
+/* 11 — Rozet, durum etiketi, kod parçası: en küçük metin 12px. */
+body.qrms-premium-shell-active #qrms-shell-content :is([class*="badge"], [class*="pill"], [class*="-tag"]:not(.delete-tag), [class*="state-text"], [class*="delta"], [class*="-note"], [class*="attrs-title"], [class*="attr-default"], [class*="range-value"], [class*="eksen"], [class*="rozet"], [class*="lbl"], [class*="barlabel"], .wp-color-result-text, code, kbd):not([class*="onizleme"] *):not([class*="preview"] *) {
+	font-size: var(--qa-fs-ust); line-height: 1.3;
+}
+body.qrms-premium-shell-active #qrms-shell-content :is([class*="badge"], [class*="pill"], [class*="-tag"]:not(.delete-tag), [class*="state-text"]):not([class*="onizleme"] *):not([class*="preview"] *) { font-weight: 700; }
+body.qrms-premium-shell-active #qrms-shell-content [class*="link-external"] { font-size: var(--qa-fs-yardim); }
+body.qrms-premium-shell-active #qrms-shell-content .qrae-label { font-size: var(--qa-fs-etiket); font-weight: 600; }
+
+/* Dokunma hedefleri (ek): sekmeler, tablo bağlantıları, yön adımları, önizleme kontrolleri. */
+body.qrms-premium-shell-active #qrms-shell-content :is(.nav-tab, table a:not(.button):not(.row-title), .hfb-preview__mode-btn, .hfb-preview__open-panel, .hfb-preview__refresh, [class*="sayfa"]:is(a, button)) {
+	display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
+}
+/* Metin içi bağlantılar: satır düzenini bozmadan dokunma alanı büyür. */
+body.qrms-premium-shell-active #qrms-shell-content :is(.notice, .description, p, li) > a:not(.button):not([class*="btn"]) {
+	padding-block: 13px; margin-block: -13px;
+}
+
+/* Ek: renk seçici, segment/çip seçimleri, önizleme cihaz düğmeleri, dış bağlantılar. */
+body.qrms-premium-shell-active #qrms-shell-content :is(.wp-picker-container .wp-color-result.button, .button-small, [class*="seg-item"], [class*="chip"]:is(a, button), .qrms-cihaz, [class*="preview"] :is([role="tablist"], [class*="toolbar"], [class*="mode"], [class*="device"], [class*="cihaz"]) button, [class*="-toggle"] > button, [class*="link-external"]) {
+	display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box;
+}
+body.qrms-premium-shell-active #qrms-shell-content :is(summary, [class*="aksiyon-metin"]):not([class*="onizleme"] *) { font-size: var(--qa-fs-yardim); }
+body.qrms-premium-shell-active #qrms-shell-content summary { min-height: 44px; display: flex; align-items: center; }
+body.qrms-premium-shell-active #qrms-shell-content summary.qrms-yon__baslik { display: flex; }
+
+/* Yön adımı: ok metinle aynı satırda kalsın (inline-flex oku ayırıyordu). */
+body.qrms-premium-shell-active #qrms-shell-content .qrms-yon__link { display: inline; padding-block: 11px; }
+
+/* Liste tablosu bağlantıları marka renginde (WordPress mavisi değil). */
+body.qrms-premium-shell-active #qrms-shell-content :is(.wp-list-table, .subsubsub, .tablenav) a:not(.button):not([class*="btn"]):not(.current):not([aria-current]) { color: var(--qa-link); }
+body.qrms-premium-shell-active #qrms-shell-content :is(.wp-list-table, .subsubsub) a:not(.button):not([class*="btn"]):not(.current):not([aria-current]):hover { color: var(--qa-gold-ink); }
+body.qrms-premium-shell-active #qrms-shell-content .wp-list-table .row-title { font-size: var(--qa-fs-govde); font-weight: 700; }
+body.qrms-premium-shell-active #qrms-shell-content .tablenav-pages a.button { color: var(--qa-link); border-color: #c9cfca; }
+
+/* ===================== Mobil düzen (≤782) ===================== */
+@media (max-width: 782px) {
+	/* Menü düğmesi sıkışmasın; breadcrumb yalnız bir üst bölüm. */
+	body.qrms-premium-shell-active .qrms-shell__menu-toggle { flex: none; }
+	body.qrms-premium-shell-active .qrms-shell__titles { min-width: 0; flex: 1 1 auto; }
+	body.qrms-premium-shell-active .qrms-shell__bc-ust { display: none; }
+	body.qrms-premium-shell-active .qrms-shell__breadcrumb { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	/* Başlık telefonda 22 px sabit (OKH-1); kelime ortasından bölünmez, çok uzun
+	   tek kelime olursa en son çare olarak kırılır. */
+	body.qrms-premium-shell-active .qrms-shell__title {
+		overflow-wrap: break-word;
+		word-break: normal;
+		hyphens: manual;
+		font-size: 22px;
+	}
+	/* Üst çubuktaki hesap rozeti telefonda yalnız avatar: yan boşluklar daraltılır ki
+	   başlığa yer kalsın. */
+	body.qrms-premium-shell-active .qrms-shell__header { gap: 8px; }
+	body.qrms-premium-shell-active .qrms-shell__header-end { gap: 6px; }
+	body.qrms-premium-shell-active .qrms-shell__header-end .qrms-shell__account-wrap { padding: 2px; }
+	/* Tek kalan (tek sayılı) özet kartı tam genişlikte: yarım boş satır kalmaz. */
+	body.qrms-premium-shell-active #qrms-shell-content .qrms-hub-stats-row-items > .qrms-hub-stat:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+	/* Gereksiz WordPress "Ekran ayarları" düğmesi. */
+	body.qrms-premium-shell-active #screen-meta-links,
+	body.qrms-premium-shell-active #screen-meta { display: none !important; }
+
+	/* Özet kartları ikili (Menü Yönetimi ile aynı). */
+	body.qrms-premium-shell-active #qrms-shell-content .qrms-hub-stats:not(.qrms-hub-stats-stacked),
+	body.qrms-premium-shell-active #qrms-shell-content .qrms-hub-stats-row-items { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+	/* Kaydırılan sekme şeritleri: sağ kenarda solma = "devamı var" ipucu. */
+	/* Solma yalnız gerçekten taşan şeritte (JS .is-tasiyor ekler); alt satıra geçen sekme grupları soluklaşmaz. */
+	body.qrms-premium-shell-active #qrms-shell-content .is-tasiyor:not(.is-sonda) {
+		-webkit-mask-image: linear-gradient(90deg, #000 82%, transparent);
+		mask-image: linear-gradient(90deg, #000 82%, transparent);
+	}
+	body.qrms-premium-shell-active #qrms-shell-content :is(.qrms-modnav, .nav-tab-wrapper) { scrollbar-width: none; scroll-snap-type: x proximity; }
+	body.qrms-premium-shell-active #qrms-shell-content .qrms-modnav > * { scroll-snap-align: start; flex: none; }
+}
+@media (max-width: 359px) {
+	body.qrms-premium-shell-active #qrms-shell-content .qrms-hub-stats-row-items { grid-template-columns: 1fr; }
+}
+
+/* Yön kutusu varken hub giriş paragrafı aynı şeyi tekrar ediyordu. */
+body.qrms-premium-shell-active #qrms-shell-content:has(> .qrms-yon) :is(.qrms-hub-intro, .qrms-overview-intro) { display: none; }
+
+/* Analiz dönem seçimi: hepsi aynı düğme rolü. */
+body.qrms-premium-shell-active #qrms-shell-content :is(.qrms-an-donem, button.qrms-an-donem) {
+	font-size: var(--qa-fs-buton); font-weight: 700; min-height: 44px; display: inline-flex; align-items: center; justify-content: center;
+}
+body.qrms-premium-shell-active #qrms-shell-content .qrms-an-filtre-ozet { font-size: var(--qa-fs-yardim); color: var(--qa-ink-soft); font-variant-numeric: tabular-nums; }
+body.qrms-premium-shell-active #qrms-shell-content .qrms-an-filtre-ozet__etiket { font-weight: 700; margin-right: 4px; }
+body.qrms-premium-shell-active #qrms-shell-content .qrae-preview-collapse { min-height: 44px; padding-inline: 16px; }
+
+/* Marka rengi düğmeler (WordPress mavisi yok). */
+body.qrms-premium-shell-active #qrms-shell-content :is(.button-primary, input[type="submit"].button-primary):not([class*="onizleme"] *) {
+	background: var(--qrms-shell-forest, #0d2b22); border-color: var(--qrms-shell-forest, #0d2b22); color: #fff; box-shadow: none; text-shadow: none;
+}
+body.qrms-premium-shell-active #qrms-shell-content :is(.button-primary, input[type="submit"].button-primary):hover { background: #173226; border-color: #173226; color: #fff; }
+body.qrms-premium-shell-active #qrms-shell-content .button:not(.button-primary):not(.wp-color-result):not(input[type="submit"]):not(#search-submit):not([class*="onizleme"] *) { color: var(--qa-link); border-color: #b9c2bc; }
+body.qrms-premium-shell-active #qrms-shell-content .button:not(.button-primary):not(.wp-color-result):not(input[type="submit"]):not(#search-submit):hover { color: var(--qa-gold-ink); border-color: var(--qa-gold-ink); }
+body.qrms-premium-shell-active #qrms-shell-content :is(.button, input, select, textarea, a):focus-visible { outline: 2px solid var(--qa-gold-ink); outline-offset: 2px; box-shadow: none; }
+
+/* Ürün Ekle: kutu başlıkları sola, altın bağlantı okunur renkte. */
+body.qrms-premium-shell-active #qrms-shell-content .postbox-header { justify-content: flex-start; }
+body.qrms-premium-shell-active #qrms-shell-content .postbox-header .hndle { justify-content: flex-start; text-align: left; flex: 1 1 auto; }
+body.qrms-premium-shell-active #qrms-shell-content .taxonomy-add-new { color: var(--qa-gold-ink) !important; font-size: var(--qa-fs-etiket) !important; font-weight: 700; }
+
+/* Ürün listesi: onay kutusu ürün adıyla aynı hizada. */
+body.qrms-premium-shell-active #qrms-shell-content .wp-list-table tbody :is(td, th) { vertical-align: top; }
+body.qrms-premium-shell-active #qrms-shell-content .wp-list-table tbody .check-column { padding-top: 14px; }
+
+/* Ürün adı bağlantısı satır içi kalır (onay kutusuyla aynı hizada); dokunma alanı dolgu ile büyür. */
+body.qrms-premium-shell-active #qrms-shell-content .wp-list-table .row-title { display: inline; padding-block: 13px; }
+
+/* Liste araması düğmeleri (Ürünlerde Ara, Kategorilerde Ara…): tek tip, marka rengi dolu. */
+body.qrms-premium-shell-active #qrms-shell-content #search-submit {
+	background: var(--qrms-shell-forest, #0d2b22); border-color: var(--qrms-shell-forest, #0d2b22); color: #fff;
+}
+body.qrms-premium-shell-active #qrms-shell-content #search-submit:hover { background: #173226; border-color: #173226; color: #fff; }
+
+/* [hidden] her zaman kazanır: display veren modül/ölçek kuralları gizli öğeyi açmasın. */
+body.qrms-premium-shell-active #qrms-shell-content [hidden] { display: none !important; }
+
+
+/* Okuma ölçüsü: akan metin (açıklama, not, giriş cümlesi) ~75 karakteri geçmesin.
+   1366 px ve üstü ekranda 130+ karakterlik satırlar gözü bir sonraki satırı bulamaz
+   hâle getiriyordu. Tablo hücreleri ve kısa etiketler etkilenmez. */
+body.qrms-premium-shell-active #qrms-shell-content :is(
+	p.description,
+	.qrms-an-panel-note,
+	.qmo-aciklama,
+	.rma-card-desc,
+	.rma-desc,
+	p.qrms-muted,
+	.qrms-hub-intro,
+	.notice p
+) {
+	max-width: 75ch;
+}
+
+
+/* ==========================================================================
+   OKH-1 — Okunabilirlik ve Hiyerarşi Kuralı (uygulama)
+   ========================================================================== */
+body.qrms-premium-shell-active {
+	--qa-gap-h2: 14px;   /* R4: başlık → içerik */
+	--qa-gap-h3: 10px;
+	--qa-gap-h4: 8px;
+	--qa-olcu: 75ch;     /* R3: akan metin genişliği */
+	--qa-kutu-x: 14px;   /* R5: kutu içi metin, yatay asgari boşluk */
+	--qa-kutu-y: 10px;   /* R5: dikey asgari boşluk */
+}
+
+/* R4 — Başlık ile hemen altındaki içerik arasındaki boşluk her yerde aynı.
+   Yalnızca altında blok içerik olan başlıklara uygulanır; simge/rozetle aynı satırda
+   duran başlıklar (flex başlık şeritleri) etkilenmez. */
+body.qrms-premium-shell-active #qrms-shell-content :is(h2, h3):not(.screen-reader-text):not(.qrms-baslik-tekrar):not(summary *):not([class*="preview"] *):not([class*="onizleme"] *):has(+ :is(p, ul, ol, table, form, details, fieldset, .qrms-card, .rma-card, div:not([class*="badge"]):not([class*="chip"]):not([class*="count"]):not([class*="sayi"]))) {
+	margin-bottom: var(--qa-gap-h3);
+}
+body.qrms-premium-shell-active #qrms-shell-content h2:not(.screen-reader-text):not(.qrms-baslik-tekrar):not(summary *):not([class*="preview"] *):not([class*="onizleme"] *):has(+ :is(p, ul, ol, table, form, details, fieldset, .qrms-card, .rma-card, div:not([class*="badge"]):not([class*="chip"]):not([class*="count"]):not([class*="sayi"]))) {
+	margin-bottom: var(--qa-gap-h2);
+}
+body.qrms-premium-shell-active #qrms-shell-content :is(h4, h5, h6):not(summary *):not([class*="preview"] *):has(+ :is(p, ul, ol, table, form, div)) {
+	margin-bottom: var(--qa-gap-h4);
+}
+
+/* R3 — Okunaklı satır kırma (başlıkta dengeli, paragrafta yetim kelimesiz). */
+body.qrms-premium-shell-active #qrms-shell-content :is(h1, h2, h3, h4) { text-wrap: balance; }
+body.qrms-premium-shell-active #qrms-shell-content :is(p, .description) { text-wrap: pretty; }
+
+/* R5 — Kutu içi metin kenara yapışmasın: özet/başlık şeritleri. */
+body.qrms-premium-shell-active #qrms-shell-content :is(.qrms-yon > summary, .rma-details > summary, details.qrms-card > summary) {
+	padding-inline: var(--qa-kutu-x);
+	padding-block: var(--qa-kutu-y);
+}
+
+/* Hızlı düzenle düğmesi (button.button-link) satır bağlantılarıyla aynı görünür; kabuk içindeki tüm listelerde. */
+body.qrms-premium-shell-active #qrms-shell-content .row-actions button.button-link {
+	color: var(--qa-link);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	text-decoration: none;
+}
+body.qrms-premium-shell-active #qrms-shell-content .row-actions button.button-link:hover,
+body.qrms-premium-shell-active #qrms-shell-content .row-actions button.button-link:focus { color: var(--qa-gold-ink); }

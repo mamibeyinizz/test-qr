@@ -1,0 +1,415 @@
+/**
+ * QR Masa — Masalar yönetim ekranı.
+ *
+ * Ortak `_qmo-ortak/assets/css/admin.css` yalnızca masaüstü kuralları taşır
+ * (tek bir @media kuralı yoktu). Bu dosya ekranı mobile taşır: geniş tablo
+ * dar ekranda `data-label` başlıklarıyla kart görünümüne döner, formlar tek
+ * sütuna iner, dokunma hedefleri büyür — yorum-feedback ve restoran-menu
+ * yönetim ekranlarındaki desenin aynısı.
+ *
+ * Kapsam: yalnızca `.qmo-wrap` içi. WordPress'in sol menüsüne, admin bar'ına
+ * ya da wrap dışına kural yazılmaz.
+ */
+
+/* ---------------------------------------------------------------
+   OLUŞTURMA KUTULARI — tek masa + toplu, yan yana
+--------------------------------------------------------------- */
+
+.qmo-wrap .qmo-add-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	margin: 20px 0;
+	max-width: 1000px;
+}
+
+.qmo-wrap .qmo-add-grid .qmo-add-box {
+	display: flex;
+	flex-direction: column;
+	margin: 0;
+	max-width: none;
+}
+
+.qmo-wrap .qmo-add-box h3 {
+	margin: 0 0 14px;
+}
+
+.qmo-wrap .qmo-add-box .description {
+	margin-top: auto;
+	padding-top: 12px;
+}
+
+.qmo-form {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+.qmo-field {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 0;
+}
+
+.qmo-field label {
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qmo-wrap .qmo-field input {
+	max-width: 100%;
+	width: 100%;
+}
+
+.qmo-field-row {
+	display: flex;
+	gap: 12px;
+}
+
+.qmo-field-row .qmo-field {
+	flex: 1 1 0;
+}
+
+.qmo-form .button {
+	align-self: flex-start;
+}
+
+/* Toplu oluşturma önizlemesi: ne oluşacağı gönderilmeden görünür. */
+.qmo-onizleme {
+	color: #50575e;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12.5px;
+	line-height: 1.5;
+	margin: 0;
+	min-height: 19px;
+	overflow-wrap: anywhere;
+}
+
+/* ---------------------------------------------------------------
+   GRUP FİLTRESİ — slug önekine göre çipler
+--------------------------------------------------------------- */
+
+.qmo-filtre {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0 0 14px;
+}
+
+.qmo-wrap .qmo-chip {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 999px;
+	color: #1d2327;
+	cursor: pointer;
+	font-size: 13px;
+	line-height: 1.5;
+	min-height: 32px;
+	padding: 5px 14px;
+	transition: border-color 0.15s ease, background 0.15s ease;
+}
+
+.qmo-wrap .qmo-chip:hover,
+.qmo-wrap .qmo-chip:focus {
+	border-color: #c9a84c;
+}
+
+.qmo-wrap .qmo-chip:focus-visible {
+	outline: 2px solid #c9a84c;
+	outline-offset: 2px;
+}
+
+.qmo-wrap .qmo-chip.is-active {
+	background: #1d2327;
+	border-color: #1d2327;
+	color: #fff;
+}
+
+.qmo-chip-sayi {
+	opacity: 0.65;
+	font-variant-numeric: tabular-nums;
+}
+
+/* ---------------------------------------------------------------
+   TÜMÜNÜ YAZDIR — toplu PDF butonu
+--------------------------------------------------------------- */
+
+.qmo-wrap .qmo-toplu-islem {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin: 0 0 14px;
+}
+
+.qmo-wrap .qmo-toplu-islem .description {
+	margin: 0;
+}
+
+/* ---------------------------------------------------------------
+   MASA ADI DÜZENLEME — satır içi ad değiştirme
+--------------------------------------------------------------- */
+
+.qmo-wrap .qmo-name-cell {
+	min-width: 0;
+}
+
+.qmo-wrap .qmo-edit-form {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.qmo-wrap .qmo-edit-form[hidden] {
+	display: none;
+}
+
+.qmo-wrap .qmo-edit-input {
+	max-width: 220px;
+	min-width: 0;
+}
+
+/* ---------------------------------------------------------------
+   KART GRID — masa başına bir kutu
+--------------------------------------------------------------- */
+
+.qmo-wrap .qmo-masa-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	margin: 0 0 20px;
+}
+
+/* Filtre JS'i hidden attribute'u kullanır; grid/flex bunu ezmesin. */
+.qmo-wrap .qmo-row[hidden],
+.qmo-wrap .qmo-bos-filtre[hidden],
+.qmo-wrap .qmo-name-display[hidden] {
+	display: none !important;
+}
+
+.qmo-wrap .qmo-bos-filtre,
+.qmo-wrap .qmo-bos-durum {
+	background: #fff;
+	border: 1px dashed #dcdcde;
+	border-radius: 14px;
+	color: #50575e;
+	grid-column: 1 / -1;
+	padding: 24px;
+	text-align: center;
+}
+
+.qmo-wrap .qmo-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 14px;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	min-width: 0;
+	padding: 18px;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.qmo-wrap .qmo-card:hover {
+	border-color: #c9a84c;
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+	transform: translateY(-2px);
+}
+
+.qmo-wrap .qmo-card-head {
+	align-items: center;
+	display: flex;
+	gap: 8px;
+	justify-content: center;
+	min-width: 0;
+	padding-top: 6px;
+	position: relative;
+}
+
+.qmo-wrap .qmo-card .qmo-name-cell {
+	flex: 1 1 auto;
+	/* Uzun masa adı sağ üstteki #ID rozetinin altına girmesin. */
+	padding-inline: 44px;
+	text-align: center;
+}
+
+/* Düzenleme açıkken rozet gizlenir, form tam genişlik kullanır. */
+.qmo-wrap .qmo-card-head:has(.qmo-edit-form:not([hidden])) .qmo-card-id {
+	display: none;
+}
+
+.qmo-wrap .qmo-card-head:has(.qmo-edit-form:not([hidden])) .qmo-name-cell {
+	padding-inline: 0;
+}
+
+.qmo-wrap .qmo-card .qmo-name-display strong {
+	color: #1d2327;
+	font-size: clamp(18px, 2.2vw, 24px);
+	line-height: 1.25;
+	overflow-wrap: anywhere;
+}
+
+.qmo-wrap .qmo-card-id {
+	background: #f0f0f1;
+	border-radius: 999px;
+	color: #646970;
+	font-size: 11px;
+	padding: 2px 8px;
+	position: absolute;
+	right: 0;
+	top: -6px;
+}
+
+.qmo-wrap .qmo-card .qmo-edit-form {
+	justify-content: center;
+}
+
+.qmo-wrap .qmo-card .qmo-edit-input {
+	flex: 1 1 100%;
+	max-width: none;
+}
+
+/* Kopyalanabilir adres */
+.qmo-wrap .qmo-link-box {
+	align-items: center;
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	display: flex;
+	gap: 4px;
+	padding: 2px 2px 2px 10px;
+}
+
+.qmo-wrap .qmo-link-input,
+.qmo-wrap .qmo-link-input:focus {
+	background: transparent;
+	border: 0;
+	box-shadow: none;
+	color: #1d2327;
+	flex: 1 1 auto;
+	font-family: Consolas, Monaco, monospace;
+	font-size: 12px;
+	min-width: 0;
+	outline: 0;
+	padding: 0;
+	text-overflow: ellipsis;
+	width: 100%;
+}
+
+.qmo-wrap .qmo-link-copy {
+	align-items: center;
+	background: transparent;
+	border: 0;
+	border-radius: 8px;
+	color: #50575e;
+	cursor: pointer;
+	display: inline-flex;
+	flex: 0 0 auto;
+	height: 36px;
+	justify-content: center;
+	width: 36px;
+}
+
+.qmo-wrap .qmo-link-copy:hover,
+.qmo-wrap .qmo-link-copy:focus-visible,
+.qmo-wrap .qmo-link-copy.is-ok {
+	background: #c9a84c;
+	color: #fff;
+}
+
+.qmo-wrap .qmo-link-copy:focus-visible {
+	outline: 2px solid #1d2327;
+	outline-offset: 1px;
+}
+
+/* Kare QR alanı */
+.qmo-wrap .qmo-qr-wrap {
+	aspect-ratio: 1 / 1;
+	background: #fff;
+	border: 1px solid #ececec;
+	border-radius: 12px;
+	box-sizing: border-box;
+	padding: 10px;
+	width: 100%;
+}
+
+.qmo-wrap .qmo-card .qmo-qr-preview {
+	background: #fafafa;
+	border: 0;
+	display: block;
+	height: 100%;
+	object-fit: contain;
+	width: 100%;
+}
+
+/* Düzenle | Sil  /  PNG | PDF */
+.qmo-wrap .qmo-card-actions {
+	display: grid;
+	gap: 8px;
+	grid-template-columns: 1fr 1fr;
+}
+
+.qmo-wrap .qmo-card-actions .button {
+	justify-content: center;
+	margin: 0;
+	min-height: 40px;
+	text-align: center;
+}
+
+.qmo-wrap .qmo-card-actions .qmo-sil-btn {
+	align-items: center;
+	display: inline-flex;
+}
+
+.qmo-sr-live {
+	border: 0;
+	clip: rect(0 0 0 0);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	position: absolute;
+	width: 1px;
+}
+
+@media screen and (max-width: 782px) {
+	.qmo-wrap .qmo-add-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.qmo-wrap .qmo-form .button {
+		align-self: stretch;
+		text-align: center;
+	}
+}
+
+@media screen and (max-width: 480px) {
+	.qmo-wrap .qmo-masa-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Dokunmatik: parmakla rahat kullanılabilir hedefler. */
+@media (pointer: coarse) {
+	.qmo-wrap .qmo-chip {
+		min-height: 44px;
+		padding: 10px 18px;
+	}
+
+	.qmo-wrap .qmo-field input {
+		font-size: 16px; /* iOS Safari alana odaklanınca yakınlaştırmasın. */
+		min-height: 44px;
+	}
+
+	.qmo-wrap .qmo-card-actions .button,
+	.qmo-wrap .qmo-form .button {
+		min-height: 44px;
+	}
+
+	.qmo-wrap .qmo-link-input {
+		font-size: 16px;
+	}
+}

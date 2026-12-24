@@ -1,0 +1,4019 @@
+/* =====================================================================
+   QR MENÜ — ADMIN ARAYÜZ STİLLERİ
+
+   Marka kimliği: koyu zemin + altın vurgu (frontend menü temasıyla
+   uyumlu). Tüm koyu kurallar .rma-admin kapsamındadır — bu sınıf
+   yalnızca eklentinin kendi "Ayarlar" ekranında bulunur. Ürün listesi
+   ve ürün düzenleme ekranları standart WordPress görünümünde kalır.
+
+   WordPress'in sol menüsüne, admin bar'ına veya .rma-admin dışındaki
+   hiçbir alana kural yazılmaz.
+===================================================================== */
+
+/* WP çekirdeği zaten box-sizing:border-box uygular, ama bu kural ona
+   bağımlı kalmadan burada da tekrarlanır: aksi hâlde width:100% + padding
+   içeren herhangi bir öğe (bkz. .rma-vitrin-preview-card) konteynerini
+   padding kadar taşırabilir — canlı önizleme sütunundaki taşma
+   hatasının kök nedenlerinden biri buydu. */
+.rma-admin,
+.rma-admin *,
+.rma-admin *::before,
+.rma-admin *::after {
+    box-sizing: border-box;
+}
+
+.rma-admin {
+    --rma-a-accent:      #c9a84c;
+    --rma-a-accent-soft: rgba(201, 168, 76, .14);
+    --rma-a-accent-dim:  rgba(201, 168, 76, .32);
+    --rma-a-accent-hi:   #e0c369;
+    --rma-a-page:        #0a0a0a;
+    --rma-a-surface:     #131313;
+    --rma-a-surface-2:   #1a1a1a;
+    --rma-a-raised:      #202020;
+    --rma-a-border:      #2e2e2e;
+    --rma-a-border-soft: #242424;
+    --rma-a-text:        #f5f0e8;
+    --rma-a-text-soft:   #c6c1b8;
+    --rma-a-muted:       #8f8a82;
+    --rma-a-success:     #3fbf67;
+    --rma-a-danger:      #e05252;
+    --rma-a-radius:      10px;
+
+    background: var(--rma-a-page);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, .35);
+    color: var(--rma-a-text);
+    margin-right: 20px;
+    margin-top: 20px;
+    overflow: hidden;
+    padding: 28px 30px 34px;
+    position: relative;
+}
+
+/* Üstte ince altın şerit — panelin markalı olduğunu belli eden imza */
+.rma-admin::before {
+    background: linear-gradient(90deg, var(--rma-a-accent), rgba(201, 168, 76, .15) 65%, transparent);
+    content: '';
+    height: 3px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.rma-admin h1 {
+    color: var(--rma-a-text);
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: -.01em;
+    margin: 0 0 4px;
+    padding: 0;
+}
+
+.rma-admin h1::before {
+    color: var(--rma-a-accent);
+    content: '◆';
+    font-size: 16px;
+    margin-right: 10px;
+    vertical-align: 2px;
+}
+
+.rma-admin-intro {
+    color: var(--rma-a-muted);
+    font-size: 13px;
+    margin: 0 0 22px;
+    max-width: 780px;
+}
+
+.rma-admin p,
+.rma-admin li,
+.rma-admin td {
+    color: var(--rma-a-text-soft);
+}
+
+.rma-admin strong {
+    color: var(--rma-a-text);
+}
+
+.rma-admin a:not(.button) {
+    color: var(--rma-a-accent);
+}
+
+.rma-admin a:not(.button):hover {
+    color: var(--rma-a-accent-hi);
+}
+
+.rma-admin code {
+    background: var(--rma-a-raised);
+    border-radius: 3px;
+    color: var(--rma-a-accent);
+    font-size: 12px;
+    padding: 2px 6px;
+}
+
+/* ---------------------------------------------------------------
+   GERİ BAĞLANTISI — alt sayfalardan başlangıç ekranına
+--------------------------------------------------------------- */
+.rma-admin .rma-back-link {
+    color: var(--rma-a-muted);
+    display: inline-block;
+    font-size: 13px;
+    margin-bottom: 10px;
+    min-height: 24px;
+    text-decoration: none;
+}
+
+.rma-admin .rma-back-link:hover,
+.rma-admin .rma-back-link:focus {
+    color: var(--rma-a-accent);
+}
+
+/* ---------------------------------------------------------------
+   BÖLÜM KISAYOLLARI — "Diğer Ayarlar" sayfası
+--------------------------------------------------------------- */
+.rma-anchor-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 0 0 20px;
+}
+
+.rma-admin .rma-anchor-nav a {
+    align-items: center;
+    background: var(--rma-a-surface);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 20px;
+    color: var(--rma-a-text-soft);
+    display: inline-flex;
+    font-size: 13px;
+    min-height: 40px;
+    padding: 8px 18px;
+    text-decoration: none;
+}
+
+.rma-admin .rma-anchor-nav a:hover,
+.rma-admin .rma-anchor-nav a:focus {
+    border-color: var(--rma-a-accent);
+    color: var(--rma-a-accent);
+}
+
+/* ---------------------------------------------------------------
+   KART / PANEL
+--------------------------------------------------------------- */
+.rma-card {
+    background: var(--rma-a-surface);
+    border: 1px solid var(--rma-a-border);
+    border-radius: var(--rma-a-radius);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, .38);
+    max-width: 900px;
+    padding: 28px 30px;
+    position: relative;
+}
+
+.rma-card + .rma-card {
+    margin-top: 18px;
+}
+
+.rma-card-title {
+    color: var(--rma-a-text);
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 6px;
+    padding: 0;
+}
+
+.rma-card-desc {
+    color: var(--rma-a-muted);
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0 0 22px;
+}
+
+/* ---------------------------------------------------------------
+   BÖLÜM BAŞLIĞI — altın, uppercase
+--------------------------------------------------------------- */
+.rma-section {
+    margin-bottom: 30px;
+}
+
+.rma-section:last-child {
+    margin-bottom: 0;
+}
+
+.rma-section-title {
+    border-bottom: 1px solid var(--rma-a-accent-dim);
+    color: var(--rma-a-accent);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .09em;
+    margin: 0 0 16px;
+    padding-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.rma-section-desc {
+    color: var(--rma-a-muted);
+    font-size: 13px;
+    margin: -8px 0 16px;
+}
+
+/* ---------------------------------------------------------------
+   BİLDİRİM / TOAST
+--------------------------------------------------------------- */
+.rma-toast {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-left: 3px solid var(--rma-a-success);
+    border-radius: 6px;
+    color: var(--rma-a-text);
+    display: none;
+    margin-bottom: 16px;
+    max-width: 900px;
+    padding: 12px 18px;
+}
+
+/* WordPress'in kendi bildirim kutuları koyu zeminde okunur hale gelir */
+.rma-admin .updated,
+.rma-admin .error,
+.rma-admin .notice {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 6px;
+    box-shadow: none;
+    color: var(--rma-a-text);
+    margin: 0 0 18px;
+    max-width: 900px;
+    padding: 4px 18px;
+}
+
+.rma-admin .updated {
+    border-left: 3px solid var(--rma-a-success);
+}
+
+.rma-admin .error {
+    border-left: 3px solid var(--rma-a-danger);
+}
+
+.rma-admin .updated p,
+.rma-admin .error p,
+.rma-admin .notice p {
+    color: var(--rma-a-text);
+}
+
+/* ---------------------------------------------------------------
+   FORM — WordPress form-table koyu zemine uyarlanır
+--------------------------------------------------------------- */
+.rma-admin .rma-form-table {
+    margin: 0;
+}
+
+.rma-admin .form-table th {
+    color: var(--rma-a-text);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 16px 10px 16px 0;
+    width: 210px;
+}
+
+.rma-admin .form-table td {
+    color: var(--rma-a-text-soft);
+    padding: 14px 10px;
+}
+
+.rma-admin .form-table label {
+    color: var(--rma-a-text);
+}
+
+.rma-desc,
+.rma-admin .description {
+    color: var(--rma-a-muted);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+/* Metin / seçim alanları */
+.rma-admin input[type="text"],
+.rma-admin input[type="number"],
+.rma-admin input[type="search"],
+.rma-admin input[type="url"],
+.rma-admin select,
+.rma-admin textarea {
+    background: var(--rma-a-raised);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 6px;
+    box-shadow: none;
+    color: var(--rma-a-text);
+    min-height: 34px;
+}
+
+.rma-admin input[type="text"]:focus,
+.rma-admin input[type="number"]:focus,
+.rma-admin select:focus,
+.rma-admin textarea:focus {
+    border-color: var(--rma-a-accent);
+    box-shadow: 0 0 0 1px var(--rma-a-accent);
+    outline: none;
+}
+
+/* Açılır menü oku.
+
+   Yukarıdaki kural `background` KISAYOLUNU kullanıyor; kısayol,
+   yazılmayan tüm background-* longhand'lerini başlangıç değerine
+   döndürür (repeat / 0% 0% / auto) ve WordPress'in kendi select
+   kuralındaki `no-repeat right 5px top 55% / 16px 16px` değerlerini de
+   siler. Ok ikonu yalnızca `background-image` ile eklenirse — SVG'nin
+   intrinsic boyutu da olmadığından — kutu yüksekliği kadar kare olarak
+   ölçeklenip select'in tüm genişliği boyunca DÖŞENİR: metnin üstünde
+   yan yana onlarca ok. Bu yüzden konum, tekrar ve boyut burada
+   longhand olarak TAM yazılır; kısayola geri dönülmemeli. */
+.rma-admin select {
+    -webkit-appearance: none;
+    appearance: none;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path fill="%23c9a84c" d="M5 6l5 5 5-5 2 1-7 7-7-7z"/></svg>');
+    background-position: right 10px center;
+    background-repeat: no-repeat;
+    background-size: 16px 16px;
+    /* Okun altına metin girmesin; uzun yazı tipi adları noktalanır. */
+    padding-left: 10px;
+    padding-right: 34px;
+    text-overflow: ellipsis;
+}
+
+.rma-admin input[type="file"] {
+    background: var(--rma-a-raised);
+    border: 1px dashed var(--rma-a-border);
+    border-radius: 6px;
+    color: var(--rma-a-text-soft);
+    max-width: 100%;
+    padding: 10px 12px;
+}
+
+.rma-admin input[type="file"]::file-selector-button {
+    background: var(--rma-a-accent);
+    border: none;
+    border-radius: 4px;
+    color: #0a0a0a;
+    cursor: pointer;
+    font-weight: 600;
+    margin-right: 12px;
+    padding: 6px 14px;
+}
+
+.rma-admin input[type="range"] {
+    accent-color: var(--rma-a-accent);
+    width: 200px;
+}
+
+.rma-admin input[type="checkbox"],
+.rma-admin input[type="radio"] {
+    accent-color: var(--rma-a-accent);
+    background: var(--rma-a-raised);
+    border-color: var(--rma-a-border);
+}
+
+.rma-range-row {
+    align-items: center;
+    display: flex;
+    gap: 14px;
+}
+
+.rma-range-val {
+    background: var(--rma-a-accent-soft);
+    border-radius: 4px;
+    color: var(--rma-a-accent);
+    font-size: 12px;
+    font-weight: 700;
+    min-width: 58px;
+    padding: 3px 8px;
+    text-align: center;
+}
+
+.rma-select-wide {
+    min-width: 220px;
+}
+
+.rma-select-narrow {
+    min-width: 140px;
+}
+
+.rma-check-row {
+    align-items: center;
+    color: var(--rma-a-text-soft);
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+}
+
+.rma-check-row input[type="checkbox"] {
+    height: 16px;
+    width: 16px;
+}
+
+/* Ayar sayfasındaki aç/kapa anahtarı. Ürün listesindeki .rma-switch ile
+   aynı ölçü; renkler bu ekranın koyu paletinden gelir. Liste CSS'i
+   (rma-admin-list.css) burada yüklenmez. */
+.rma-admin .rma-switch {
+    display: inline-block;
+    flex: 0 0 auto;
+    height: 24px;
+    position: relative;
+    width: 44px;
+}
+
+.rma-admin .rma-switch input {
+    height: 0;
+    opacity: 0;
+    width: 0;
+}
+
+.rma-admin .rma-slider {
+    background: var(--rma-a-raised);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 24px;
+    bottom: 0;
+    cursor: pointer;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    transition: .3s;
+}
+
+.rma-admin .rma-slider:before {
+    background: #fff;
+    border-radius: 50%;
+    bottom: 3px;
+    content: '';
+    height: 16px;
+    left: 4px;
+    position: absolute;
+    transition: .3s;
+    width: 16px;
+}
+
+.rma-admin .rma-switch input:checked + .rma-slider {
+    background: var(--rma-a-accent);
+    border-color: var(--rma-a-accent);
+}
+
+.rma-admin .rma-switch input:checked + .rma-slider:before {
+    transform: translateX(20px);
+}
+
+/* Hizalama seçici — "Renk seçin" düğmeleriyle aynı yüzey/kenarlık dili.
+   Radio girdisi görünmez ama odaklanabilir kalır: klavye ve ekran
+   okuyucu doğal çalışır, seçili düğme altın vurgu alır. */
+.rma-align-group {
+    display: flex;
+    gap: 8px;
+}
+
+.rma-admin .rma-align-btn {
+    align-items: center;
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: var(--rma-a-radius);
+    color: var(--rma-a-text-soft);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 7px;
+    padding: 8px 12px;
+    transition: border-color .18s, background .18s, color .18s;
+}
+
+.rma-admin .rma-align-btn:hover {
+    border-color: var(--rma-a-accent-dim);
+}
+
+.rma-admin .rma-align-btn.is-selected,
+.rma-admin .rma-align-btn:has(.rma-align-input:checked) {
+    background: var(--rma-a-accent-soft);
+    border-color: var(--rma-a-accent);
+    color: var(--rma-a-accent);
+}
+
+.rma-admin .rma-align-btn:focus-within {
+    box-shadow: 0 0 0 2px var(--rma-a-accent-dim);
+}
+
+.rma-admin .rma-align-input {
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    width: 1px;
+}
+
+.rma-admin .rma-align-ic {
+    fill: currentColor;
+    flex: none;
+}
+
+.rma-align-label {
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------
+   BUTONLAR — altın marka rengi (yalnızca .rma-admin içinde)
+--------------------------------------------------------------- */
+.rma-admin .button,
+.rma-admin .button-secondary {
+    background: var(--rma-a-raised);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 6px;
+    box-shadow: none;
+    color: var(--rma-a-text);
+    font-weight: 500;
+    height: auto;
+    padding: 7px 16px;
+    text-shadow: none;
+    transition: border-color .18s, color .18s, background-color .18s;
+}
+
+.rma-admin .button:hover,
+.rma-admin .button-secondary:hover {
+    background: var(--rma-a-surface-2);
+    border-color: var(--rma-a-accent);
+    color: var(--rma-a-accent);
+}
+
+.rma-admin .button:focus {
+    border-color: var(--rma-a-accent);
+    box-shadow: 0 0 0 1px var(--rma-a-accent);
+    color: var(--rma-a-accent);
+    outline: none;
+}
+
+.rma-admin .button-primary {
+    background: var(--rma-a-accent);
+    border: 1px solid var(--rma-a-accent);
+    border-radius: 6px;
+    box-shadow: none;
+    color: #0a0a0a;
+    font-weight: 700;
+    letter-spacing: .01em;
+    padding: 8px 22px;
+    text-shadow: none;
+}
+
+.rma-admin .button-primary:hover,
+.rma-admin .button-primary:focus {
+    background: var(--rma-a-accent-hi);
+    border-color: var(--rma-a-accent-hi);
+    box-shadow: 0 2px 12px rgba(201, 168, 76, .3);
+    color: #0a0a0a;
+}
+
+.rma-admin .button-primary:active {
+    background: var(--rma-a-accent);
+    color: #0a0a0a;
+}
+
+/* ---------------------------------------------------------------
+   RENK SEÇİCİ (wpColorPicker / Iris) — koyu çerçeveye uyarlanır.
+   Iris'in kendi renk tuvaline (gradient kareler) dokunulmaz.
+--------------------------------------------------------------- */
+.rma-admin .wp-picker-container .wp-color-result.button {
+    background: var(--rma-a-raised);
+    border-color: var(--rma-a-border);
+}
+
+.rma-admin .wp-picker-container .wp-color-result.button:hover,
+.rma-admin .wp-picker-container .wp-color-result.button:focus {
+    background: var(--rma-a-raised);
+    background-color: unset;
+    border-color: var(--rma-a-border);
+    box-shadow: none;
+    color: var(--rma-a-text-soft);
+    outline: none;
+}
+
+.rma-admin .wp-color-result-text {
+    background: var(--rma-a-surface-2);
+    border-left-color: var(--rma-a-border);
+    color: var(--rma-a-text-soft);
+}
+
+.rma-admin .wp-picker-container .wp-color-result:hover .wp-color-result-text {
+    color: var(--rma-a-accent);
+}
+
+/* Hex alanı class'ı `rma-color-picker` (wpColorPicker sarmaladıktan sonra
+   da öyle kalır); `.wp-color-picker` sınıfı bu input'ta yoktur. Class
+   şartsız `input[type="text"]` — bkz. qr-calisma-saatleri/admin.css. */
+.rma-admin .wp-picker-input-wrap input[type="text"] {
+    background: var(--rma-a-raised);
+    border-color: var(--rma-a-border);
+    color: var(--rma-a-text);
+}
+
+.rma-admin .wp-picker-holder {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 6px;
+    padding: 6px;
+}
+
+/* Kapalıyken hex satırı ve Iris paleti görünmesin. WP açıkken
+   `.wp-picker-active` ekler; o sınıfta bu kural uygulanmaz, böylece
+   paletin açılma davranışı değişmez. */
+.rma-admin .wp-picker-container:not(.wp-picker-active) .wp-picker-input-wrap,
+.rma-admin .wp-picker-container:not(.wp-picker-active) .wp-picker-holder {
+    display: none;
+}
+
+.rma-admin .iris-picker {
+    background: var(--rma-a-surface-2);
+    border-color: var(--rma-a-border);
+}
+
+.rma-admin .iris-picker .iris-square-inner {
+    border-radius: 3px;
+}
+
+/* ---------------------------------------------------------------
+   SEÇİM KARTLARI — nav presetleri, gösterge, öneri modu
+--------------------------------------------------------------- */
+.rma-choice-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+}
+
+.rma-choice {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 9px;
+    cursor: pointer;
+    display: block;
+    overflow: hidden;
+    padding: 0;
+    position: relative;
+    text-align: left;
+    transition: border-color .18s, box-shadow .18s, transform .18s;
+}
+
+.rma-choice:hover {
+    border-color: var(--rma-a-accent-dim);
+    transform: translateY(-1px);
+}
+
+.rma-choice.is-selected {
+    border-color: var(--rma-a-accent);
+    box-shadow: 0 0 0 1px var(--rma-a-accent), 0 4px 18px rgba(201, 168, 76, .16);
+}
+
+.rma-choice-pad {
+    padding: 14px 12px;
+    text-align: center;
+}
+
+.rma-choice-name {
+    color: var(--rma-a-text);
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rma-choice.is-selected .rma-choice-name {
+    color: var(--rma-a-accent);
+}
+
+.rma-choice-sub {
+    color: var(--rma-a-muted);
+    display: block;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 5px;
+}
+
+.rma-badge {
+    background: var(--rma-a-accent);
+    border-radius: 10px;
+    color: #0a0a0a;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 9px;
+    position: absolute;
+    right: 8px;
+    top: 8px;
+}
+
+/* Nav tasarım preset önizlemesi — iç renkler frontend verisidir ve
+   inline gelir; burada yalnızca yerleşim/çerçeve tanımlanır. */
+.rma-preset-preview {
+    border-bottom: 1px solid var(--rma-a-border);
+    padding: 16px 10px 12px;
+}
+
+.rma-preset-strip {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+}
+
+.rma-preset-chip {
+    border-radius: 3px;
+    font-size: 12px;
+    padding: 4px 10px;
+}
+
+.rma-preset-chip.is-active {
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.rma-preset-meta {
+    padding: 12px 14px 14px;
+}
+
+/* ---------------------------------------------------------------
+   KAYAR BAŞLIK — CANLI ÖNİZLEME
+   Nav'ın kendi görünümü assets/css/rma-nav.css'ten gelir (frontend ile
+   ortak dosya). Buradaki kurallar yalnızca önizlemenin admin içindeki
+   çerçevesini/konumunu tanımlar.
+--------------------------------------------------------------- */
+.rma-preview-section {
+    margin-top: 26px;
+}
+
+.rma-nav-preview {
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Önizleme dekoratiftir: tıklama/imleç etkileşimi olmasın */
+.rma-nav-preview,
+.rma-nav-preview .rma-nav-btn {
+    cursor: default;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Frontend'de nav yatay kaydırılabilir; önizlemede çubuk görünmesin */
+.rma-nav-preview .rma-nav {
+    overflow-x: hidden;
+}
+
+/* ---------------------------------------------------------------
+   MENÜ RENKLERİ — CANLI ÖNİZLEME
+
+   "2. Renkleri Özelleştir" kartının üstünde minyatür menü sahnesi.
+   Görünüm --qrms-* değişkenlerinden sürülür (JS applyCssVars).
+   position:sticky, .rma-admin overflow:hidden ile kırılır; bu yüzden
+   bu sayfada overflow kapatılır (canlı önizlemelerdeki aynı gerekçe).
+--------------------------------------------------------------- */
+.rma-admin:has(.rma-color-preview-dock) {
+    overflow: visible;
+}
+
+.rma-admin:has(.rma-color-preview-dock)::before {
+    border-radius: 14px 14px 0 0;
+}
+
+.rma-color-preview-dock {
+    background: var(--rma-a-surface);
+    border: 1px solid var(--rma-a-border);
+    border-radius: var(--rma-a-radius);
+    box-shadow: 0 2px 16px rgba(0, 0, 0, .38);
+    margin: 0 0 18px;
+    max-width: 900px;
+    padding: 12px 14px 14px;
+    position: sticky;
+    top: 46px;
+    z-index: 20;
+}
+
+@media screen and (min-width: 783px) {
+    /* Masaüstünde sütunda sabit kalır (WP menüsünü örtmez). */
+    .rma-color-preview-dock {
+        position: sticky;
+        top: 32px;
+    }
+}
+
+.rma-color-preview-head {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin: 0 0 8px;
+}
+
+.rma-color-preview-kicker {
+    color: var(--rma-a-muted);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .04em;
+    margin: 0;
+    text-transform: uppercase;
+}
+
+.rma-cp-shuffle {
+    background: none;
+    border: 0;
+    color: var(--rma-a-accent);
+    cursor: pointer;
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+    padding: 0;
+}
+
+.rma-cp-shuffle:hover,
+.rma-cp-shuffle:focus {
+    text-decoration: underline;
+}
+
+.rma-cp-shuffle:disabled {
+    cursor: wait;
+    opacity: .55;
+}
+
+.rma-color-preview {
+    --qrms-accent-dim: color-mix(in srgb, var(--qrms-accent) 40%, transparent);
+    pointer-events: none;
+    user-select: none;
+}
+
+.rma-color-preview-stage {
+    background: var(--qrms-bg);
+    border: 1px solid var(--qrms-border);
+    border-radius: 10px;
+    color: var(--qrms-text);
+    overflow: hidden;
+    padding-bottom: 10px;
+}
+
+.rma-cp-toolbar {
+    align-items: center;
+    background: var(--qrms-toolbar-bg);
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+}
+
+.rma-cp-search {
+    background: var(--qrms-card);
+    border: 1px solid var(--qrms-border);
+    border-radius: 8px;
+    color: var(--qrms-desc);
+    flex: 1 1 auto;
+    font-size: 12px;
+    min-width: 0;
+    padding: 8px 10px;
+}
+
+.rma-cp-filter {
+    background: var(--qrms-card);
+    border: 1.5px solid var(--qrms-filter-btn-border);
+    border-radius: 8px;
+    color: var(--qrms-filter-btn-text);
+    flex: 0 0 auto;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 8px 10px;
+}
+
+.rma-cp-heading {
+    align-items: center;
+    color: var(--qrms-section-title);
+    display: flex;
+    font-size: 13px;
+    font-weight: 700;
+    gap: 8px;
+    margin: 12px 10px 8px;
+}
+
+.rma-cp-heading::before {
+    background: linear-gradient(90deg, var(--qrms-accent), transparent);
+    content: '';
+    display: block;
+    flex-shrink: 0;
+    height: 1px;
+    width: 18px;
+}
+
+.rma-cp-item {
+    align-items: center;
+    background: var(--qrms-card);
+    border: 1px solid var(--qrms-border);
+    border-radius: 10px;
+    display: flex;
+    gap: 10px;
+    justify-content: space-between;
+    margin: 0 10px 10px;
+    padding: 10px 12px;
+}
+
+.rma-cp-thumb {
+    border-radius: 8px;
+    flex-shrink: 0;
+    height: 40px;
+    object-fit: cover;
+    width: 40px;
+}
+
+.rma-cp-item-main {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rma-cp-name {
+    color: var(--qrms-text);
+    font-size: 13px;
+    font-weight: 700;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rma-cp-desc {
+    color: var(--qrms-desc);
+    font-size: 11px;
+    line-height: 1.4;
+    margin-top: 2px;
+}
+
+.rma-cp-price {
+    color: var(--qrms-accent);
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.rma-cp-modal {
+    background: var(--qrms-modal-bg);
+    border: 1px solid var(--qrms-border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin: 0 10px;
+    padding: 8px 10px;
+}
+
+.rma-cp-modal-label {
+    color: var(--qrms-desc);
+    font-size: 10px;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+}
+
+.rma-cp-modal-title {
+    color: var(--qrms-text);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+@keyframes rma-preview-hl {
+    0% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+    30% {
+        box-shadow: 0 0 0 3px var(--qrms-accent);
+    }
+    100% {
+        box-shadow: 0 0 0 0 transparent;
+    }
+}
+
+.rma-color-preview .is-preview-hl {
+    animation: rma-preview-hl 1.2s ease-out;
+    outline: 2px solid var(--qrms-accent);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------
+   AÇILIR DETAY (CSV format bilgisi)
+--------------------------------------------------------------- */
+.rma-details {
+    border-top: 1px solid var(--rma-a-border-soft);
+    margin-top: 24px;
+    padding-top: 16px;
+}
+
+.rma-details > summary {
+    color: var(--rma-a-accent);
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    list-style: none;
+    padding: 4px 0;
+    user-select: none;
+}
+
+.rma-details > summary::-webkit-details-marker {
+    display: none;
+}
+
+.rma-details > summary::before {
+    content: '▸';
+    display: inline-block;
+    margin-right: 8px;
+    transition: transform .15s;
+}
+
+.rma-details[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.rma-details > summary:hover {
+    color: var(--rma-a-accent-hi);
+}
+
+.rma-details-table {
+    border-collapse: collapse;
+    font-size: 12px;
+    margin: 12px 0;
+    width: 100%;
+}
+
+.rma-details-table th,
+.rma-details-table td {
+    border-bottom: 1px solid var(--rma-a-border-soft);
+    padding: 7px 10px;
+    text-align: left;
+    vertical-align: top;
+}
+
+.rma-details-table th {
+    color: var(--rma-a-accent);
+    font-size: 11px;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+}
+
+.rma-details-table td:first-child {
+    color: var(--rma-a-muted);
+    width: 40px;
+}
+
+.rma-details-table td:nth-child(2) {
+    color: var(--rma-a-text);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.rma-details-table td:last-child {
+    color: var(--rma-a-muted);
+}
+
+/* ---------------------------------------------------------------
+   HAZIR TEMA KARTLARI (Görünüm sayfası)
+   Kartın içindeki renkler seçilecek temanın kendi renkleridir ve
+   inline gelir; buradaki kurallar yalnızca yerleşimi tanımlar.
+--------------------------------------------------------------- */
+.rma-theme-grid {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+}
+
+.rma-admin .rma-theme-card {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 9px;
+    cursor: pointer;
+    display: block;
+    height: auto;
+    overflow: hidden;
+    padding: 0 0 14px;
+    text-align: center;
+    transition: border-color .18s, box-shadow .18s, transform .18s;
+    width: 100%;
+}
+
+.rma-admin .rma-theme-card:hover {
+    background: var(--rma-a-surface-2);
+    border-color: var(--rma-a-accent-dim);
+    color: inherit;
+    transform: translateY(-1px);
+}
+
+.rma-admin .rma-theme-card.is-selected {
+    border-color: var(--rma-a-accent);
+    box-shadow: 0 0 0 1px var(--rma-a-accent), 0 4px 18px rgba(201, 168, 76, .16);
+}
+
+.rma-theme-preview {
+    align-items: center;
+    border-bottom: 1px solid var(--rma-a-border);
+    display: flex;
+    justify-content: center;
+    padding: 18px 14px;
+}
+
+.rma-theme-chip {
+    border: 1px solid transparent;
+    border-radius: 6px;
+    display: block;
+    padding: 10px 12px;
+    position: relative;
+    text-align: left;
+    width: 100%;
+}
+
+.rma-theme-line {
+    border-radius: 2px;
+    display: block;
+    height: 5px;
+    opacity: .9;
+    width: 62%;
+}
+
+.rma-theme-line-sm {
+    height: 4px;
+    margin-top: 6px;
+    opacity: .65;
+    width: 84%;
+}
+
+.rma-theme-price {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 8px;
+}
+
+.rma-theme-name {
+    color: var(--rma-a-text);
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 12px;
+}
+
+.rma-admin .rma-theme-card.is-selected .rma-theme-name {
+    color: var(--rma-a-accent);
+}
+
+.rma-theme-sub {
+    color: var(--rma-a-muted);
+    display: block;
+    font-size: 12px;
+    margin-top: 3px;
+    padding: 0 10px;
+}
+
+/* ---------------------------------------------------------------
+   BASİT LİSTE (slider grupları) ve BOŞ DURUM
+--------------------------------------------------------------- */
+.rma-simple-list {
+    margin: 0 0 18px;
+    padding: 0;
+}
+
+.rma-simple-item {
+    align-items: center;
+    border-bottom: 1px solid var(--rma-a-border-soft);
+    display: flex;
+    gap: 14px;
+    justify-content: space-between;
+    margin: 0;
+    padding: 12px 2px;
+}
+
+.rma-simple-item:last-child {
+    border-bottom: none;
+}
+
+.rma-simple-main {
+    min-width: 0;
+}
+
+.rma-simple-main a {
+    font-weight: 600;
+}
+
+.rma-simple-sub {
+    color: var(--rma-a-muted);
+    display: block;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.rma-simple-meta {
+    color: var(--rma-a-muted);
+    flex-shrink: 0;
+    font-size: 12px;
+}
+
+.rma-banner-thumb {
+    background: var(--rma-a-surface-2);
+    border-radius: 4px;
+    flex-shrink: 0;
+    height: 45px;
+    object-fit: cover;
+    object-position: center;
+    width: 80px;
+}
+
+.rma-banner-thumb.is-empty {
+    border: 1px dashed var(--rma-a-border);
+}
+
+.rma-banner-sira {
+    align-items: center;
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.rma-banner-sira-btns {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.rma-admin .rma-banner-sira-btn {
+    font-size: 9px;
+    height: 22px;
+    line-height: 1;
+    min-height: 22px;
+    min-width: 28px;
+    padding: 0 6px;
+}
+
+.rma-admin .rma-banner-sira-btn:disabled {
+    cursor: default;
+    opacity: .35;
+}
+
+.rma-admin .rma-empty {
+    background: var(--rma-a-surface-2);
+    border: 1px dashed var(--rma-a-border);
+    border-radius: 8px;
+    color: var(--rma-a-muted);
+    list-style: none;
+    margin: 0 0 18px;
+    padding: 18px;
+    text-align: center;
+}
+
+.rma-admin table.widefat tbody tr:hover th,
+.rma-admin table.widefat tbody tr:hover td {
+    background: var(--rma-a-raised);
+}
+
+/* ---------------------------------------------------------------
+   GENİŞ TABLOLAR — dar ekranda sayfayı taşırmaz, kendi içinde kayar
+--------------------------------------------------------------- */
+.rma-table-scroll {
+    -webkit-overflow-scrolling: touch;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+/* ---------------------------------------------------------------
+   KAYDET ŞERİDİ — form sonunda net biçimde ayrılmış kaydetme alanı.
+   Bilinçli olarak position:sticky DEĞİL: .rma-admin'in overflow:hidden
+   kuralı (üstteki altın şeridin köşelerini kırpar) sticky'yi zaten
+   etkisiz bırakırdı.
+--------------------------------------------------------------- */
+.rma-sticky-save {
+    border-top: 1px solid var(--rma-a-border-soft);
+    margin: 22px 0 0;
+    max-width: 900px;
+    padding: 18px 0 4px;
+}
+
+/* ---------------------------------------------------------------
+   KATEGORİ SIRALAMA LİSTESİ
+--------------------------------------------------------------- */
+.rma-sortable {
+    margin: 0;
+    max-width: 620px;
+    padding: 0;
+}
+
+.rma-sortable-item {
+    align-items: center;
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    color: var(--rma-a-text);
+    cursor: move;
+    display: flex;
+    font-weight: 600;
+    margin-bottom: 8px;
+    padding: 14px 16px;
+    transition: border-color .18s, background-color .18s;
+}
+
+.rma-sortable-item:hover {
+    background: var(--rma-a-raised);
+    border-color: var(--rma-a-accent-dim);
+}
+
+.rma-sortable-item .dashicons {
+    color: var(--rma-a-accent);
+    margin-right: 14px;
+    opacity: .7;
+}
+
+/* ---------------------------------------------------------------
+   ÖNERİLER — manuel ürün seçim listesi
+--------------------------------------------------------------- */
+.rma-mode-grid {
+    margin-bottom: 30px;
+}
+
+.rma-choice-inline {
+    align-items: flex-start;
+    display: flex;
+    gap: 12px;
+    padding: 16px 18px;
+}
+
+.rma-choice-inline input[type="radio"] {
+    flex-shrink: 0;
+    margin-top: 3px;
+}
+
+.rma-manual-scroll {
+    background: var(--rma-a-page);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    max-height: 420px;
+    overflow-y: auto;
+    padding: 4px 12px;
+}
+
+.rma-manual-item-row {
+    align-items: center;
+    border-bottom: 1px solid var(--rma-a-border-soft);
+    color: var(--rma-a-text-soft);
+    cursor: pointer;
+    display: flex;
+    gap: 12px;
+    padding: 10px 6px;
+}
+
+.rma-manual-item-row:last-child {
+    border-bottom: none;
+}
+
+.rma-manual-item-row:hover {
+    background: var(--rma-a-surface-2);
+}
+
+.rma-manual-item-row input[type="checkbox"] {
+    flex-shrink: 0;
+    height: 16px;
+    width: 16px;
+}
+
+.rma-manual-thumb {
+    border-radius: 5px;
+    height: 36px;
+    object-fit: cover;
+    width: 36px;
+}
+
+.rma-manual-thumb-empty {
+    align-items: center;
+    background: var(--rma-a-accent-soft);
+    color: var(--rma-a-accent);
+    display: flex;
+    flex-shrink: 0;
+    justify-content: center;
+}
+
+.rma-manual-item-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.rma-manual-item-title {
+    color: var(--rma-a-text);
+    display: block;
+    font-weight: 600;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rma-manual-item-price {
+    color: var(--rma-a-accent);
+    display: block;
+    font-size: 12px;
+}
+
+.rma-selected-badge {
+    background: var(--rma-a-accent);
+    border-radius: 10px;
+    color: #0a0a0a;
+    display: none;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+}
+
+.rma-actions {
+    align-items: center;
+    display: flex;
+    gap: 14px;
+    margin-top: 24px;
+}
+
+.rma-spinner {
+    color: var(--rma-a-muted);
+    display: none;
+    font-size: 13px;
+}
+
+/* =====================================================================
+   DOKUNMATİK ERİŞİLEBİLİRLİK
+   Restoran sahibi işlemlerin çoğunu telefondan yapar. İnce işaretçisi
+   olmayan (parmakla kullanılan) cihazlarda tıklama alanları büyütülür.
+   Kural `pointer: coarse` ile sınırlıdır: fare kullanan masaüstünde
+   arayüz olduğu gibi kalır.
+===================================================================== */
+@media (pointer: coarse) {
+    .rma-admin .button,
+    .rma-admin .button-primary,
+    .rma-admin .button-secondary {
+        min-height: 44px;
+        padding: 11px 22px;
+    }
+
+    .rma-admin input[type="text"],
+    .rma-admin input[type="number"],
+    .rma-admin input[type="search"],
+    .rma-admin input[type="url"],
+    .rma-admin select,
+    .rma-admin textarea {
+        /* 16px: iOS Safari daha küçük yazı boyutlarında alanı yakınlaştırır */
+        font-size: 16px;
+        min-height: 44px;
+    }
+
+    .rma-admin input[type="checkbox"],
+    .rma-admin input[type="radio"] {
+        height: 24px;
+        width: 24px;
+    }
+
+    .rma-admin input[type="range"] {
+        height: 32px;
+    }
+
+    /* wpColorPicker'ın renk kutusu ve yanındaki metin alanı */
+    .rma-admin .wp-picker-container .wp-color-result.button {
+        height: 44px;
+        min-height: 44px;
+    }
+
+    .rma-check-row,
+    .rma-manual-item-row,
+    .rma-sortable-item {
+        min-height: 48px;
+    }
+
+    .rma-details > summary {
+        min-height: 44px;
+        padding: 12px 0;
+    }
+}
+
+/* =====================================================================
+   DAR EKRAN — telefon ve tablet
+===================================================================== */
+@media screen and (max-width: 782px) {
+    .rma-admin {
+        margin-right: 10px;
+        padding: 20px 16px 24px;
+    }
+
+    .rma-card {
+        padding: 18px 16px;
+    }
+
+    .rma-admin h1 {
+        font-size: 20px;
+    }
+
+    /* form-table dar ekranda iki sütun olarak sıkışır; etiket ve alan
+       alt alta bloklara açılır. */
+    .rma-admin .rma-form-table,
+    .rma-admin .rma-form-table tbody,
+    .rma-admin .rma-form-table tr,
+    .rma-admin .rma-form-table th,
+    .rma-admin .rma-form-table td {
+        display: block;
+        width: auto;
+    }
+
+    .rma-admin .rma-form-table tr {
+        border-bottom: 1px solid var(--rma-a-border-soft);
+        padding: 6px 0;
+    }
+
+    .rma-admin .rma-form-table tr:last-child {
+        border-bottom: none;
+    }
+
+    .rma-admin .rma-form-table th {
+        color: var(--rma-a-text);
+        padding: 12px 0 2px;
+        width: auto;
+    }
+
+    .rma-admin .rma-form-table td {
+        padding: 0 0 12px;
+    }
+
+    /* Renk seçici ve geniş seçim alanları satırın tamamını kaplasın */
+    .rma-admin .wp-picker-container,
+    .rma-admin .wp-picker-input-wrap,
+    .rma-admin .rma-select-wide,
+    .rma-admin .rma-select-narrow,
+    .rma-admin input[type="file"] {
+        max-width: 100%;
+        width: 100%;
+    }
+
+    .rma-admin input[type="range"] {
+        flex: 1;
+        min-width: 0;
+        width: auto;
+    }
+
+    /* Iris paleti ekran dışına taşmasın */
+    .rma-admin .wp-picker-holder,
+    .rma-admin .iris-picker {
+        max-width: 100%;
+    }
+
+    .rma-theme-grid,
+    .rma-choice-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .rma-actions {
+        flex-wrap: wrap;
+    }
+
+    .rma-admin .rma-actions .button,
+    .rma-admin .rma-actions .button-primary {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .rma-simple-item {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .rma-manual-scroll {
+        max-height: 320px;
+    }
+
+    /* Kaydet butonu dar ekranda tam genişlikte */
+    .rma-admin .rma-sticky-save .button-primary {
+        display: block;
+        width: 100%;
+    }
+}
+
+/* Çok dar ekranlar (küçük telefonlar) */
+@media screen and (max-width: 480px) {
+    .rma-admin {
+        border-radius: 10px;
+        margin-right: 6px;
+        padding: 16px 12px 20px;
+    }
+
+    .rma-card {
+        padding: 16px 12px;
+    }
+}
+
+/* =====================================================================
+   SİHİRBAZ EKRANLARI — ORTAK YÖNETİM BİLEŞENLERİ
+
+   Öne Çıkan Slider, Kampanyalar ve Kampanya Görselleri ekranlarının
+   paylaştığı liste başlığı, ürün seçici havuzu, adım şeridi ve canlı
+   önizleme sütunu. Dar ekranda çalışması esas: ölçüler zaten var olan
+   `pointer: coarse` kurallarıyla birlikte parmakla kullanılabilir.
+===================================================================== */
+
+.rma-vitrin-list-head {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    margin-bottom: 16px;
+}
+
+.rma-vitrin-list-head .rma-card-title {
+    margin: 0;
+}
+
+.rma-admin .rma-btn-danger {
+    border-color: #7a2f2f;
+    color: #e08a8a;
+}
+
+.rma-admin .rma-btn-danger:hover {
+    background: #7a2f2f;
+    color: #fff;
+}
+
+/* Kısa kod satırı — tek dokunuşla kopyalanır. */
+.rma-shortcode-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rma-admin .rma-shortcode-input {
+    flex: 1 1 220px;
+    font-family: Consolas, Monaco, monospace;
+    font-size: 12px;
+    min-width: 0;
+}
+
+/* ---------------------------------------------------------------------
+   ÜRÜN SEÇİCİ
+--------------------------------------------------------------------- */
+.rma-vitrin-search-label {
+    color: var(--rma-a-text-soft);
+    display: block;
+    font-size: 12px;
+    margin-bottom: 4px;
+}
+
+.rma-admin .rma-vitrin-search {
+    margin-bottom: 10px;
+    width: 100%;
+}
+
+.rma-vitrin-pool-list {
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    max-height: 340px;
+    overflow-y: auto;
+}
+
+.rma-vitrin-pool-row {
+    align-items: center;
+    border-bottom: 1px solid var(--rma-a-border-soft);
+    color: var(--rma-a-text-soft);
+    cursor: pointer;
+    display: flex;
+    gap: 10px;
+    padding: 8px 10px;
+}
+
+.rma-vitrin-pool-row:last-child {
+    border-bottom: none;
+}
+
+.rma-vitrin-pool-row:hover {
+    background: var(--rma-a-raised);
+}
+
+.rma-vitrin-pool-row.is-selected {
+    background: var(--rma-a-accent-soft);
+    color: var(--rma-a-text);
+}
+
+/* Arama kutusuyla süzülen satırlar (admin-ui.js). */
+.rma-vitrin-pool-row.is-hidden {
+    display: none;
+}
+
+.rma-vitrin-pool-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.rma-vitrin-pool-title {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rma-vitrin-pool-cat {
+    color: var(--rma-a-muted);
+    font-size: 11px;
+}
+
+/* ---------------------------------------------------------------------
+   FORM + CANLI ÖNİZLEME
+
+   Sol sütun ayar formu, sağ sütun canlı önizleme — geniş ekranda yan
+   yana, dar admin ekranında (bkz. 1023px) alt alta. Önizleme kendi sahte
+   stilini TAŞIMAZ: gerçek frontend CSS'i admin'de de kuyruğa alınır —
+   burada yalnızca çerçeve/toggle/stage ve yapışkan konumlandırma var.
+
+   position:sticky, overflow:hidden/auto/scroll ata ile kırılır. Bu
+   yüzden sihirbaz formunda .rma-admin'in overflow:hidden'ı (üstteki
+   altın şeridi köşelere kırpmak için) kapatılır; şerit ::before
+   yarıçapıyla kırpılır.
+--------------------------------------------------------------------- */
+.rma-admin:has(#qmo-banner-form) {
+    --rma-vitrin-sticky-top: 32px;
+    container-name: qmo-banner-admin;
+    container-type: inline-size;
+    overflow: visible;
+}
+
+.rma-admin:has(#qmo-banner-form)::before {
+    border-radius: 14px 14px 0 0;
+}
+
+.rma-vitrin-layout-wrap,
+.rma-vitrin-layout-fields,
+.rma-vitrin-layout-preview {
+    overflow: visible;
+}
+
+/* display:flex + flex-basis YERİNE bilerek CSS Grid: flex öğesi
+   position:sticky olunca bazı motorlarda (WebKit/Blink, özellikle içinde
+   yüzde tabanlı genişlik hesaplayan bir grid/clamp() barındığında)
+   genişliğini flex-basis'ten değil içeriğin shrink-to-fit boyutundan
+   alıp sütunu taşırıyordu — önizleme sağdan taşan asıl sebep buydu.
+   Grid track genişliği kendi konteynerine göre kesin (definite) hesaplanır
+   ve grid öğesi varsayılan olarak o genişliğe stretch edilir; sticky
+   olduğunda da bu genişlik korunur. */
+.rma-vitrin-layout-wrap {
+    align-items: flex-start;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.rma-vitrin-layout-fields {
+    min-width: 0;
+}
+
+.rma-vitrin-layout-fields > .rma-card {
+    max-width: none;
+}
+
+.rma-vitrin-layout-preview {
+    align-self: flex-start;
+    max-height: calc(100vh - var(--rma-vitrin-sticky-top) - 16px);
+    min-width: 0;
+    /* WP admin bar (99999) / menü (9990) altında; form içeriğinin üstünde. */
+    z-index: 4;
+}
+
+.rma-vitrin-preview-card {
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - var(--rma-vitrin-sticky-top) - 16px);
+    max-width: none;
+    min-height: 0;
+    overflow: hidden;
+    width: 100%;
+}
+
+.rma-vitrin-preview-card > .rma-card-title,
+.rma-vitrin-preview-card > .rma-card-desc,
+.rma-vitrin-preview-toggle {
+    flex-shrink: 0;
+}
+
+.rma-vitrin-preview-toggle {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.rma-vitrin-preview-btn.is-active {
+    background: var(--rma-a-accent);
+    border-color: var(--rma-a-accent);
+    color: #101010;
+}
+
+.rma-vitrin-preview-stage {
+    background: var(--rma-a-page);
+    border: 1px solid var(--rma-a-border);
+    border-radius: var(--rma-a-radius);
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    padding: 16px;
+    -webkit-overflow-scrolling: touch;
+    transition: max-width .2s ease;
+}
+
+/* "Mobil Önizleme" seçiliyken sahne telefon genişliğine daralır — grid'in
+   kendisi zaten JS ile mobil değişkenlere geçer (bkz. admin-ui.js), bu
+   sadece görsel çerçevedir. */
+.rma-vitrin-preview-stage.is-mobile-mode {
+    margin: 0 auto;
+    max-width: 380px;
+    width: 100%;
+}
+
+@media screen and (min-width: 1024px) {
+    .rma-vitrin-layout-wrap {
+        /* Sağ sütun (önizleme) 300-420px arasında kesin bir track
+           genişliğine sahip olur; sticky olduğunda taşamaz. */
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 420px);
+    }
+
+    /* Kampanya banner: yukarıdaki 420px kuralını kullanma; genişlik konteyner sorgusuyla. */
+    #qmo-banner-form > .rma-vitrin-layout-wrap {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rma-vitrin-layout-preview {
+        position: sticky;
+        top: var(--rma-vitrin-sticky-top);
+    }
+
+    /* Kampanya banner: yapışkan yalnızca iki sütun konteyner sorgusunda açılır. */
+    #qmo-banner-form .rma-vitrin-layout-preview {
+        position: static;
+    }
+}
+
+@container qmo-banner-admin (min-width: 980px) {
+    #qmo-banner-form > .rma-vitrin-layout-wrap {
+        grid-template-columns: minmax(400px, 1fr) minmax(560px, 720px);
+    }
+
+    #qmo-banner-form .rma-vitrin-layout-preview {
+        position: sticky;
+        top: var(--rma-vitrin-sticky-top);
+    }
+}
+
+@media (pointer: coarse) {
+    .rma-vitrin-pool-row {
+        min-height: 52px;
+    }
+}
+
+@media screen and (max-width: 1023px) {
+    /* Yapışkan konum yalnızca masaüstünde; dar ekranda sütunlar alt alta
+       (grid-template-columns tanımsız haldeki tek sütuna geri döner). */
+    .rma-vitrin-layout-fields,
+    .rma-vitrin-layout-preview {
+        max-height: none;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .rma-vitrin-preview-card {
+        max-height: none;
+        overflow: visible;
+    }
+
+    .rma-vitrin-preview-stage {
+        overflow: visible;
+    }
+}
+
+@container qmo-banner-admin (max-width: 979px) {
+    #qmo-banner-form .rma-vitrin-layout-fields,
+    #qmo-banner-form .rma-vitrin-layout-preview {
+        max-height: none;
+        min-width: 0;
+        width: 100%;
+    }
+
+    #qmo-banner-form .rma-vitrin-layout-preview {
+        order: -1;
+        position: static;
+    }
+
+    #qmo-banner-form .rma-vitrin-layout-fields {
+        order: 0;
+    }
+
+    #qmo-banner-form .rma-vitrin-preview-card {
+        max-height: none;
+        overflow: visible;
+    }
+
+    #qmo-banner-form .rma-vitrin-preview-stage {
+        overflow: visible;
+    }
+}
+
+/* Öne Çıkan Slider canlı önizlemesi — frontend-slider.css ile boyanır;
+   yer tutucu görsel ve admin sütununa sığdırma burada. */
+.rma-vitrin-preview-stage .qmo-slider-root {
+    padding: 12px;
+}
+
+.rma-vitrin-preview-stage .qmo-slider-preview-empty {
+    align-items: center;
+    background: #0d0d10;
+    color: #c9a84c;
+    display: flex;
+    font-size: 1.6rem;
+    height: 100%;
+    justify-content: center;
+    width: 100%;
+}
+
+.rma-vitrin-preview-stage .qmo-slider-nav-btn {
+    pointer-events: none;
+}
+
+/* Kampanya Banner canlı önizlemesi — frontend-banner-slider.css ile
+   boyanır; yer tutucu görsel ve tıklanamaz kontroller burada. */
+.rma-vitrin-preview-stage .qmo-banner-preview-empty {
+    align-items: center;
+    background: repeating-linear-gradient(45deg, #0d0d10, #0d0d10 12px, #14141a 12px, #14141a 24px);
+    color: #c9a84c;
+    display: flex;
+    font-size: 0.95rem;
+    height: 100%;
+    justify-content: center;
+    letter-spacing: 0.08em;
+    width: 100%;
+}
+
+/* Kampanya banner önizlemesi iframe içinde gerçek frontend kontrollerini kullanır. */
+
+.qmo-banner-preview-frame {
+    margin: 0 auto;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.qmo-banner-preview-iframe {
+    background: #0a0a0c;
+    border: 0;
+    display: block;
+    transform-origin: top left;
+    vertical-align: top;
+}
+
+.rma-vitrin-preview-stage.is-mobile-mode .qmo-banner-preview-frame {
+    max-width: 100%;
+}
+
+.qmo-banner-preview-durum {
+    font-size: 12px;
+    line-height: 1.4;
+    margin: 8px 0 0;
+    min-height: 0;
+}
+
+.qmo-banner-preview-durum:empty {
+    margin: 0;
+}
+
+.qmo-banner-preview-durum.is-bekliyor {
+    color: var(--rma-a-accent-hi);
+    font-weight: 600;
+}
+
+.qmo-banner-preview-durum.is-uyari {
+    color: #996800;
+    font-weight: 600;
+}
+
+.qmo-banner-preview-durum.is-hata {
+    color: #d63638;
+    font-weight: 600;
+}
+
+.qmo-banner-preview-durum.is-basari {
+    color: #1a7f37;
+    font-weight: 600;
+}
+
+.qmo-banner-preview-frame.is-pending {
+    opacity: 0.72;
+}
+
+.qmo-banner-oran-native {
+    border: 0;
+    clip: rect(0 0 0 0);
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    padding: 0;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.qmo-banner-oran-grid {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fill, minmax(148px, 1fr));
+    margin-top: 4px;
+}
+
+.qmo-banner-oran-kart {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-height: 44px;
+    padding: 10px;
+    transition: border-color .15s ease, background .15s ease;
+}
+
+.qmo-banner-oran-kart input {
+    clip: rect(0 0 0 0);
+    position: absolute;
+}
+
+.qmo-banner-oran-kart.is-selected,
+.qmo-banner-oran-kart:has(input:checked) {
+    background: var(--rma-a-accent-soft);
+    border-color: var(--rma-a-accent);
+}
+
+.qmo-banner-oran-kart:has(input:focus-visible) {
+    outline: 2px solid var(--rma-a-accent);
+    outline-offset: 2px;
+}
+
+.qmo-banner-oran-kutu {
+    --qmo-oran-swatch-h: 52px;
+    --qmo-oran-swatch-w: 92px;
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, #0d2b22, #1e3d2f);
+    border: 1px solid var(--rma-a-accent-dim);
+    border-radius: 4px;
+    box-sizing: border-box;
+    display: block;
+    height: auto;
+    margin-inline: auto;
+    max-height: var(--qmo-oran-swatch-h);
+    max-width: min(var(--qmo-oran-swatch-w), 100%);
+    min-height: 24px;
+    width: min(var(--qmo-oran-swatch-w), calc(var(--qmo-oran-swatch-h) * 16 / 9));
+}
+
+/* Inline aspect-ratio ile eşleşen swatch genişliği: max yükseklik sınırında siluet korunur. */
+.qmo-banner-oran-kutu[style*="16 / 9"] {
+    width: min(var(--qmo-oran-swatch-w), calc(var(--qmo-oran-swatch-h) * 16 / 9));
+}
+
+.qmo-banner-oran-kutu[style*="21 / 9"] {
+    width: min(var(--qmo-oran-swatch-w), calc(var(--qmo-oran-swatch-h) * 21 / 9));
+}
+
+.qmo-banner-oran-kutu[style*="4 / 3"] {
+    width: min(var(--qmo-oran-swatch-w), calc(var(--qmo-oran-swatch-h) * 4 / 3));
+}
+
+.qmo-banner-oran-kutu[style*="3 / 1"] {
+    width: min(var(--qmo-oran-swatch-w), calc(var(--qmo-oran-swatch-h) * 3 / 1));
+}
+
+.qmo-banner-oran-kutu[style*="1 / 1"] {
+    width: min(var(--qmo-oran-swatch-w), calc(var(--qmo-oran-swatch-h) * 1 / 1));
+}
+
+.qmo-banner-oran-baslik {
+    color: var(--rma-a-text);
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.qmo-banner-oran-kullanim,
+.qmo-banner-oran-teknik {
+    color: var(--rma-a-muted);
+    display: block;
+    font-size: 11px;
+    line-height: 1.35;
+}
+
+.rma-kb-yeni-panel {
+    margin-top: 18px;
+}
+
+.rma-kb-teknik-not {
+    margin-top: 10px;
+}
+
+.rma-kb-teknik-not summary {
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.rma-kb-tabs.is-scrollable {
+    mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+    padding-right: 8px;
+}
+
+@media screen and (max-width: 360px) {
+    .rma-admin a.rma-kb-tab {
+        font-size: 11px;
+        min-height: 38px;
+        padding: 0 11px;
+    }
+}
+
+/* ---------------------------------------------------------------------
+   SİHİRBAZ FORMU — ADIM ADIM (STEPPER)
+
+   Öne Çıkan Slider ve Kampanya Görselleri formlarının .rma-card
+   bölümleri tek uzun sayfa yerine tek seferde bir tanesi görünür şekilde
+   gösterilir. Bölme SAF görsel/UX: gizli adımların form alanları DOM'dan
+   kaldırılmaz, yalnızca display:none olur — bu yüzden submit TÜM
+   adımların verisini gönderir (bkz. admin-ui.js initFormSteppers).
+
+   Adım 1 dışındakiler `display:none` ile SUNUCUDA (PHP render'da) baştan
+   gizlenir — JS'e bırakılırsa sayfa bir an tüm adımları tek uzun sayfa
+   hâlinde açık gösterip sonra adım 1'e daralan bir "flaş" (FOUC) verirdi.
+   JS yalnızca sonraki adım geçişlerini yönetir; WP admin zaten JS'siz
+   çalışmayan bir arayüz olduğundan bu, kabul edilen bir bağımlılıktır.
+--------------------------------------------------------------------- */
+.rma-vitrin-steps {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 22px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.rma-vitrin-step-btn {
+    align-items: center;
+    background: transparent;
+    border: 0;
+    border-bottom: 2px solid var(--rma-a-border);
+    color: var(--rma-a-muted);
+    cursor: pointer;
+    display: flex;
+    flex: 1 1 auto;
+    gap: 8px;
+    padding: 0 12px 10px;
+    transition: border-color .15s ease, color .15s ease;
+    white-space: nowrap;
+}
+
+.rma-vitrin-step-btn:hover {
+    color: var(--rma-a-text-soft);
+}
+
+.rma-vitrin-step-num {
+    align-items: center;
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 50%;
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 12px;
+    font-weight: 600;
+    height: 22px;
+    justify-content: center;
+    width: 22px;
+}
+
+.rma-vitrin-step-label {
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.rma-vitrin-step-btn.is-active {
+    border-bottom-color: var(--rma-a-accent);
+    color: var(--rma-a-text);
+}
+
+.rma-vitrin-step-btn.is-active .rma-vitrin-step-num {
+    background: var(--rma-a-accent);
+    border-color: var(--rma-a-accent);
+    color: #101010;
+}
+
+.rma-vitrin-step-btn.is-done .rma-vitrin-step-num {
+    background: var(--rma-a-accent-soft);
+    border-color: var(--rma-a-accent-dim);
+    color: var(--rma-a-accent-hi);
+}
+
+.rma-vitrin-step-btn.is-done .rma-vitrin-step-num::before {
+    content: '✓';
+}
+
+/* Dar admin ekranında adım şeridi yerine tek satır kompakt gösterim. */
+.rma-vitrin-step-compact {
+    color: var(--rma-a-muted);
+    display: none;
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 16px;
+}
+
+.rma-vitrin-step-nav {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+}
+
+@media screen and (max-width: 480px) {
+    .rma-vitrin-steps {
+        display: none;
+    }
+
+    .rma-vitrin-step-compact {
+        display: block;
+    }
+
+    .rma-vitrin-step-nav {
+        justify-content: stretch;
+    }
+
+    .rma-vitrin-step-nav .button {
+        flex: 1 1 auto;
+        text-align: center;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .rma-vitrin-pool-list {
+        max-height: 260px;
+    }
+
+    /* Kısa kod alt satıra düştüğünde "Kopyala" da satırı doldursun —
+       yarım genişlikte tek başına kalması dar ekranda dengesiz duruyor. */
+    .rma-shortcode-row .rma-copy-shortcode {
+        flex: 1;
+    }
+}
+
+/* =====================================================================
+   TOPLU FİYAT KAMPANYASI
+   Aktif kampanya göstergesi, kural/kapsam seçimleri ve önizleme tablosu.
+   Tablolar dar ekranda karta döner (hücre başlıkları data-label'dan gelir)
+   — modülün diğer yönetim tablolarıyla aynı yaklaşım.
+===================================================================== */
+
+.rma-admin .rma-kmp-durum.is-aktif {
+    border-color: var(--rma-a-accent-dim);
+    box-shadow: inset 3px 0 0 var(--rma-a-accent);
+}
+
+.rma-admin .rma-kmp-durum-head {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: space-between;
+}
+
+.rma-admin .rma-kmp-rozet {
+    background: var(--rma-a-accent-soft);
+    border: 1px solid var(--rma-a-accent-dim);
+    border-radius: 999px;
+    color: var(--rma-a-accent-hi);
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    margin-bottom: 8px;
+    padding: 3px 10px;
+    text-transform: uppercase;
+}
+
+.rma-admin .rma-kmp-ozet {
+    border-collapse: collapse;
+    margin: 14px 0 6px;
+    width: 100%;
+}
+
+.rma-admin .rma-kmp-ozet td {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border-soft);
+    color: var(--rma-a-text-soft);
+    padding: 10px 12px;
+}
+
+.rma-admin .rma-kmp-tablo {
+    border-collapse: collapse;
+    width: 100%;
+}
+
+.rma-admin .rma-kmp-tablo th {
+    border-bottom: 1px solid var(--rma-a-border);
+    color: var(--rma-a-muted);
+    font-size: 12px;
+    letter-spacing: .03em;
+    padding: 8px 10px;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+.rma-admin .rma-kmp-tablo td {
+    border-bottom: 1px solid var(--rma-a-border-soft);
+    color: var(--rma-a-text-soft);
+    padding: 10px;
+    vertical-align: middle;
+}
+
+.rma-admin .rma-kmp-islem {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rma-admin .rma-kmp-etiket {
+    background: var(--rma-a-raised);
+    border-radius: 4px;
+    color: var(--rma-a-muted);
+    font-size: 11px;
+    margin-left: 6px;
+    padding: 1px 6px;
+}
+
+/* Kural / kapsam seçimleri — radyo düğmeleri kart gibi görünür. */
+.rma-admin .rma-kmp-secim {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 12px 0;
+}
+
+.rma-admin .rma-kmp-choice {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: var(--rma-a-radius);
+    cursor: pointer;
+    flex: 1 1 180px;
+    padding: 12px 14px;
+    transition: border-color .18s, background .18s;
+}
+
+.rma-admin .rma-kmp-choice:hover {
+    border-color: var(--rma-a-accent-dim);
+}
+
+.rma-admin .rma-kmp-choice.is-selected {
+    background: var(--rma-a-accent-soft);
+    border-color: var(--rma-a-accent);
+}
+
+.rma-admin .rma-kmp-choice input {
+    margin-right: 8px;
+}
+
+.rma-admin .rma-kmp-choice-ic {
+    font-weight: 600;
+}
+
+.rma-admin .rma-kmp-kapsam-kutu {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border-soft);
+    border-radius: var(--rma-a-radius);
+    margin-top: 12px;
+    padding: 14px;
+}
+
+.rma-admin .rma-kmp-kategori-liste {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.rma-admin .rma-kmp-kategori {
+    background: var(--rma-a-raised);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 6px;
+    cursor: pointer;
+    padding: 8px 12px;
+}
+
+.rma-admin .rma-kmp-kategori em {
+    color: var(--rma-a-muted);
+    font-style: normal;
+}
+
+.rma-admin .rma-kmp-amount-row {
+    align-items: center;
+    display: flex;
+    gap: 8px;
+}
+
+.rma-admin .rma-kmp-amount-row input {
+    max-width: 140px;
+}
+
+.rma-admin .rma-kmp-amount-row input.is-error,
+.rma-admin .rma-kmp-amount-row input.is-error:focus {
+    border-color: var(--rma-a-danger);
+    box-shadow: 0 0 0 1px var(--rma-a-danger);
+}
+
+.rma-admin .rma-kmp-birim {
+    color: var(--rma-a-accent);
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.rma-admin .rma-kmp-zorunlu {
+    color: var(--rma-a-muted);
+    font-size: 13px;
+    font-weight: 400;
+}
+
+.rma-admin .rma-kmp-spinner {
+    float: none;
+    margin: 0 0 0 6px;
+}
+
+.rma-admin .rma-kmp-ozet-kutu {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-left: 3px solid var(--rma-a-accent);
+    border-radius: var(--rma-a-radius);
+    color: var(--rma-a-text-soft);
+    margin-bottom: 14px;
+    padding: 12px 14px;
+}
+
+.rma-admin .rma-kmp-ozet-kutu.has-uyari {
+    border-left-color: var(--rma-a-danger);
+}
+
+.rma-admin .rma-kmp-uyari-metin {
+    color: var(--rma-a-danger);
+    display: block;
+    margin-top: 4px;
+}
+
+.rma-admin .rma-kmp-bayat {
+    color: var(--rma-a-muted);
+    font-style: italic;
+}
+
+/* Uzun önizleme listesi sayfayı değil, kendi kabını uzatır. */
+.rma-admin .rma-kmp-onizleme-kaydir {
+    max-height: 460px;
+    overflow: auto;
+}
+
+.rma-admin .rma-kmp-onizleme-tablo .durum-sifir td,
+.rma-admin .rma-kmp-onizleme-tablo .durum-fiyat_yok td {
+    background: rgba(224, 82, 82, .09);
+}
+
+.rma-admin .rma-kmp-not {
+    color: var(--rma-a-danger);
+    font-size: 12px;
+}
+
+.rma-admin .rma-kmp-onizleme-tablo .durum-degismez .rma-kmp-not {
+    color: var(--rma-a-muted);
+}
+
+.rma-admin .rma-kmp-submit {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (pointer: coarse) {
+    .rma-admin .rma-kmp-choice,
+    .rma-admin .rma-kmp-kategori {
+        min-height: 44px;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    /* Tablolar karta döner: her satır bir kart, hücre başlıkları
+       data-label'dan gelir (bkz. qr-masa yönetim tablosu). */
+    .rma-admin .rma-kmp-tablo thead {
+        display: none;
+    }
+
+    .rma-admin .rma-kmp-tablo tr {
+        background: var(--rma-a-surface-2);
+        border: 1px solid var(--rma-a-border-soft);
+        border-radius: var(--rma-a-radius);
+        display: block;
+        margin-bottom: 10px;
+        padding: 6px 10px;
+    }
+
+    .rma-admin .rma-kmp-tablo td,
+    .rma-admin .rma-kmp-ozet td {
+        border: 0;
+        border-bottom: 1px solid var(--rma-a-border-soft);
+        display: flex;
+        gap: 10px;
+        justify-content: space-between;
+        padding: 8px 0;
+        text-align: right;
+    }
+
+    .rma-admin .rma-kmp-tablo td:last-child,
+    .rma-admin .rma-kmp-ozet td:last-child {
+        border-bottom: 0;
+    }
+
+    .rma-admin .rma-kmp-tablo td::before,
+    .rma-admin .rma-kmp-ozet td::before {
+        color: var(--rma-a-muted);
+        content: attr(data-label);
+        font-size: 12px;
+        text-align: left;
+    }
+
+    .rma-admin .rma-kmp-ozet,
+    .rma-admin .rma-kmp-ozet tr {
+        display: block;
+    }
+
+    .rma-admin .rma-kmp-islem {
+        justify-content: flex-end;
+    }
+
+    .rma-admin .rma-kmp-submit .button {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .rma-admin .rma-kmp-choice {
+        flex: 1 1 100%;
+    }
+}
+
+/* =====================================================================
+   KAMPANYA OLUŞTURMA FORMU — kompakt premium düzen
+   Yalnızca .rma-kmp-form-wrap altında; liste ekranına dokunulmaz.
+===================================================================== */
+
+.rma-admin .rma-kmp-form-wrap {
+    max-width: 900px;
+}
+
+.rma-admin .rma-kmp-nav {
+    margin: -8px 0 14px;
+}
+
+.rma-admin .rma-kmp-nav-back {
+    align-items: center;
+    background: var(--rma-a-surface);
+    border: 1px solid var(--rma-a-border-soft);
+    border-radius: 999px;
+    color: var(--rma-a-muted);
+    display: inline-flex;
+    font-size: 12px;
+    font-weight: 500;
+    gap: 4px;
+    margin-bottom: 0;
+    min-height: 32px;
+    padding: 5px 12px;
+    text-decoration: none;
+    transition: border-color .18s, color .18s, background-color .18s;
+}
+
+.rma-admin .rma-kmp-nav-back:hover,
+.rma-admin .rma-kmp-nav-back:focus {
+    background: var(--rma-a-surface-2);
+    border-color: var(--rma-a-accent-dim);
+    color: var(--rma-a-accent);
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-card.rma-kmp-adim {
+    padding: 18px 20px;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-card + .rma-card {
+    margin-top: 12px;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-card-title {
+    font-size: 14px;
+    letter-spacing: -.01em;
+    margin-bottom: 4px;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-card-desc {
+    font-size: 12px;
+    line-height: 1.5;
+    margin-bottom: 14px;
+}
+
+.rma-admin .rma-kmp-input-baslik {
+    max-width: 420px;
+    width: 100%;
+}
+
+.rma-admin .rma-kmp-soru {
+    margin-bottom: 12px;
+}
+
+.rma-admin .rma-kmp-soru-baslik {
+    color: var(--rma-a-muted);
+    display: block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.rma-admin .rma-kmp-alt-secim {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border-soft);
+    border-left: 2px solid var(--rma-a-accent-dim);
+    border-radius: var(--rma-a-radius);
+    margin-top: 4px;
+    padding: 12px 14px 10px;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-secim {
+    gap: 8px;
+    margin: 0;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-choice {
+    align-items: center;
+    display: flex;
+    flex: 1 1 140px;
+    gap: 10px;
+    min-height: 44px;
+    padding: 10px 12px;
+    position: relative;
+    transition: border-color .2s, background-color .2s, box-shadow .2s;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-choice input[type="radio"] {
+    clip: rect(0, 0, 0, 0);
+    height: 1px;
+    margin: 0;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.rma-admin .rma-kmp-choice-indicator {
+    border: 2px solid var(--rma-a-border);
+    border-radius: 50%;
+    flex-shrink: 0;
+    height: 16px;
+    transition: border-color .2s, background-color .2s, box-shadow .2s;
+    width: 16px;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-choice.is-selected {
+    background: var(--rma-a-accent-soft);
+    border-color: var(--rma-a-accent);
+    box-shadow: inset 0 0 0 1px rgba(201, 168, 76, .12);
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-choice.is-selected .rma-kmp-choice-indicator {
+    background: var(--rma-a-accent);
+    border-color: var(--rma-a-accent);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, .18);
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-choice:hover {
+    border-color: var(--rma-a-accent-dim);
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-choice:focus-within {
+    border-color: var(--rma-a-accent);
+    box-shadow: 0 0 0 1px var(--rma-a-accent);
+    outline: none;
+}
+
+.rma-admin .rma-kmp-choice-etiket {
+    color: var(--rma-a-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rma-admin .rma-kmp-kapsam-tek-satir .rma-kmp-choice {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.rma-admin .rma-kmp-kapsam-tek-satir .rma-kmp-choice-etiket {
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.rma-admin .rma-kmp-alanlar {
+    display: grid;
+    gap: 14px;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--rma-a-border-soft);
+}
+
+.rma-admin .rma-kmp-field-label {
+    color: var(--rma-a-text);
+    display: block;
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.rma-admin .rma-kmp-field-help {
+    color: var(--rma-a-muted);
+    font-size: 11px;
+    line-height: 1.45;
+    margin: 6px 0 0;
+}
+
+.rma-admin .rma-kmp-deger-kutu {
+    align-items: stretch;
+    display: inline-flex;
+    max-width: 180px;
+    width: 100%;
+}
+
+.rma-admin .rma-kmp-deger-kutu input {
+    border-bottom-right-radius: 0;
+    border-right: 0;
+    border-top-right-radius: 0;
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 0;
+    width: auto;
+}
+
+.rma-admin .rma-kmp-birim-badge {
+    align-items: center;
+    background: var(--rma-a-raised);
+    border: 1px solid var(--rma-a-border);
+    border-bottom-right-radius: 6px;
+    border-left: 0;
+    border-top-right-radius: 6px;
+    color: var(--rma-a-accent-hi);
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 14px;
+    font-weight: 700;
+    justify-content: center;
+    min-width: 42px;
+    padding: 0 10px;
+}
+
+.rma-admin .rma-kmp-deger-kutu input.is-error {
+    border-color: var(--rma-a-danger);
+}
+
+.rma-admin .rma-kmp-deger-kutu input.is-error + .rma-kmp-birim-badge {
+    border-color: var(--rma-a-danger);
+}
+
+.rma-admin .rma-kmp-select {
+    max-width: 100%;
+    width: 100%;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-kapsam-kutu {
+    margin-top: 10px;
+    padding: 12px;
+}
+
+.rma-admin .rma-kmp-onizleme-vurgu {
+    border-color: var(--rma-a-accent-dim);
+    box-shadow: 0 0 0 1px rgba(201, 168, 76, .08), 0 4px 20px rgba(0, 0, 0, .28);
+}
+
+.rma-admin .rma-kmp-onizleme-vurgu.is-onizleme-hazir {
+    border-color: var(--rma-a-accent);
+    box-shadow: inset 3px 0 0 var(--rma-a-accent), 0 4px 24px rgba(0, 0, 0, .32);
+}
+
+.rma-admin .rma-kmp-onizleme-head {
+    align-items: flex-start;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: space-between;
+    margin-bottom: 12px;
+}
+
+.rma-admin .rma-kmp-zorunlu-rozet {
+    background: rgba(224, 82, 82, .12);
+    border: 1px solid rgba(224, 82, 82, .35);
+    border-radius: 999px;
+    color: #f0a0a0;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .04em;
+    padding: 4px 10px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.rma-admin .rma-kmp-onizleme-aksiyon {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.rma-admin .rma-kmp-onizle-btn {
+    min-height: 36px;
+}
+
+.rma-admin .rma-kmp-etki-rozet {
+    align-items: center;
+    background: var(--rma-a-accent-soft);
+    border: 1px solid var(--rma-a-accent-dim);
+    border-radius: var(--rma-a-radius);
+    display: inline-flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    padding: 10px 14px;
+}
+
+.rma-admin .rma-kmp-etki-sayi {
+    color: var(--rma-a-accent-hi);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.rma-admin .rma-kmp-etki-metin {
+    color: var(--rma-a-text-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.rma-admin .rma-kmp-fiyat-karsilastir {
+    align-items: baseline;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.rma-admin .rma-kmp-fiyat-eski {
+    color: var(--rma-a-muted);
+    font-size: 12px;
+    text-decoration: line-through;
+}
+
+.rma-admin .rma-kmp-fiyat-ok {
+    color: var(--rma-a-accent);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.rma-admin .rma-kmp-fiyat-yeni {
+    color: var(--rma-a-accent-hi);
+}
+
+.rma-admin .rma-kmp-uyari-kutu {
+    align-items: flex-start;
+    background: rgba(224, 82, 82, .08);
+    border: 1px solid rgba(224, 82, 82, .28);
+    border-radius: var(--rma-a-radius);
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 12px 14px;
+}
+
+.rma-admin .rma-kmp-uyari-ikon {
+    align-items: center;
+    background: rgba(224, 82, 82, .18);
+    border-radius: 50%;
+    color: #f0a0a0;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    height: 22px;
+    justify-content: center;
+    width: 22px;
+}
+
+.rma-admin .rma-kmp-uyari-kutu p {
+    color: #f0c0c0;
+    font-size: 12px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+.rma-admin .rma-kmp-form-wrap .rma-kmp-submit {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: flex-start;
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+.rma-admin .rma-kmp-btn-primary {
+    min-height: 44px;
+    min-width: 120px;
+    order: 2;
+}
+
+.rma-admin .rma-kmp-btn-primary:disabled,
+.rma-admin .rma-kmp-btn-primary[disabled] {
+    background: var(--rma-a-raised);
+    border-color: var(--rma-a-border);
+    box-shadow: none;
+    color: var(--rma-a-muted);
+    cursor: not-allowed;
+    opacity: .72;
+}
+
+.rma-admin .rma-kmp-btn-primary:disabled:hover,
+.rma-admin .rma-kmp-btn-primary[disabled]:hover {
+    background: var(--rma-a-raised);
+    border-color: var(--rma-a-border);
+    box-shadow: none;
+    color: var(--rma-a-muted);
+}
+
+.rma-admin .rma-kmp-btn-secondary {
+    min-height: 44px;
+    order: 1;
+}
+
+.rma-admin .rma-kmp-btn-cancel {
+    background: transparent;
+    border-color: var(--rma-a-border-soft);
+    color: var(--rma-a-muted);
+    min-height: 44px;
+    order: 3;
+}
+
+.rma-admin .rma-kmp-btn-cancel:hover,
+.rma-admin .rma-kmp-btn-cancel:focus {
+    background: rgba(224, 82, 82, .08);
+    border-color: rgba(224, 82, 82, .35);
+    color: #f0a0a0;
+}
+
+@media screen and (max-width: 782px) {
+    .rma-admin .rma-kmp-kapsam-tek-satir .rma-kmp-choice {
+        flex: 1 1 calc(50% - 4px);
+    }
+
+    .rma-admin .rma-kmp-kapsam-tek-satir .rma-kmp-choice:last-child {
+        flex: 1 1 100%;
+    }
+
+    .rma-admin .rma-kmp-alanlar {
+        grid-template-columns: 1fr;
+    }
+
+    .rma-admin .rma-kmp-deger-kutu {
+        max-width: none;
+    }
+
+    .rma-admin .rma-kmp-form-wrap .rma-kmp-submit .button {
+        flex: 1 1 100%;
+        text-align: center;
+    }
+
+    .rma-admin .rma-kmp-btn-primary {
+        order: 1;
+    }
+
+    .rma-admin .rma-kmp-btn-secondary {
+        order: 2;
+    }
+
+    .rma-admin .rma-kmp-btn-cancel {
+        order: 3;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .rma-admin .rma-kmp-kapsam-tek-satir .rma-kmp-choice {
+        flex: 1 1 100%;
+    }
+}
+
+/* Kampanya formu mobil kuralları yukarıdaki .rma-kmp-form-wrap bloğunda. */
+
+/* =====================================================================
+   KAMPANYA BANNER SİHİRBAZI (kendi sayfası: qrms-rm-kampanya-banner)
+
+   Adım şeridi ortak .rma-vitrin-step* stilini yeniden kullanır;
+   tek fark adımların <button> değil <a> olmasıdır (her adım gerçek bir
+   sayfa yüklemesidir, JS ile gizlenen kart değil). Aşağıdaki kurallar
+   yalnızca bu farkı ve sihirbaza özgü üç bileşeni kapatır.
+===================================================================== */
+.rma-kb-subheading {
+    font-size: 15px;
+    margin: 26px 0 4px;
+}
+
+a.rma-vitrin-step-btn {
+    text-decoration: none;
+}
+
+a.rma-vitrin-step-btn:focus {
+    box-shadow: none;
+    outline: 2px solid var(--rma-a-accent);
+    outline-offset: 2px;
+}
+
+/* --- 1. adım: özet satırları, önizleme ve iki yön kartı --- */
+.rma-kb-ozet {
+    display: grid;
+    gap: 10px;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    list-style: none;
+    margin: 16px 0;
+    padding: 0;
+}
+
+.rma-kb-ozet li {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    margin: 0;
+    padding: 12px 14px;
+}
+
+.rma-kb-ozet-etiket {
+    color: var(--rma-a-muted);
+    font-size: 12px;
+}
+
+.rma-kb-ozet-deger {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.rma-kb-onizleme {
+    background: #0d0d10;
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    margin: 0 0 16px;
+    max-width: 520px;
+    overflow: hidden;
+}
+
+.rma-kb-onizleme img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    width: 100%;
+}
+
+.rma-kb-nav-grid {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    margin-bottom: 20px;
+}
+
+.rma-kb-nav-card {
+    background: var(--rma-a-surface);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 10px;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 18px;
+    text-decoration: none;
+    transition: border-color .15s ease, transform .15s ease;
+}
+
+.rma-kb-nav-card:hover,
+.rma-kb-nav-card:focus {
+    border-color: var(--rma-a-accent);
+    color: inherit;
+    transform: translateY(-1px);
+}
+
+.rma-kb-nav-card .dashicons {
+    color: var(--rma-a-accent);
+    font-size: 26px;
+    height: 26px;
+    width: 26px;
+}
+
+.rma-kb-nav-title {
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.rma-kb-nav-desc {
+    color: var(--rma-a-muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.rma-kb-nav-git {
+    color: var(--rma-a-accent);
+    font-size: 13px;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* --- 3. adım: şablon seçimi ve canvas önizlemesi --- */
+.rma-kb-sablon-grid {
+    display: grid;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    margin: 0 0 18px;
+}
+
+.rma-kb-sablon {
+    cursor: pointer;
+    display: block;
+    text-align: center;
+}
+
+.rma-kb-sablon input {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.rma-kb-sablon-onizleme {
+    align-items: center;
+    aspect-ratio: 16 / 9;
+    border: 2px solid var(--rma-a-border);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    justify-content: center;
+    transition: border-color .15s ease;
+}
+
+.rma-kb-sablon input:checked + .rma-kb-sablon-onizleme {
+    border-color: var(--rma-a-accent);
+}
+
+.rma-kb-sablon input:focus-visible + .rma-kb-sablon-onizleme {
+    outline: 2px solid var(--rma-a-accent);
+    outline-offset: 2px;
+}
+
+.rma-kb-sablon-cizgi {
+    border-radius: 2px;
+    height: 3px;
+    width: 32px;
+}
+
+.rma-kb-sablon-metin {
+    font-family: inherit;
+    font-size: 20px;
+}
+
+.rma-kb-sablon-ad {
+    display: block;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.rma-kb-canvas-wrap {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.rma-kb-canvas-wrap canvas {
+    display: block;
+    height: auto;
+    max-width: 100%;
+}
+
+.rma-kb-uret-sonuc:empty {
+    display: none;
+}
+
+.rma-kb-uret-sonuc .notice {
+    margin: 12px 0 0;
+}
+
+/* ---------------------------------------------------------------
+   KAMPANYA BANNER — SUNUCU TARAFI KIRPMA DURUMU
+
+   Kırpma artık CSS'in değil, kaydetme akışının işi (bkz.
+   QMO_Banner_Kirpma). Bu stiller yalnızca DURUMU gösterir: hangi
+   görsel güncel orana kırpıldı, hangisi eski kaldı.
+--------------------------------------------------------------- */
+.rma-kb-kirpma-uyari {
+    align-items: center;
+    background: var(--rma-a-surface-2);
+    border: 1px solid #dba617;
+    border-left-width: 4px;
+    border-radius: 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: space-between;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+}
+
+.rma-kb-kirpma-uyari p {
+    margin: 0;
+    min-width: 220px;
+}
+
+.rma-kb-kirpma-ok {
+    color: #1a7f37;
+}
+
+.rma-kb-kirpma-rozet {
+    display: block;
+    font-size: 12px;
+    margin-top: 3px;
+}
+
+.rma-kb-kirpma-rozet.is-bekliyor {
+    color: #996800;
+}
+
+.rma-kb-kirpma-rozet.is-hazir {
+    color: #1a7f37;
+}
+
+.rma-kb-kirpma-rozet.is-bekliyor a {
+    margin-left: 6px;
+}
+
+/* ---------------------------------------------------------------
+   BÖLÜM SEKMELERİ (.rma-kb-tabs)
+
+   Ayar formunun gerçek stepper'ı (.rma-vitrin-step*) ile BİLEREK farklı
+   bir görünüm: 2. bölümde ikisi aynı anda ekranda ve birbirinin aynısı
+   olduklarında "iki ayrı adım sayacı" izlenimi doğuyordu. Sekmeler
+   pastille, stepper ise alt çizgili numaralı şerittir.
+
+   Ayrıca .rma-vitrin-steps'in ≤480px'deki display:none kuralı buraya
+   UYGULANMAZ: bu şerit sayfanın tek gezinme aracı, telefonda da görünür
+   kalmalı (yatay kaydırılır).
+--------------------------------------------------------------- */
+.rma-kb-tabs {
+    display: flex;
+    gap: 6px;
+    margin: 0 0 22px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+}
+
+.rma-admin a.rma-kb-tab {
+    align-items: center;
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 999px;
+    color: var(--rma-a-text-soft);
+    display: inline-flex;
+    flex: 0 0 auto;
+    font-size: 13px;
+    font-weight: 600;
+    justify-content: center;
+    min-height: 40px;
+    padding: 0 16px;
+    text-decoration: none;
+    transition: border-color .15s ease, background .15s ease, color .15s ease;
+    white-space: nowrap;
+}
+
+.rma-admin a.rma-kb-tab:hover {
+    border-color: var(--rma-a-accent-dim);
+    color: var(--rma-a-text);
+}
+
+.rma-admin a.rma-kb-tab.is-active {
+    background: var(--rma-a-accent);
+    border-color: var(--rma-a-accent);
+    color: #101010;
+}
+
+.rma-admin a.rma-kb-tab:focus-visible {
+    box-shadow: none;
+    outline: 2px solid var(--rma-a-accent);
+    outline-offset: 2px;
+}
+
+/* ---------------------------------------------------------------
+   "BANNER'I SAYFAYA EKLE" — katlanır kısa kod kutusu
+
+   Teknik bilgi ikinci seviyede: kapalıyken tek satır, açılınca iki
+   satır yönerge + tek kopyala düğmesi. <details> kullanıldığı için
+   aç/kapa durumunu ve aria-expanded'ı tarayıcı yönetir.
+--------------------------------------------------------------- */
+.rma-kb-kisa-kod {
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    margin: 16px 0 0;
+    padding: 0;
+}
+
+.rma-kb-kisa-kod-baslik {
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 600;
+    list-style-position: inside;
+    min-height: 44px;
+    padding: 12px 14px;
+}
+
+.rma-kb-kisa-kod-baslik:focus-visible {
+    outline: 2px solid var(--rma-a-accent);
+    outline-offset: -2px;
+}
+
+.rma-kb-kisa-kod-govde {
+    border-top: 1px solid var(--rma-a-border-soft);
+    padding: 12px 14px 14px;
+}
+
+.rma-kb-kisa-kod-nerede {
+    color: var(--rma-a-muted);
+    font-size: 13px;
+    list-style: disc;
+    margin: 0 0 12px;
+    padding-left: 18px;
+}
+
+.rma-kb-kisa-kod-nerede li {
+    margin: 0 0 4px;
+}
+
+/* Checkbox'a bağlı koşullu alan (ör. mobil oran seçimi). */
+.rma-kb-kosullu {
+    border-left: 2px solid var(--rma-a-border);
+    margin-top: 10px;
+    padding-left: 12px;
+}
+
+.rma-kb-kosullu[hidden] {
+    display: none;
+}
+
+/* ---------------------------------------------------------------
+   KAMPANYA LİSTESİ (.rma-kb-liste)
+
+   Satırdaki küçük resim ön yüzdeki KADRAJIN aynısıdır: kutu banner'ın
+   en-boy oranında, görsel kırpılmış sürümden, object-position kaydın
+   odağından gelir (hepsi PHP'de QMO_Banner_Kirpma'dan okunur).
+--------------------------------------------------------------- */
+.rma-kb-liste {
+    display: grid;
+    gap: 10px;
+    list-style: none;
+    margin: 0 0 12px;
+    padding: 0;
+}
+
+.rma-kb-satir {
+    align-items: flex-start;
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 10px;
+    display: flex;
+    gap: 14px;
+    margin: 0;
+    padding: 12px;
+}
+
+.rma-kb-satir.is-kaydediyor {
+    opacity: .6;
+}
+
+.rma-kb-satir-gorsel-kutu {
+    background: #0d0d10;
+    border-radius: 6px;
+    display: block;
+    flex: 0 0 auto;
+    overflow: hidden;
+    position: relative;
+    width: 120px;
+}
+
+.rma-kb-satir-thumb {
+    display: block;
+    height: auto;
+    width: 100%;
+}
+
+.rma-kb-satir-bos {
+    align-items: center;
+    color: var(--rma-a-muted);
+    display: flex;
+    font-size: 11px;
+    inset: 0;
+    justify-content: center;
+    position: absolute;
+    text-align: center;
+}
+
+.rma-kb-satir-bilgi {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.rma-kb-satir-ad {
+    font-size: 14px;
+    font-weight: 600;
+    word-break: break-word;
+}
+
+.rma-kb-rozetler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.rma-kb-rozet {
+    background: var(--rma-a-surface);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 999px;
+    color: var(--rma-a-muted);
+    font-size: 11px;
+    line-height: 1.6;
+    padding: 1px 8px;
+    white-space: nowrap;
+}
+
+.rma-kb-rozet.is-yayinda {
+    border-color: var(--rma-a-accent-dim);
+    color: var(--rma-a-accent-hi);
+}
+
+.rma-kb-rozet.is-uyari {
+    border-color: #dba617;
+    color: #996800;
+    white-space: normal;
+}
+
+.rma-kb-satir-alan {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.rma-kb-satir-etiket {
+    color: var(--rma-a-muted);
+    display: inline-block;
+    font-size: 12px;
+}
+
+.rma-admin .rma-kb-satir-odak {
+    font-size: 13px;
+    max-width: 100%;
+    min-height: 32px;
+}
+
+.rma-kb-satir-aktif {
+    align-items: center;
+    color: var(--rma-a-text, inherit);
+    cursor: pointer;
+    display: inline-flex;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-right: 6px;
+}
+
+.rma-kb-satir-eylemler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Sıra sütunu satırın sağ ucuna yaslanır (flex-direction: row iken). */
+.rma-kb-satir .rma-banner-sira {
+    margin-left: auto;
+}
+
+/* Sıra/satır kaydetme geri bildirimi — role="status" ile basılır. */
+.rma-kb-durum {
+    color: var(--rma-a-accent-hi);
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 12px;
+    min-height: 20px;
+}
+
+.rma-kb-durum:empty {
+    margin: 0;
+    min-height: 0;
+}
+
+.rma-kb-durum.is-hata {
+    color: #d63638;
+}
+
+.rma-kb-durum.is-bekliyor {
+    color: var(--rma-a-accent-hi);
+}
+
+.rma-kb-durum.is-basari {
+    color: #1a7f37;
+}
+
+.rma-kb-alan-hata {
+    align-items: flex-start;
+    color: #d63638;
+    display: flex;
+    font-size: 12px;
+    font-weight: 600;
+    gap: 6px;
+    line-height: 1.4;
+    margin: 6px 0 0;
+}
+
+.rma-kb-alan-hata::before {
+    content: '⚠';
+    flex: 0 0 auto;
+    font-size: 13px;
+    line-height: 1.2;
+}
+
+.rma-kb-alan-hata:empty,
+.rma-kb-alan-hata[hidden] {
+    display: none;
+    margin: 0;
+}
+
+.rma-kb-yeni-panel input.rma-input-hata,
+.rma-kb-yeni-panel input[aria-invalid="true"] {
+    border-color: #d63638;
+    box-shadow: 0 0 0 1px #d63638;
+}
+
+.rma-kb-yeni-panel input.rma-input-hata:focus,
+.rma-kb-yeni-panel input[aria-invalid="true"]:focus {
+    border-color: #d63638;
+    box-shadow: 0 0 0 1px #d63638, 0 0 0 2px rgba(214, 54, 56, 0.25);
+}
+
+/* Parmakla kullanım: ▲▼ düğmeleri dokunmatik cihazda 44x44px olur.
+   Fare/trackpad'de eski kompakt boyut korunur — masaüstünde devasa
+   düğmeye gerek yok. */
+@media (pointer: coarse) {
+    .rma-admin .rma-banner-sira-btn {
+        font-size: 12px;
+        height: 44px;
+        min-height: 44px;
+        min-width: 44px;
+        width: 44px;
+    }
+
+    /* Dikey yığılmış iki 44px düğme 88px yükseklik demek; parmakla
+       kullanılan cihazda yan yana dururlar. */
+    .rma-kb-satir .rma-banner-sira-btns {
+        flex-direction: row;
+        gap: 8px;
+    }
+
+    .rma-admin a.rma-kb-tab {
+        min-height: 44px;
+    }
+
+    .rma-admin .rma-kb-satir-btn,
+    .rma-admin .rma-kb-satir-odak {
+        min-height: 44px;
+    }
+}
+
+@media screen and (max-width: 782px) {
+    .rma-kb-satir {
+        flex-wrap: wrap;
+    }
+
+    .rma-kb-satir-gorsel-kutu {
+        width: 96px;
+    }
+
+    /* Sıra sütunu alt satıra düşer ve tam genişlikte, yatay durur:
+       dikey yığılmış ▲▼ dar ekranda gereksiz yükseklik yaratıyordu. */
+    .rma-kb-satir .rma-banner-sira {
+        border-top: 1px solid var(--rma-a-border-soft);
+        flex: 1 1 100%;
+        justify-content: space-between;
+        margin-left: 0;
+        padding-top: 8px;
+        width: 100%;
+    }
+
+    .rma-kb-satir .rma-banner-sira-btns {
+        flex-direction: row;
+        gap: 8px;
+    }
+}
+
+/* =====================================================================
+   TÜKENEN ÜRÜNLER — kompakt, aksiyon odaklı ekran
+   Yalnızca bu ekranın .rma-uy-screen sarmalayıcısı altında çalışır;
+   eklentinin diğer ekranlarındaki .rma-card görünümüne dokunmaz.
+===================================================================== */
+.rma-uy-screen .rma-card {
+    max-width: 760px;
+    padding: 20px 22px;
+}
+
+.rma-uy-screen .rma-card-desc {
+    margin-bottom: 14px;
+}
+
+.rma-uy-screen .rma-empty {
+    margin-bottom: 0;
+    padding: 14px;
+}
+
+.rma-uy-affected-term {
+    color: var(--rma-a-accent);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+}
+
+.rma-uy-affected-count {
+    color: var(--rma-a-text-soft);
+    font-size: 13px;
+}
+
+.rma-uy-table-compact th,
+.rma-uy-table-compact td {
+    padding: 8px 10px;
+}
+
+.rma-uy-select-all {
+    align-items: center;
+    cursor: pointer;
+    display: flex;
+    font-weight: 400;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.rma-uy-confirm-line {
+    color: var(--rma-a-text-soft);
+    font-size: 13px;
+    margin: 0 0 14px;
+}
+
+.rma-uy-confirm-line strong {
+    color: var(--rma-a-accent-hi);
+}
+
+.rma-uy-screen .button.button-primary {
+    min-height: 44px;
+    padding: 0 24px;
+}
+
+/* -----------------------------------------------------------------
+   ARANABİLİR MALZEME SEÇİMİ ("combobox")
+   Native <select id="qmo-uy-select"> tek doğruluk kaynağı olarak kalır;
+   bu widget yalnızca üstüne aranabilir bir görünüm bindirir (bkz.
+   admin-ui.js initUrunumYokIngredientCombo). JS'siz durumda .rma-uy-combo
+   gizli kalır, standart <select> görünür ve seçim yine tek adımda çalışır.
+----------------------------------------------------------------- */
+.rma-uy-combo-wrap {
+    max-width: 420px;
+    position: relative;
+}
+
+.rma-uy-combo {
+    position: relative;
+}
+
+.rma-uy-combo-btn {
+    align-items: center;
+    background: var(--rma-a-surface-2);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    color: var(--rma-a-text);
+    cursor: pointer;
+    display: flex;
+    font-size: 13px;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0 40px 0 14px;
+    text-align: left;
+    width: 100%;
+}
+
+.rma-uy-combo-btn:hover,
+.rma-uy-combo-btn:focus-visible {
+    border-color: var(--rma-a-accent);
+    outline: none;
+}
+
+.rma-uy-combo-btn .dashicons {
+    color: var(--rma-a-muted);
+    flex: none;
+    font-size: 16px;
+    height: 16px;
+    width: 16px;
+}
+
+.rma-uy-combo-value {
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.rma-uy-combo-value.is-placeholder {
+    color: var(--rma-a-muted);
+}
+
+.rma-uy-combo-caret {
+    color: var(--rma-a-muted);
+    flex: none;
+    font-size: 11px;
+}
+
+.rma-uy-combo-clear {
+    background: none;
+    border: none;
+    border-radius: 50%;
+    color: var(--rma-a-muted);
+    cursor: pointer;
+    display: none;
+    font-size: 16px;
+    height: 26px;
+    line-height: 1;
+    padding: 0;
+    position: absolute;
+    right: 8px;
+    top: 9px;
+    width: 26px;
+}
+
+.rma-uy-combo.has-value .rma-uy-combo-clear {
+    display: block;
+}
+
+.rma-uy-combo-clear:hover,
+.rma-uy-combo-clear:focus-visible {
+    color: var(--rma-a-accent);
+    outline: none;
+}
+
+.rma-uy-combo-panel {
+    background: var(--rma-a-raised);
+    border: 1px solid var(--rma-a-border);
+    border-radius: 8px;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .45);
+    display: flex;
+    flex-direction: column;
+    left: 0;
+    margin-top: 4px;
+    overflow: hidden;
+    position: absolute;
+    right: 0;
+    top: 100%;
+    z-index: 20;
+}
+
+/* [hidden] normalde UA stylesheet'inden display:none alır, ama yukarıdaki
+   display:flex bunun önüne geçer (ikisi de author/normal katmanda değil —
+   [hidden] user-agent katmanında kalıp kaybeder); panel.hidden=true iken
+   gerçekten gizlenmesi için burada açıkça eziyoruz. */
+.rma-uy-combo-panel[hidden] {
+    display: none;
+}
+
+/* JS ile eklenir (initUrunumYokIngredientCombo/positionPanel) — buton
+   altında yeterli boşluk yoksa panel yukarı açılır (mobil/klavye). */
+.rma-uy-combo-panel.rma-uy-combo-panel-up {
+    bottom: 100%;
+    margin-bottom: 4px;
+    margin-top: 0;
+    top: auto;
+}
+
+.rma-uy-combo-search {
+    background: var(--rma-a-surface);
+    border: 0;
+    border-bottom: 1px solid var(--rma-a-border);
+    border-radius: 8px 8px 0 0;
+    box-sizing: border-box;
+    color: var(--rma-a-text);
+    font-size: 13px;
+    padding: 10px 14px;
+    width: 100%;
+}
+
+.rma-uy-combo-search:focus-visible {
+    outline: none;
+}
+
+.rma-uy-combo-list {
+    flex: 1 1 auto;
+    list-style: none;
+    margin: 0;
+    max-height: 240px;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 6px;
+}
+
+.rma-uy-combo-option {
+    align-items: center;
+    border-radius: 6px;
+    color: var(--rma-a-text-soft);
+    cursor: pointer;
+    display: flex;
+    font-size: 13px;
+    gap: 8px;
+    justify-content: space-between;
+    padding: 9px 10px;
+}
+
+/* Arama filtresi eşleşmeyen seçenekleri JS ile `hidden` yapar; display:flex
+   olmasaydı UA'nın [hidden]{display:none} kuralı yeterdi, ama author
+   katmanındaki display:flex önceliklidir — burada açıkça eziyoruz. */
+.rma-uy-combo-option[hidden] {
+    display: none;
+}
+
+.rma-uy-combo-option .rma-uy-combo-count {
+    color: var(--rma-a-muted);
+    flex: none;
+    font-size: 11px;
+}
+
+.rma-uy-combo-option.is-active,
+.rma-uy-combo-option:hover {
+    background: var(--rma-a-accent-soft);
+    color: var(--rma-a-text);
+}
+
+.rma-uy-combo-option[aria-selected="true"] {
+    color: var(--rma-a-accent-hi);
+    font-weight: 600;
+}
+
+.rma-uy-combo-empty {
+    color: var(--rma-a-muted);
+    font-size: 12px;
+    margin: 0;
+    padding: 12px 14px;
+    text-align: center;
+}
+
+/* JS ile eklenir (initUrunumYokIngredientCombo) — JS çalışmazsa bu sınıf
+   hiç eklenmez ve native <select> normal biçimde görünür/çalışır kalır. */
+.rma-uy-combo-native {
+    height: 1px;
+    left: -9999px;
+    opacity: 0;
+    position: absolute;
+    width: 1px;
+}
+
+@media (max-width: 600px) {
+    .rma-uy-combo-wrap {
+        max-width: 100%;
+    }
+
+    .rma-uy-screen .rma-card {
+        padding: 16px;
+    }
+
+    /* Seçenekler için daha geniş dokunma alanı. */
+    .rma-uy-combo-option {
+        min-height: 44px;
+        padding: 11px 12px;
+    }
+
+    .rma-uy-combo-btn,
+    .rma-uy-combo-search {
+        font-size: 16px; /* iOS Safari input'a odaklanınca sayfayı otomatik yakınlaştırmasın diye. */
+    }
+
+    /* -------------------------------------------------------------
+       ÜRÜN TABLOLARI -> KART GÖRÜNÜMÜ
+       Dar ekranda yatay kaydırmayı önlemek için widefat tabloları
+       her satırı tek bir karta çeviren dikey bir düzene alır; hücre
+       etiketleri data-label attribute'undan (::before) gelir.
+    ----------------------------------------------------------------- */
+    .rma-uy-screen .rma-uy-table-compact,
+    .rma-uy-screen .rma-uy-table-compact thead,
+    .rma-uy-screen .rma-uy-table-compact tbody,
+    .rma-uy-screen .rma-uy-table-compact tr,
+    .rma-uy-screen .rma-uy-table-compact td {
+        display: block;
+        width: auto;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact thead tr {
+        align-items: center;
+        display: flex;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact thead th:not(.rma-uy-th-check) {
+        display: none;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact thead th.rma-uy-th-check {
+        border: none;
+        display: block;
+        padding: 4px 2px 10px;
+        width: auto;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact tbody tr {
+        background: var(--rma-a-surface-2);
+        border: 1px solid var(--rma-a-border);
+        border-radius: 10px;
+        margin-bottom: 8px;
+        padding: 4px 12px;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact td {
+        align-items: center;
+        border: none !important;
+        display: flex;
+        gap: 12px;
+        justify-content: space-between;
+        padding: 9px 0;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact td:not(:last-child) {
+        border-bottom: 1px solid var(--rma-a-border) !important;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact td[data-label]::before {
+        color: var(--rma-a-muted);
+        content: attr(data-label);
+        flex: none;
+        font-size: 11px;
+        font-weight: 600;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact td[data-label=""]::before,
+    .rma-uy-screen .rma-uy-table-compact td.rma-uy-td-check::before {
+        content: none;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact td.rma-uy-td-check {
+        justify-content: flex-start;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact td.rma-uy-td-action {
+        justify-content: stretch;
+        padding-top: 10px;
+    }
+
+    .rma-uy-screen .rma-uy-table-compact td.rma-uy-td-action .button {
+        text-align: center;
+        width: 100%;
+    }
+}
+
+/* Mobil: uzun butonlar kart dışına taşmasın (ör. "Örnek şablon ekle …") */
+@media (max-width: 782px) {
+    .rma-admin .button { white-space: normal; height: auto; min-height: 40px; max-width: 100%; box-sizing: border-box; text-align: center; line-height: 1.35; padding-block: 8px; }
+}
+/* Renk girişleri: dokunma/tıklama hedefi */
+.rma-admin input[type="color"] { min-height: 36px; }
+@media (pointer: coarse) { .rma-admin input[type="color"] { min-height: 44px; } }
+
+/* Kaydırma çubukları: yeterli dokunma yüksekliği */
+.rma-admin input[type="range"] { min-height: 32px; }
+@media (pointer: coarse) { .rma-admin input[type="range"] { min-height: 44px; } }
+
+/* Renk seçici metin kutusu: yeterli yükseklik */
+.rma-admin .wp-picker-container input.wp-color-picker,
+.rma-admin .wp-picker-container .wp-color-result { min-height: 36px; box-sizing: border-box; }
+@media (pointer: coarse) {
+	.rma-admin .wp-picker-container input.wp-color-picker,
+	.rma-admin .wp-picker-container .wp-color-result { min-height: 44px; }
+}

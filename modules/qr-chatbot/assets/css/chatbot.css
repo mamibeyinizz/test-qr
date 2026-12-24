@@ -1,0 +1,1471 @@
+/* Sohbet asistanı — sabit ikon + pencere (Garson/Hesap ve sepetin altında) */
+
+.gm-device-phone.gemini-shortcode-container,
+.gm-device-phone.gemini-chat-overlay,
+.gm-device-desktop.gemini-shortcode-container,
+.gm-device-desktop.gemini-chat-overlay {
+	display: none;
+}
+@media (max-width: 768px) {
+	.gm-device-phone.gemini-shortcode-container { display: block; }
+	.gm-device-phone.gemini-chat-overlay.gemini-acik { display: flex; }
+}
+@media (min-width: 769px) {
+	.gm-device-desktop.gemini-shortcode-container { display: block; }
+	.gm-device-desktop.gemini-chat-overlay.gemini-acik { display: flex; }
+}
+
+.gemini-shortcode-container {
+	--gm-z: 2147482800;
+	--gm-bottom: 140px;
+	--gm-side: 20px;
+	--gm-window: 380px;
+	--gm-icon-size: 50px;
+	position: relative;
+	z-index: var(--gm-z);
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.gemini-teaser,
+.gemini-chat-toggle-btn {
+	position: fixed;
+	z-index: var(--gm-z);
+	right: max(var(--gm-side, 20px), env(safe-area-inset-right, 0px));
+	left: auto;
+}
+.gm-pos-left .gemini-teaser,
+.gm-pos-left .gemini-chat-toggle-btn,
+.gemini-chat-overlay.gm-pos-left {
+	right: auto;
+	left: max(var(--gm-side, 20px), env(safe-area-inset-left, 0px));
+}
+
+.gemini-teaser {
+	bottom: calc(var(--gm-bottom) + var(--gm-icon-size, 50px) + 12px + env(safe-area-inset-bottom, 0px));
+	max-width: 240px;
+	background: var(--gm-chat-bg, #fff);
+	color: var(--gm-text, #1a1a1a);
+	border: 1px solid var(--gm-border, #e8e4f0);
+	border-radius: 14px;
+	padding: 10px 32px 10px 12px;
+	font-size: 13px;
+	line-height: 1.4;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+	animation: gm-teaser-in 0.28s ease;
+}
+.gemini-teaser[hidden] { display: none !important; }
+.gemini-teaser-kapat {
+	position: absolute;
+	top: 4px;
+	right: 6px;
+	border: 0;
+	background: none;
+	font-size: 18px;
+	line-height: 1;
+	cursor: pointer;
+	color: inherit;
+	opacity: 0.55;
+}
+
+.gemini-chat-toggle-btn {
+	--gm-fab-gold: var(--gm-toggle-text, #E8C766);
+	bottom: calc(var(--gm-bottom) + env(safe-area-inset-bottom, 0px));
+	box-sizing: border-box;
+	width: var(--gm-icon-size, 50px);
+	height: var(--gm-icon-size, 50px);
+	min-width: 44px;
+	min-height: 44px;
+	padding: 0;
+	border: 1px solid rgba(232, 199, 102, 0.45);
+	border: 1px solid color-mix(in srgb, var(--gm-fab-gold) 45%, transparent);
+	border-radius: 999px;
+	background: var(--gm-toggle-bg, #0B0E0C);
+	color: var(--gm-fab-gold);
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	overflow: visible;
+	-webkit-tap-highlight-color: transparent;
+	transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+/* Puanlama formu olan sayfada yüzen asistan butonu gizlenir: DEVAM ET / yıldızların
+   üstüne biniyordu. Sınıfı yorum-feedback betiği ekler (qrmInitRatingGuide); :has ilk
+   boyamada yanıp sönmeyi önler. Fatura paneli içindeki form sayılmaz. Diğer sayfalar aynen. */
+body.qrm-has-review-form .gemini-chat-toggle-btn,
+body.qrm-has-review-form .gemini-teaser,
+body:has(.qrm-multi-rating:not(.qrm-bp__icerik .qrm-multi-rating)) .gemini-chat-toggle-btn,
+body:has(.qrm-multi-rating:not(.qrm-bp__icerik .qrm-multi-rating)) .gemini-teaser {
+	display: none !important;
+}
+.gemini-chat-toggle-btn .gemini-toggle-label {
+	display: none !important;
+}
+.gemini-chat-toggle-btn .gemini-icon-wrapper {
+	width: 24px;
+	height: 24px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	transition: filter 0.22s ease, transform 0.12s ease;
+}
+.gemini-chat-toggle-btn img,
+.gemini-chat-toggle-btn svg {
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+	display: block;
+}
+
+.gemini-chat-toggle-btn .gm-attn-core {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: 100%;
+	border-radius: inherit;
+	z-index: 1;
+}
+
+.gemini-chat-toggle-btn .gm-attn-ring {
+	position: absolute;
+	inset: -3px;
+	border-radius: inherit;
+	border: 2px solid currentColor;
+	opacity: 0;
+	pointer-events: none;
+	display: none;
+}
+.gemini-chat-toggle-btn.gm-attn-pulse .gm-attn-ring {
+	display: block;
+}
+
+.gemini-chat-toggle-btn:hover {
+	border-color: rgba(232, 199, 102, 0.7);
+	border-color: color-mix(in srgb, var(--gm-fab-gold) 70%, transparent);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32), 0 0 10px 1px rgba(232, 199, 102, 0.18);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.32), 0 0 10px 1px color-mix(in srgb, var(--gm-fab-gold) 22%, transparent);
+}
+.gemini-chat-toggle-btn:hover .gemini-icon-wrapper {
+	filter: brightness(1.08);
+}
+
+.gemini-chat-toggle-btn:active .gemini-icon-wrapper {
+	transform: scale(0.96);
+}
+
+.gemini-chat-toggle-btn:focus {
+	outline: none;
+}
+.gemini-chat-toggle-btn:focus-visible {
+	outline: 2px solid var(--gm-fab-gold);
+	outline-offset: 3px;
+}
+
+.gemini-chat-toggle-btn.gm-attn-breath::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	pointer-events: none;
+	z-index: 0;
+	box-shadow: 0 0 0 0 rgba(232, 199, 102, 0);
+	animation: gm-attn-breath 4.2s ease-in-out infinite;
+}
+
+.gemini-chat-toggle-btn .gm-attn-spark {
+	opacity: 0.35;
+	animation: gm-attn-spark 6.5s ease-in-out infinite;
+	transform-box: fill-box;
+	transform-origin: center;
+}
+
+.gemini-chat-toggle-btn.gm-attn-pulse .gm-attn-core {
+	animation: gm-attn-pulse 2.2s ease-in-out infinite;
+}
+.gemini-chat-toggle-btn.gm-attn-pulse .gm-attn-ring {
+	animation: gm-attn-ring 2.2s ease-out infinite;
+}
+.gemini-chat-toggle-btn.gm-attn-shake .gm-attn-core {
+	animation: gm-attn-shake 2.4s ease-in-out infinite;
+}
+.gemini-chat-toggle-btn.gm-attn-float .gm-attn-core {
+	animation: gm-attn-float 2.6s ease-in-out infinite;
+}
+
+.gemini-unread-badge {
+	position: absolute;
+	top: -4px;
+	right: -4px;
+	z-index: 2;
+	min-width: 18px;
+	height: 18px;
+	padding: 0 5px;
+	border-radius: 999px;
+	background: #e11d48;
+	color: #fff;
+	font-size: 11px;
+	font-weight: 800;
+	line-height: 18px;
+	text-align: center;
+	box-shadow: 0 0 0 2px #fff;
+}
+.gemini-unread-badge[hidden] { display: none !important; }
+
+.gemini-chat-overlay {
+	position: fixed;
+	inset: 0;
+	width: 100%;
+	height: 100vh;
+	height: 100dvh;
+	z-index: calc(var(--gm-z, 2147482800) + 1);
+	display: none;
+	flex-direction: column;
+	background: var(--gm-chat-bg, #fff);
+	color: var(--gm-text, #1a1a1a);
+	border: 0;
+	border-radius: 0;
+	box-shadow: none;
+	overflow: hidden;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+.gemini-chat-overlay.gm-pos-left,
+.gemini-chat-overlay.gm-pos-right {
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	width: 100%;
+}
+.gemini-chat-overlay.gemini-acik {
+	display: flex;
+	animation: gm-overlay-in 0.22s ease;
+}
+
+.gemini-chat-log,
+.gemini-quick-replies,
+.gemini-chat-input-area {
+	max-width: 720px;
+	margin-inline: auto;
+	width: 100%;
+}
+
+@media (max-width: 768px) {
+	.gm-scroll-kilit { overflow: hidden !important; }
+	body.gm-scroll-kilit { position: fixed; width: 100%; }
+}
+
+.gemini-chat-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px;
+	padding: 16px 18px;
+	padding-top: calc(16px + env(safe-area-inset-top, 0px));
+	background: var(--gm-header-bg, #6b21a8);
+	background: linear-gradient(135deg, var(--gm-header-bg), color-mix(in srgb, var(--gm-header-bg) 78%, #000));
+	color: var(--gm-header-text, #fff);
+	flex-shrink: 0;
+	position: relative;
+	overflow: hidden;
+	z-index: 1;
+	border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+	box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12);
+}
+.gemini-chat-header::after {
+	content: '';
+	position: absolute;
+	left: 0;
+	right: 0;
+	bottom: 0;
+	height: 2px;
+	background: linear-gradient(
+		90deg,
+		transparent 0%,
+		var(--gm-header-text, #fff) 50%,
+		transparent 100%
+	);
+	opacity: 0.75;
+	transform: translateX(-100%);
+	animation: gm-header-sweep 3.2s ease-in-out infinite;
+	pointer-events: none;
+}
+.gemini-chat-header-left {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 0;
+}
+.gemini-chat-header .gemini-icon-wrapper {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	position: relative;
+	overflow: visible;
+	background: rgba(255, 255, 255, 0.15);
+	color: var(--gm-header-icon, currentColor);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25);
+}
+.gemini-chat-header .gemini-icon-wrapper::before {
+	content: '';
+	position: absolute;
+	inset: -4px;
+	border-radius: 50%;
+	border: 2px solid transparent;
+	border-top-color: var(--gm-header-text, #fff);
+	border-right-color: rgba(255, 255, 255, 0.45);
+	border-right-color: color-mix(in srgb, var(--gm-header-text, #fff) 45%, transparent);
+	animation: gm-avatar-ring 2.8s linear infinite;
+}
+.gemini-chat-header .gemini-icon-wrapper::after {
+	content: '';
+	position: absolute;
+	inset: -4px;
+	border-radius: 50%;
+	box-shadow: 0 0 12px 0 var(--gm-header-text, #fff);
+	opacity: 0.18;
+	animation: gm-avatar-glow 2.8s ease-in-out infinite;
+	pointer-events: none;
+}
+.gemini-chat-header .gemini-icon-wrapper img,
+.gemini-chat-header .gemini-icon-wrapper svg {
+	width: 70%;
+	height: 70%;
+	object-fit: contain;
+	border-radius: 50%;
+}
+.gemini-header-textblock {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	font-weight: 800;
+	font-size: 15px;
+}
+.gemini-header-status {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	font-size: 11px;
+	font-weight: 500;
+	opacity: 0.85;
+}
+.gemini-header-status::before {
+	content: "";
+	width: 8px;
+	height: 8px;
+	border-radius: 50%;
+	background: #22c55e;
+	flex-shrink: 0;
+	animation: gm-status-nabiz 1.8s ease-in-out infinite;
+}
+.gemini-chat-close {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	font-size: 22px;
+	line-height: 1;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+.gemini-chat-close:hover {
+	background: rgba(255, 255, 255, 0.16);
+}
+
+.gemini-welcome-screen {
+	flex: 1;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	text-align: center;
+	padding: 28px 22px;
+	gap: 10px;
+}
+.gemini-welcome-screen[hidden] { display: none !important; }
+.gemini-welcome-screen .gemini-icon-wrapper {
+	width: 72px;
+	height: 72px;
+	border-radius: 50%;
+	overflow: hidden;
+	background: var(--gm-toggle-bg, var(--gm-header-bg));
+	color: var(--gm-toggle-text, #fff);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+.gemini-welcome-screen .gemini-icon-wrapper img,
+.gemini-welcome-screen .gemini-icon-wrapper svg {
+	width: 58%;
+	height: 58%;
+	object-fit: contain;
+}
+.gemini-welcome-screen strong { font-size: 20px; }
+.gemini-welcome-screen p { margin: 0; font-size: 14px; line-height: 1.5; opacity: 0.85; }
+.gemini-welcome-start {
+	margin-top: 8px;
+	border: 0;
+	border-radius: 999px;
+	padding: 10px 22px;
+	font-weight: 800;
+	cursor: pointer;
+	background: var(--gm-send-bg, var(--gm-header-bg));
+	color: var(--gm-send-icon, #fff);
+}
+
+.gemini-chat-log {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+	padding: 18px 16px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	background: var(--gm-chat-bg, #fff);
+	box-shadow: inset 0 10px 14px -12px rgba(0, 0, 0, 0.18);
+	box-sizing: border-box;
+}
+.gemini-chat-log[hidden] { display: none !important; }
+
+.gemini-msg-bubble {
+	max-width: 78%;
+	padding: 12px 16px;
+	font-size: 15px;
+	line-height: 1.55;
+	word-wrap: break-word;
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+.gemini-msg-bot {
+	align-self: flex-start;
+	background: var(--gm-bot-bg, #f3f0f8);
+	color: var(--gm-bot-text, var(--gm-text));
+	border-radius: 18px 18px 18px 6px;
+}
+.gemini-msg-user {
+	align-self: flex-end;
+	background: var(--gm-user-bg, var(--gm-header-bg));
+	color: var(--gm-user-text, #fff);
+	border-radius: 18px 18px 6px 18px;
+}
+.gemini-msg-hata { outline: 1px solid #e11d48; }
+
+.gemini-msg-personel {
+	border-left: 3px solid var(--gm-main, #8a2be2);
+}
+
+.gemini-msg-grup {
+	align-self: flex-start;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	max-width: 88%;
+	margin-bottom: 10px;
+}
+
+.gemini-msg-grup .gemini-msg-bubble {
+	max-width: 100%;
+	margin-bottom: 0;
+}
+
+.gemini-urun-kartlari {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: 100%;
+}
+
+.gemini-eskalasyon {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+	width: 100%;
+}
+
+.gemini-urun-kart {
+	background: var(--gm-chat-bg, #fff);
+	border: 1px solid var(--gm-border, #e8e4f0);
+	border-radius: var(--gm-radius, 16px);
+	box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+	display: flex;
+	gap: 10px;
+	overflow: hidden;
+	padding: 10px;
+}
+
+.gemini-urun-gorsel {
+	border-radius: calc(var(--gm-radius, 16px) - 4px);
+	flex-shrink: 0;
+	height: 56px;
+	object-fit: cover;
+	width: 56px;
+}
+
+.gemini-urun-govde {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	gap: 6px;
+	min-width: 0;
+}
+
+.gemini-urun-ad {
+	color: var(--gm-text, #1a1a1a);
+	font-size: 14px;
+	font-weight: 700;
+	line-height: 1.35;
+}
+
+.gemini-urun-fiyat {
+	color: var(--gm-text, #1a1a1a);
+	font-size: 13px;
+	font-weight: 600;
+	opacity: 0.85;
+}
+
+.gemini-urun-sepete {
+	background: var(--gm-send-bg, var(--gm-header-bg, #6b21a8));
+	border: 0;
+	border-radius: var(--gm-radius, 16px);
+	color: var(--gm-send-icon, #fff);
+	cursor: pointer;
+	font-size: 13px;
+	font-weight: 700;
+	height: 40px;
+	line-height: 40px;
+	padding: 0 12px;
+	width: 100%;
+}
+
+.gemini-urun-sepete:hover,
+.gemini-urun-sepete:active {
+	filter: brightness(0.96);
+}
+
+.gemini-urun-sepete.is-eklendi,
+.gemini-urun-sepete:disabled {
+	background: var(--gm-bot-bg, #f3f0f8);
+	color: var(--gm-bot-text, var(--gm-text));
+	cursor: default;
+	filter: none;
+	opacity: 0.92;
+}
+
+.gemini-eskalasyon-metin {
+	margin: 0;
+	font-size: 13px;
+	line-height: 1.45;
+	color: var(--gm-text, #333);
+	opacity: 0.9;
+}
+
+.gemini-eskalasyon-btn,
+.gemini-retry-btn {
+	border: none;
+	border-radius: 999px;
+	padding: 9px 18px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	background: var(--gm-header-bg, #8a2be2);
+	color: var(--gm-header-text, #fff);
+}
+
+.gemini-eskalasyon-btn:hover,
+.gemini-eskalasyon-btn:active,
+.gemini-retry-btn:hover,
+.gemini-retry-btn:active {
+	filter: brightness(1.05);
+}
+
+.gemini-eskalasyon-btn:disabled,
+.gemini-retry-btn:disabled {
+	opacity: 0.72;
+	cursor: default;
+	filter: none;
+}
+
+.gemini-retry-btn {
+	align-self: flex-start;
+	margin-top: 4px;
+}
+
+.gemini-quick-replies {
+	display: grid;
+	grid-auto-flow: column;
+	grid-template-rows: repeat(2, auto);
+	grid-auto-columns: max-content;
+	gap: 8px;
+	padding: 0 16px 12px;
+	flex-shrink: 0;
+	background: var(--gm-chat-bg, #fff);
+	overflow-x: auto;
+	-webkit-overflow-scrolling: touch;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	box-sizing: border-box;
+}
+.gemini-quick-replies::-webkit-scrollbar { display: none; }
+.gemini-quick-replies[hidden] { display: none !important; }
+.gemini-quick-reply {
+	border: 1px solid var(--gm-border, #e8e4f0);
+	background: var(--gm-input-bg, #fff);
+	color: var(--gm-text);
+	border-radius: 999px;
+	padding: 9px 16px;
+	font-size: 13px;
+	font-weight: 700;
+	cursor: pointer;
+	white-space: nowrap;
+	flex-shrink: 0;
+}
+.gemini-quick-reply:hover,
+.gemini-quick-reply:active {
+	background: var(--gm-input-bg, #fff);
+	background: color-mix(in srgb, var(--gm-header-bg) 8%, var(--gm-input-bg, #fff));
+}
+
+.gemini-chat-input-area {
+	display: flex;
+	gap: 8px;
+	padding: 12px 14px;
+	padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+	border-top: 1px solid var(--gm-border, #e8e4f0);
+	background: var(--gm-input-area-bg, var(--gm-input-bg, #fff));
+	flex-shrink: 0;
+	box-sizing: border-box;
+}
+.gemini-chat-input-area[hidden] { display: none !important; }
+.gemini-chat-input {
+	flex: 1;
+	min-width: 0;
+	height: 46px;
+	border: 1px solid var(--gm-border, #e8e4f0);
+	border-radius: 14px;
+	padding: 0 14px;
+	font-size: 16px;
+	background: var(--gm-input-bg, #fff);
+	color: var(--gm-text);
+	outline: none;
+	box-sizing: border-box;
+}
+.gemini-chat-input:focus,
+.gemini-chat-input:focus-visible {
+	outline: none;
+	box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--gm-header-bg) 22%, transparent);
+}
+.gemini-chat-send {
+	width: 46px;
+	height: 46px;
+	border: 0;
+	border-radius: 14px;
+	background: var(--gm-send-bg, var(--gm-header-bg));
+	color: var(--gm-send-icon, #fff);
+	cursor: pointer;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+.gemini-chat-send svg { width: 18px; height: 18px; fill: currentColor; }
+
+.gemini-typing {
+	align-self: flex-start;
+	font-size: 12px;
+	opacity: 0.65;
+	padding: 4px 2px;
+}
+
+@keyframes gm-attn-pulse {
+	0%, 100% { transform: scale(1); }
+	50% { transform: scale(1.08); }
+}
+@keyframes gm-attn-ring {
+	0% { transform: scale(1); opacity: 0.45; }
+	100% { transform: scale(1.55); opacity: 0; }
+}
+@keyframes gm-attn-shake {
+	0%, 100% { transform: rotate(0deg); }
+	20% { transform: rotate(-8deg); }
+	40% { transform: rotate(7deg); }
+	60% { transform: rotate(-5deg); }
+	80% { transform: rotate(3deg); }
+}
+@keyframes gm-attn-float {
+	0%, 100% { transform: translateY(0); }
+	50% { transform: translateY(-6px); }
+}
+@keyframes gm-attn-breath {
+	0%, 100% {
+		box-shadow: 0 0 0 0 rgba(232, 199, 102, 0);
+	}
+	50% {
+		box-shadow: 0 0 12px 1px rgba(232, 199, 102, 0.22);
+	}
+}
+@keyframes gm-attn-spark {
+	0%, 10%, 100% {
+		opacity: 0.35;
+		filter: none;
+	}
+	5% {
+		opacity: 1;
+		filter: drop-shadow(0 0 1.5px currentColor);
+	}
+}
+@keyframes gm-teaser-in {
+	from { opacity: 0; transform: translateY(8px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gm-overlay-in {
+	from { opacity: 0; transform: translateY(12px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gm-status-nabiz {
+	0%, 100% { transform: scale(1); opacity: 1; }
+	50% { transform: scale(0.72); opacity: 0.55; }
+}
+@keyframes gm-avatar-ring {
+	to { transform: rotate(360deg); }
+}
+@keyframes gm-avatar-glow {
+	0%, 100% { opacity: 0.12; transform: scale(1); }
+	50% { opacity: 0.3; transform: scale(1.06); }
+}
+@keyframes gm-header-sweep {
+	0% { transform: translateX(-100%); }
+	55% { transform: translateX(100%); }
+	100% { transform: translateX(100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gemini-toggle-btn .gm-attn-core,
+	.gemini-chat-toggle-btn,
+	.gemini-chat-toggle-btn::before,
+	.gemini-chat-toggle-btn .gm-attn-core,
+	.gemini-chat-toggle-btn .gm-attn-ring,
+	.gemini-chat-toggle-btn .gm-attn-spark,
+	.gemini-chat-toggle-btn:hover .gm-attn-core,
+	.gemini-chat-toggle-btn:hover .gemini-icon-wrapper,
+	.gemini-chat-toggle-btn:active .gemini-icon-wrapper,
+	.gemini-teaser,
+	.gemini-chat-overlay.gemini-acik,
+	.gemini-header-status::before,
+	.gemini-chat-header::after,
+	.gemini-chat-header .gemini-icon-wrapper::before,
+	.gemini-chat-header .gemini-icon-wrapper::after {
+		animation: none !important;
+		transform: none !important;
+		filter: none !important;
+		transition: none !important;
+	}
+	.gemini-chat-toggle-btn .gm-attn-spark {
+		opacity: 0.85;
+	}
+}
+
+@media (max-width: 768px) {
+	.gemini-chat-overlay,
+	.gemini-chat-overlay.gm-pos-left,
+	.gemini-chat-overlay.gm-pos-right {
+		inset: 0;
+		width: 100%;
+		height: 100vh;
+		height: 100dvh;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		border-radius: 0;
+	}
+}
+
+/* -------------------------------------------------------------------------
+ * Tema / Elementor Kit buton stillerine karşı koruma
+ *
+ * Elementor Kit global buton stili `.elementor-kit-N button` (0,1,1) ve
+ * `:hover` (0,2,1) özgüllüğündedir; yukarıdaki tek sınıflı kurallar (0,1,0)
+ * ona yenilip butonlar tema renginde çerçeveli, yazısı kutunun dibine
+ * kaymış görünüyordu. Aynı değerler pencere kapsamıyla (0,2,0 / 0,3,0)
+ * yeniden uygulanır; görünüm değişmez, yalnızca sızıntı kesilir.
+ * ---------------------------------------------------------------------- */
+
+.gemini-chat-overlay .gemini-chat-close,
+.gemini-chat-overlay .gemini-chat-close:focus {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: inherit;
+	line-height: 1;
+	text-transform: none;
+	box-shadow: none;
+}
+.gemini-chat-overlay .gemini-chat-close:hover {
+	border: 0;
+	background: rgba(255, 255, 255, 0.16);
+	color: inherit;
+}
+
+.gemini-chat-overlay .gemini-urun-sepete,
+.gemini-chat-overlay .gemini-urun-sepete:hover,
+.gemini-chat-overlay .gemini-urun-sepete:focus,
+.gemini-chat-overlay .gemini-urun-sepete:active {
+	width: 100%;
+	height: 40px;
+	padding: 0 12px;
+	border: 0;
+	border-radius: var(--gm-radius, 16px);
+	background: var(--gm-send-bg, var(--gm-header-bg, #6b21a8));
+	color: var(--gm-send-icon, #fff);
+	line-height: 40px;
+	text-transform: none;
+	box-shadow: none;
+}
+.gemini-chat-overlay .gemini-urun-sepete.is-eklendi,
+.gemini-chat-overlay .gemini-urun-sepete:disabled {
+	background: var(--gm-bot-bg, #f3f0f8);
+	color: var(--gm-bot-text, var(--gm-text));
+}
+
+.gemini-chat-overlay .gemini-eskalasyon-btn,
+.gemini-chat-overlay .gemini-eskalasyon-btn:hover,
+.gemini-chat-overlay .gemini-eskalasyon-btn:focus,
+.gemini-chat-overlay .gemini-retry-btn,
+.gemini-chat-overlay .gemini-retry-btn:hover,
+.gemini-chat-overlay .gemini-retry-btn:focus {
+	padding: 9px 18px;
+	border: 0;
+	border-radius: 999px;
+	background: var(--gm-header-bg, #8a2be2);
+	color: var(--gm-header-text, #fff);
+	line-height: normal;
+	text-transform: none;
+	box-shadow: none;
+}
+
+.gemini-chat-overlay .gemini-quick-reply,
+.gemini-chat-overlay .gemini-quick-reply:focus {
+	padding: 9px 16px;
+	border: 1px solid var(--gm-border, #e8e4f0);
+	border-radius: 999px;
+	background: var(--gm-input-bg, #fff);
+	color: var(--gm-text);
+	line-height: normal;
+	text-transform: none;
+	box-shadow: none;
+}
+.gemini-chat-overlay .gemini-quick-reply:hover,
+.gemini-chat-overlay .gemini-quick-reply:active {
+	border: 1px solid var(--gm-border, #e8e4f0);
+	background: var(--gm-input-bg, #fff);
+	background: color-mix(in srgb, var(--gm-header-bg) 8%, var(--gm-input-bg, #fff));
+	color: var(--gm-text);
+}
+
+.gemini-chat-overlay .gemini-chat-send,
+.gemini-chat-overlay .gemini-chat-send:hover,
+.gemini-chat-overlay .gemini-chat-send:focus {
+	width: 46px;
+	min-width: 46px;
+	height: 46px;
+	padding: 0;
+	border: 0;
+	border-radius: 14px;
+	background: var(--gm-send-bg, var(--gm-header-bg));
+	color: var(--gm-send-icon, #fff);
+	box-shadow: none;
+}
+
+
+/* -------------------------------------------------------------------------
+ * UX iyileştirmeleri
+ * ---------------------------------------------------------------------- */
+
+/* Hazır sorular: sağ kenarda taşma ipucu (JS yalnızca taşma varken ekler). */
+.gemini-quick-replies.gm-fade-sag {
+	-webkit-mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+	mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
+}
+
+/* Odak: tek halka (tema/Elementor siyah kenarlığı sızmasın). */
+.gemini-chat-overlay .gemini-chat-input,
+.gemini-chat-overlay .gemini-chat-input:focus,
+.gemini-chat-overlay .gemini-chat-input:focus-visible {
+	outline: none !important;
+	border: 1px solid var(--gm-border, #e8e4f0);
+}
+.gemini-chat-overlay .gemini-chat-input:focus,
+.gemini-chat-overlay .gemini-chat-input:focus-visible {
+	border-color: var(--gm-accent, #6b21a8) !important;
+	box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.12);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--gm-accent) 22%, transparent);
+}
+
+/* Header animasyonları sonsuz değil: açılışta bir kez oynar. */
+.gemini-chat-header::after,
+.gemini-chat-header .gemini-icon-wrapper::before,
+.gemini-chat-header .gemini-icon-wrapper::after,
+.gemini-header-status::before {
+	animation-iteration-count: 1;
+}
+.gemini-header-status { font-size: 12px; }
+
+/* Mobil: yüzen buton ürün kartlarına daha az binsin. */
+@media (max-width: 768px) {
+	.gemini-chat-toggle-btn,
+	.gemini-teaser {
+		--gm-side: 12px;
+	}
+	.gemini-chat-toggle-btn {
+		width: min(var(--gm-icon-size, 50px), 46px);
+		height: min(var(--gm-icon-size, 50px), 46px);
+	}
+	.gemini-chat-toggle-btn .gm-attn-ring { inset: -2px; border-width: 1.5px; }
+	.gemini-chat-toggle-btn.gm-attn-pulse .gm-attn-ring { animation-name: gm-attn-ring-sm; }
+	.gemini-welcome-screen { justify-content: flex-start; padding-top: 12vh; overflow-y: auto; }
+}
+
+/* Masaüstü: köşede yüzen pencere (tam ekran değil). */
+@media (min-width: 769px) {
+	.gemini-chat-overlay,
+	.gemini-chat-overlay.gm-pos-left,
+	.gemini-chat-overlay.gm-pos-right {
+		inset: auto;
+		top: auto;
+		bottom: calc(var(--gm-bottom, 108px) + var(--gm-icon-size, 50px) + 14px);
+		right: max(var(--gm-side, 20px), env(safe-area-inset-right, 0px));
+		left: auto;
+		width: var(--gm-window, 380px);
+		height: min(640px, calc(100dvh - var(--gm-bottom, 108px) - var(--gm-icon-size, 50px) - 30px));
+		min-height: 360px;
+		border: 1px solid var(--gm-border, #e8e4f0);
+		border-radius: calc(var(--gm-radius, 16px) + 6px);
+		box-shadow: 0 18px 48px rgba(0, 0, 0, 0.35);
+	}
+	.gemini-chat-overlay.gm-pos-left {
+		right: auto;
+		left: max(var(--gm-side, 20px), env(safe-area-inset-left, 0px));
+	}
+	.gemini-chat-overlay .gemini-chat-log,
+	.gemini-chat-overlay .gemini-quick-replies,
+	.gemini-chat-overlay .gemini-chat-input-area {
+		max-width: none;
+	}
+	.gemini-chat-overlay .gemini-chat-header {
+		padding: 14px 16px;
+	}
+}
+
+@keyframes gm-attn-ring-sm {
+	0% { transform: scale(1); opacity: 0.45; }
+	100% { transform: scale(1.3); opacity: 0; }
+}
+
+/* Masaüstü "Tam ekran" seçeneği (Görünüm → Pencere genişliği). */
+.gm-scroll-kilit-tam { overflow: hidden !important; }
+@media (min-width: 769px) {
+	.gemini-chat-overlay.gm-width-full,
+	.gemini-chat-overlay.gm-width-full.gm-pos-left,
+	.gemini-chat-overlay.gm-width-full.gm-pos-right {
+		inset: 0;
+		top: 0;
+		right: 0;
+		bottom: 0;
+		left: 0;
+		width: 100%;
+		height: 100vh;
+		height: 100dvh;
+		min-height: 0;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	/* İçerik de kenardan kenara: header, mesajlar, hazır sorular, input aynı iç boşlukla. */
+	.gemini-chat-overlay.gm-width-full .gemini-chat-log,
+	.gemini-chat-overlay.gm-width-full .gemini-quick-replies,
+	.gemini-chat-overlay.gm-width-full .gemini-chat-input-area {
+		max-width: none;
+		margin-inline: 0;
+		padding-inline: clamp(20px, 3vw, 48px);
+	}
+	.gemini-chat-overlay.gm-width-full .gemini-chat-header {
+		padding-inline: clamp(20px, 3vw, 48px);
+	}
+	.gemini-chat-overlay.gm-width-full .gemini-msg-bubble { max-width: 62%; }
+	.gemini-chat-overlay.gm-width-full .gemini-msg-grup { max-width: 70%; }
+	/* Geniş alanda chip'ler kaydırılmaz, sarılır. */
+	.gemini-chat-overlay.gm-width-full .gemini-quick-replies {
+		display: flex;
+		flex-wrap: wrap;
+		overflow: visible;
+		-webkit-mask-image: none;
+		mask-image: none;
+	}
+}
+
+
+/* -------------------------------------------------------------------------
+ * Karşılama balonu + başlangıç kartları
+ * ---------------------------------------------------------------------- */
+.gemini-karsilama-baslik {
+	display: block;
+	margin-bottom: 2px;
+	font-size: 17px;
+	font-weight: 800;
+	line-height: 1.35;
+}
+.gemini-baslangic {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	width: min(100%, 380px);
+}
+.gemini-chat-overlay .gemini-baslangic-kart,
+.gemini-chat-overlay .gemini-baslangic-kart:focus {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 11px 14px;
+	border: 1px solid var(--gm-border, #e8e4f0);
+	border-radius: var(--gm-radius, 16px);
+	background: var(--gm-input-bg, #fff);
+	color: var(--gm-text);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.3;
+	text-align: left;
+	text-transform: none;
+	box-shadow: none;
+	cursor: pointer;
+	animation: gm-kart-giris 0.3s ease both;
+}
+.gemini-baslangic-kart:nth-child(2) { animation-delay: 0.06s; }
+.gemini-baslangic-kart:nth-child(3) { animation-delay: 0.12s; }
+.gemini-chat-overlay .gemini-baslangic-kart:hover,
+.gemini-chat-overlay .gemini-baslangic-kart:active,
+.gemini-chat-overlay .gemini-baslangic-kart:focus-visible {
+	border-color: var(--gm-accent, #6b21a8);
+	background: var(--gm-input-bg, #fff);
+	background: color-mix(in srgb, var(--gm-accent) 7%, var(--gm-input-bg, #fff));
+	color: var(--gm-text);
+}
+.gemini-baslangic-ikon {
+	flex: 0 0 36px;
+	width: 36px;
+	height: 36px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	color: var(--gm-accent, #6b21a8);
+	background: rgba(0, 0, 0, 0.06);
+	background: color-mix(in srgb, var(--gm-accent) 12%, transparent);
+}
+.gemini-baslangic-ikon svg { width: 20px; height: 20px; }
+.gemini-baslangic-metin { flex: 1; min-width: 0; }
+.gemini-baslangic-ok { flex: 0 0 16px; width: 16px; height: 16px; opacity: 0.4; }
+@keyframes gm-kart-giris {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+	.gemini-chat-overlay .gemini-baslangic-kart { animation: none; }
+}
+
+/* -------------------------------------------------------------------------
+ * Dil seçici (header sağ üst: bayrak → liste)
+ * ---------------------------------------------------------------------- */
+.gemini-chat-header { overflow: visible; }
+.gemini-dil {
+	position: relative;
+	margin-left: auto;
+	flex-shrink: 0;
+}
+.gemini-chat-overlay .gemini-dil-btn,
+.gemini-chat-overlay .gemini-dil-btn:focus {
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: rgba(255, 255, 255, 0.16);
+	color: inherit;
+	font-size: 19px;
+	line-height: 1;
+	text-transform: none;
+	box-shadow: none;
+	cursor: pointer;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+.gemini-chat-overlay .gemini-dil-btn:hover { background: rgba(255, 255, 255, 0.28); color: inherit; }
+.gemini-chat-overlay .gemini-dil-btn:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.gemini-dil-panel {
+	position: absolute;
+	top: calc(100% + 8px);
+	right: 0;
+	z-index: 5;
+	min-width: 180px;
+	max-height: min(60vh, 340px);
+	overflow-y: auto;
+	padding: 6px;
+	background: var(--gm-chat-bg, #fff);
+	color: var(--gm-text);
+	border: 1px solid var(--gm-border, #e8e4f0);
+	border-radius: 14px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+}
+.gemini-dil-panel[hidden] { display: none !important; }
+.gemini-chat-overlay .gemini-dil-secenek,
+.gemini-chat-overlay .gemini-dil-secenek:focus {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	width: 100%;
+	padding: 9px 10px;
+	border: 0;
+	border-radius: 10px;
+	background: transparent;
+	color: var(--gm-text);
+	font-size: 14px;
+	font-weight: 600;
+	text-align: left;
+	text-transform: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+.gemini-chat-overlay .gemini-dil-secenek:hover,
+.gemini-chat-overlay .gemini-dil-secenek:focus-visible {
+	background: rgba(0, 0, 0, 0.06);
+	background: color-mix(in srgb, var(--gm-accent) 10%, transparent);
+	color: var(--gm-text);
+}
+.gemini-chat-overlay .gemini-dil-secenek[aria-selected="true"] {
+	background: rgba(0, 0, 0, 0.1);
+	background: color-mix(in srgb, var(--gm-accent) 16%, transparent);
+}
+.gemini-dil-secenek .gemini-dil-bayrak { font-size: 20px; line-height: 1; }
+.gemini-chat-header .gemini-chat-close { margin-left: 6px; }
+
+/* -------------------------------------------------------------------------
+ * Yazma alanı: gri hap + "+" menüsü + yuvarlak kare gönder butonu
+ * ---------------------------------------------------------------------- */
+.gemini-chat-input-area {
+	border-top: 0;
+	padding: 6px 14px;
+	padding-bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+}
+.gemini-composer {
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	width: 100%;
+	min-height: 64px;
+	padding: 12px 12px 12px 18px;
+	box-sizing: border-box;
+	border: 1px solid transparent;
+	border-radius: 28px;
+	background: #f2f2f2;
+	background: color-mix(in srgb, var(--gm-text, #1a1a1a) 6%, var(--gm-input-bg, #fff));
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.gemini-composer.has-plus { padding-left: 10px; }
+.gemini-composer:focus-within {
+	border-color: rgba(0, 0, 0, 0.18);
+	border-color: color-mix(in srgb, var(--gm-accent) 45%, transparent);
+	box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.06);
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--gm-accent) 16%, transparent);
+}
+/* Giriş alanı artık hapın içinde: kendi kenarlığı/halkası yok. */
+.gemini-chat-overlay .gemini-composer .gemini-chat-input,
+.gemini-chat-overlay .gemini-composer .gemini-chat-input:focus,
+.gemini-chat-overlay .gemini-composer .gemini-chat-input:focus-visible {
+	flex: 1;
+	min-width: 0;
+	height: 40px;
+	padding: 0 6px;
+	border: 0 !important;
+	border-radius: 0;
+	background: transparent;
+	box-shadow: none;
+	outline: none !important;
+	font-size: 16px;
+	color: var(--gm-text);
+}
+.gemini-chat-overlay .gemini-composer .gemini-chat-input::placeholder { color: var(--gm-text); opacity: 0.55; }
+.gemini-chat-overlay .gemini-composer .gemini-chat-send,
+.gemini-chat-overlay .gemini-composer .gemini-chat-send:hover,
+.gemini-chat-overlay .gemini-composer .gemini-chat-send:focus {
+	width: 40px;
+	min-width: 40px;
+	height: 40px;
+	border-radius: 14px;
+}
+.gemini-chat-send svg { width: 20px; height: 20px; fill: none; stroke: currentColor; }
+.gemini-chat-overlay .gemini-composer-plus,
+.gemini-chat-overlay .gemini-composer-plus:focus {
+	flex: 0 0 40px;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: transparent;
+	color: var(--gm-text);
+	box-shadow: none;
+	text-transform: none;
+	cursor: pointer;
+	display: grid;
+	place-items: center;
+}
+.gemini-composer-plus svg { width: 24px; height: 24px; transition: transform 0.2s ease; }
+.gemini-chat-overlay .gemini-composer-plus:hover { background: rgba(0, 0, 0, 0.06); color: var(--gm-text); }
+.gemini-composer-plus.is-acik svg { transform: rotate(45deg); }
+.gemini-chat-overlay .gemini-composer-plus:focus-visible { outline: 2px solid var(--gm-accent); outline-offset: 2px; }
+
+.gemini-cagri-menu {
+	position: absolute;
+	left: 0;
+	bottom: calc(100% + 10px);
+	z-index: 6;
+	min-width: min(260px, 100%);
+	padding: 6px;
+	background: var(--gm-chat-bg, #fff);
+	color: var(--gm-text);
+	border: 1px solid var(--gm-border, #e8e4f0);
+	border-radius: 20px;
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+	animation: gm-menu-giris 0.16s ease;
+}
+.gemini-cagri-menu[hidden] { display: none !important; }
+.gemini-chat-overlay .gemini-cagri-oge,
+.gemini-chat-overlay .gemini-cagri-oge:focus {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	width: 100%;
+	padding: 10px 12px;
+	border: 0;
+	border-radius: 14px;
+	background: transparent;
+	color: var(--gm-text);
+	font-size: 15px;
+	font-weight: 600;
+	text-align: left;
+	text-transform: none;
+	box-shadow: none;
+	cursor: pointer;
+}
+.gemini-chat-overlay .gemini-cagri-oge:hover:not(:disabled),
+.gemini-chat-overlay .gemini-cagri-oge:focus-visible {
+	background: rgba(0, 0, 0, 0.06);
+	background: color-mix(in srgb, var(--gm-accent) 9%, transparent);
+	color: var(--gm-text);
+}
+.gemini-chat-overlay .gemini-cagri-oge:disabled { cursor: default; opacity: 0.7; }
+.gemini-cagri-ikon {
+	flex: 0 0 36px;
+	width: 36px;
+	height: 36px;
+	display: grid;
+	place-items: center;
+	border-radius: 50%;
+	color: var(--gm-accent, #6b21a8);
+	background: rgba(0, 0, 0, 0.06);
+	background: color-mix(in srgb, var(--gm-accent) 12%, transparent);
+}
+.gemini-cagri-ikon svg { width: 20px; height: 20px; }
+.gemini-cagri-oge.is-tamam .gemini-cagri-etiket { color: #15803d; }
+.gemini-cagri-oge.is-yukleniyor .gemini-cagri-ikon { animation: gm-nabiz 1s ease-in-out infinite; }
+@keyframes gm-menu-giris {
+	from { opacity: 0; transform: translateY(6px); }
+	to { opacity: 1; transform: translateY(0); }
+}
+@keyframes gm-nabiz {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.4; }
+}
+@media (prefers-reduced-motion: reduce) {
+	.gemini-cagri-menu,
+	.gemini-cagri-oge.is-yukleniyor .gemini-cagri-ikon { animation: none; }
+}
+
+/* -------------------------------------------------------------------------
+ * Açma butonu: yumuşak kare + dönen bakır/altın halka
+ * ---------------------------------------------------------------------- */
+.gemini-chat-toggle-btn .gemini-icon-wrapper {
+	width: 56%;
+	height: 56%;
+}
+.gemini-chat-toggle-btn.gm-sekil-kare,
+.gemini-chat-toggle-btn.gm-sekil-kare .gm-attn-core { border-radius: 30%; }
+.gemini-chat-toggle-btn.gm-sekil-daire,
+.gemini-chat-toggle-btn.gm-sekil-daire .gm-attn-core { border-radius: 999px; }
+
+.gm-halka { display: none; }
+.gemini-chat-toggle-btn {
+	transition: opacity 0.25s ease, transform 0.25s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+}
+.gemini-chat-toggle-btn.has-halka {
+	--gm-halka-kalin: 3px;
+	--gm-halka-bosluk: 3px;
+	border: 0;
+	/* Koyu boşluk: ikon yüzeyi ile halka arasında ince siyah bant. */
+	box-shadow: 0 0 0 var(--gm-halka-bosluk) #0b0e0c, 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+.gemini-chat-toggle-btn.has-halka.gm-halka-copper {
+	--gm-halka-renkler: #6e3714, #c97b3c, #f6c595, #c97b3c, #6e3714, #43200c, #6e3714;
+	--gm-halka-isik: rgba(201, 123, 60, 0.4);
+}
+.gemini-chat-toggle-btn.has-halka.gm-halka-gold {
+	--gm-halka-renkler: #7c5d10, #e8c766, #fff3c4, #e8c766, #7c5d10, #4c3a08, #7c5d10;
+	--gm-halka-isik: rgba(232, 199, 102, 0.4);
+}
+.gemini-chat-toggle-btn.has-halka:hover {
+	box-shadow: 0 0 0 var(--gm-halka-bosluk) #0b0e0c, 0 8px 26px rgba(0, 0, 0, 0.55), 0 0 18px 2px var(--gm-halka-isik);
+}
+.gemini-chat-toggle-btn.has-halka .gm-halka {
+	display: block;
+	position: absolute;
+	inset: calc(-1 * (var(--gm-halka-bosluk) + var(--gm-halka-kalin)));
+	padding: var(--gm-halka-kalin);
+	border-radius: 999px;
+	overflow: hidden;
+	pointer-events: none;
+	z-index: 0;
+	-webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+	-webkit-mask-composite: xor;
+	mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+}
+.gemini-chat-toggle-btn.has-halka.gm-sekil-kare .gm-halka { border-radius: calc(30% + 2px); }
+.gemini-chat-toggle-btn.has-halka .gm-halka::before {
+	content: "";
+	position: absolute;
+	inset: -70%;
+	background: conic-gradient(from 0deg, var(--gm-halka-renkler));
+	animation: gm-halka-don 3.8s linear infinite;
+	will-change: transform;
+}
+@keyframes gm-halka-don {
+	to { transform: rotate(360deg); }
+}
+/* Halka varken eski dikkat çekme halkası/parıltısı çakışmasın. */
+.gemini-chat-toggle-btn.has-halka::before,
+.gemini-chat-toggle-btn.has-halka .gm-attn-ring { display: none !important; }
+.gemini-chat-toggle-btn.has-halka .gemini-unread-badge { top: -9px; right: -9px; }
+
+/* Menüde kaydırırken ikon geri çekilir (içeriğin üstüne binmesin), durunca döner. */
+.gemini-chat-toggle-btn.gm-kaydiriyor {
+	opacity: 0.35;
+	transform: scale(0.88);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.gemini-chat-toggle-btn.has-halka .gm-halka::before { animation: none; }
+	.gemini-chat-toggle-btn.gm-kaydiriyor { transform: none; }
+}
+@media (max-width: 768px) {
+	.gemini-chat-toggle-btn.has-halka { --gm-halka-kalin: 2.5px; --gm-halka-bosluk: 2.5px; }
+}
+
+/* "Parıltı" ikonu butonun tamamını doldurur (ikonun kendi iç boşluğu zaten var). */
+.gemini-chat-toggle-btn.gm-ikon-tam .gemini-icon-wrapper {
+	width: 100%;
+	height: 100%;
+}
+
+/* -------------------------------------------------------------------------
+ * Şeffaf zemin + altın yaldız ikon
+ * ---------------------------------------------------------------------- */
+.gm-yaldiz-tanim { position: absolute; width: 0; height: 0; overflow: hidden; pointer-events: none; }
+.gemini-chat-toggle-btn.gm-bg-seffaf { background: transparent; }
+.gemini-chat-toggle-btn.gm-bg-seffaf.has-halka {
+	box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+}
+.gemini-chat-toggle-btn.gm-bg-seffaf.has-halka:hover {
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 18px 2px var(--gm-halka-isik);
+}
+/* Zemin yokken ikon, altındaki fotoğraf/yazıdan ayrışsın. */
+.gemini-chat-toggle-btn.gm-bg-seffaf .gemini-icon-wrapper svg {
+	filter: drop-shadow(0 0 3px rgba(0, 0, 0, 0.8)) drop-shadow(0 1px 2px rgba(0, 0, 0, 0.6));
+}
+.gemini-chat-toggle-btn.gm-ikon-yaldiz .gemini-icon-wrapper svg path,
+.gemini-chat-toggle-btn.gm-ikon-yaldiz .gemini-icon-wrapper svg circle {
+	stroke: url(#gm-yaldiz);
+}
+
+/* Vurgu rengi: koyu temalarda header koyu olabilir; ikon/hover/odak için gönder butonu rengi esas. */
+.gemini-chat-overlay { --gm-accent: var(--gm-send-bg, var(--gm-header-bg, #6b21a8)); }
+.gemini-chat-overlay .gemini-composer .gemini-chat-input { text-overflow: ellipsis; }
+
+/* -------------------------------------------------------------------------
+ * Madalyon: siyah disk + ince altın çizgi + kalın bakır halka + gezen ışık + parıltı
+ * ---------------------------------------------------------------------- */
+.gemini-chat-toggle-btn.has-halka {
+	--gm-halka-kalin: 4px;
+	--gm-halka-bosluk: 1px;
+	box-shadow: 0 0 0 1px rgba(232, 199, 102, 0.95), 0 6px 16px rgba(0, 0, 0, 0.5);
+}
+.gemini-chat-toggle-btn.has-halka:hover {
+	box-shadow: 0 0 0 1px rgba(255, 233, 160, 1), 0 6px 18px rgba(0, 0, 0, 0.55);
+}
+.gemini-chat-toggle-btn.has-halka.gm-halka-copper {
+	--gm-halka-taban: linear-gradient(135deg, #6e3714 0%, #c97b3c 28%, #f1b583 48%, #c97b3c 66%, #7a3f1a 100%);
+	--gm-halka-parilti: 232, 160, 90;
+}
+.gemini-chat-toggle-btn.has-halka.gm-halka-gold {
+	--gm-halka-taban: linear-gradient(135deg, #7c5d10 0%, #e8c766 28%, #fff3c4 48%, #e8c766 66%, #8a6a14 100%);
+	--gm-halka-parilti: 232, 199, 102;
+}
+/* Halka sabit ve cilalı; üzerinde yalnızca dar bir ışık huzmesi gezer. */
+.gemini-chat-toggle-btn.has-halka .gm-halka { background: var(--gm-halka-taban); }
+.gemini-chat-toggle-btn.has-halka .gm-halka::before {
+	background: conic-gradient(from 0deg, transparent 0 60%, rgba(255, 246, 222, 0) 62%, rgba(255, 246, 222, 0.95) 79%, rgba(255, 246, 222, 0) 93%, transparent 95% 100%);
+	animation-duration: 4.2s;
+}
+/* Parıltı: halkanın arkasında yumuşak hale; yalnızca opaklık canlanır (ucuz). */
+.gemini-chat-toggle-btn.has-halka::after {
+	content: "";
+	position: absolute;
+	inset: -14px;
+	border-radius: 50%;
+	background: radial-gradient(circle closest-side, transparent 68%, rgba(var(--gm-halka-parilti, 232, 160, 90), 0.42) 80%, transparent 100%);
+	pointer-events: none;
+	z-index: -1;
+	opacity: 0.85;
+	animation: gm-parilti-nefes 4.5s ease-in-out infinite;
+}
+@keyframes gm-parilti-nefes {
+	0%, 100% { opacity: 0.55; }
+	50% { opacity: 1; }
+}
+/* Yıldız: dolgu + kenar aynı yaldız degradesi; ince altın ışıma. */
+.gemini-chat-toggle-btn.gm-ikon-yaldiz .gemini-icon-wrapper svg path {
+	fill: url(#gm-yaldiz);
+	stroke: url(#gm-yaldiz);
+}
+.gemini-chat-toggle-btn.gm-ikon-tam:not(.gm-bg-seffaf) .gemini-icon-wrapper svg {
+	filter: drop-shadow(0 0 3px rgba(232, 199, 102, 0.55));
+}
+@media (prefers-reduced-motion: reduce) {
+	.gemini-chat-toggle-btn.has-halka::after { animation: none; opacity: 0.8; }
+}

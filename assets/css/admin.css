@@ -1,0 +1,1760 @@
+/**
+ * QR Menu Suite — admin stilleri.
+ *
+ * Mobil öncelikli: tek sütun, büyük dokunma hedefleri (>= 44px), tablo yok.
+ *
+ * Tüm seçiciler `.qrms-` ile başlar. WordPress sol menüsüne
+ * (`#adminmenu`, `.wp-submenu`, `.wp-has-submenu`) bu dosyada kural
+ * YAZILMAZ; menünün kategori renkleri ve grup başlıkları tek bir yerde,
+ * `assets/css/admin-menu.css` içindedir (flyout aç/kapa yine çekirdeğe
+ * bırakılır).
+ */
+
+.qrms-wrap {
+	/* 640 px yalnız tek sütunlu formlar içindi; veri tabloları, matris ve yan yana
+	   önizlemeli ayar ekranları bu şeride sıkışıp taşıyordu (2000 px ekranın %60'ı
+	   boş kalıyordu). Sihirbaz dar kalmaya devam eder. */
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 12px 4px 48px;
+	box-sizing: border-box;
+}
+
+.qrms-title {
+	font-size: 22px;
+	line-height: 1.3;
+	margin: 8px 0 16px;
+	word-break: break-word;
+}
+
+.qrms-lead {
+	font-size: 15px;
+	line-height: 1.6;
+	margin: 0 0 20px;
+}
+
+.qrms-muted {
+	color: #50575e;
+	font-size: 15px;
+	line-height: 1.6;
+}
+
+/* Kartlar */
+
+.qrms-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 8px;
+	padding: 20px 16px;
+	margin: 0 0 16px;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+}
+
+.qrms-card-title {
+	font-size: 17px;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+/* Form alanları */
+
+.qrms-form {
+	margin: 0;
+}
+
+.qrms-field {
+	margin: 0 0 20px;
+}
+
+.qrms-label {
+	display: block;
+	font-size: 15px;
+	font-weight: 600;
+	margin: 0 0 8px;
+}
+
+.qrms-label-small {
+	font-size: 13px;
+	font-weight: 400;
+	color: #50575e;
+}
+
+.qrms-input {
+	display: block;
+	width: 100%;
+	min-height: 48px;
+	padding: 10px 12px;
+	font-size: 16px; /* iOS'ta otomatik zoom'u engeller. */
+	line-height: 1.5;
+	border: 1px solid #8c8f94;
+	border-radius: 6px;
+	box-sizing: border-box;
+	background: #fff;
+}
+
+.qrms-input:focus {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+	outline: 2px solid transparent;
+}
+
+.qrms-input-small {
+	min-height: 44px;
+	font-size: 15px;
+	color: #50575e;
+}
+
+.qrms-field-secondary {
+	margin-bottom: 24px;
+	opacity: 0.9;
+}
+
+.qrms-help {
+	margin: 6px 0 0;
+	font-size: 13px;
+	color: #646970;
+}
+
+/* Butonlar */
+
+.qrms-button {
+	display: block;
+	width: 100%;
+	min-height: 52px;
+	padding: 14px 20px;
+	font-size: 16px;
+	font-weight: 600;
+	line-height: 1.4;
+	text-align: center;
+	text-decoration: none;
+	border: 1px solid transparent;
+	border-radius: 6px;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.qrms-button-primary,
+.qrms-button-primary:hover,
+.qrms-button-primary:focus,
+.qrms-button-primary:visited {
+	background: #2271b1;
+	border-color: #2271b1;
+	color: #fff;
+}
+
+.qrms-button-primary:hover {
+	background: #135e96;
+	border-color: #135e96;
+}
+
+.qrms-button[disabled] {
+	opacity: 0.7;
+	cursor: default;
+}
+
+/* Bildirim kutuları */
+
+.qrms-alert {
+	border-radius: 6px;
+	padding: 12px 14px;
+	margin: 0 0 20px;
+	font-size: 15px;
+	line-height: 1.5;
+	border-left: 4px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+.qrms-alert p {
+	margin: 0;
+	font-size: 15px;
+}
+
+.qrms-alert-success {
+	border-left-color: #00a32a;
+	background: #f0f6f1;
+}
+
+.qrms-alert-error {
+	border-left-color: #d63638;
+	background: #fcf0f1;
+}
+
+.qrms-alert-warning {
+	border-left-color: #dba617;
+	background: #fcf9e8;
+}
+
+.qrms-alert-info {
+	border-left-color: #72aee6;
+	background: #f0f6fc;
+}
+
+/* Ayar sekmeleri */
+
+.qrms-tabs {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+	margin: 0 0 20px;
+	padding: 0;
+	border-bottom: 1px solid #dcdcde;
+}
+
+.qrms-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 10px 16px;
+	margin-bottom: -1px;
+	border: 1px solid transparent;
+	border-bottom: 0;
+	border-radius: 6px 6px 0 0;
+	color: #50575e;
+	font-size: 14px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.qrms-tab:hover,
+.qrms-tab:focus {
+	background: #f6f7f7;
+	color: #1d2327;
+}
+
+.qrms-tab-aktif,
+.qrms-tab-aktif:hover,
+.qrms-tab-aktif:focus {
+	background: #fff;
+	border-color: #dcdcde;
+	color: #1d2327;
+	box-shadow: inset 0 3px 0 #2271b1;
+}
+
+.qrms-tab .dashicons {
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+}
+
+@media (pointer: coarse) {
+	.qrms-tab {
+		min-height: 44px;
+	}
+}
+
+/* Modül listesi */
+
+.qrms-module-list {
+	list-style: none;
+	margin: 0 0 20px;
+	padding: 0;
+}
+
+.qrms-module-list-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-height: 44px;
+	padding: 8px 0;
+	font-size: 16px;
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.qrms-module-list-item:last-child {
+	border-bottom: 0;
+}
+
+.qrms-module-list-item a {
+	text-decoration: none;
+	padding: 6px 0;
+}
+
+.qrms-check {
+	color: #00a32a;
+	font-weight: 700;
+}
+
+/* Durum listesi (tablo yerine) */
+
+.qrms-detail-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.qrms-detail {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 4px 16px;
+	padding: 12px 0;
+	border-bottom: 1px solid #f0f0f1;
+	min-height: 44px;
+	box-sizing: border-box;
+}
+
+.qrms-detail:last-child {
+	border-bottom: 0;
+}
+
+.qrms-detail-label {
+	color: #50575e;
+	font-size: 14px;
+}
+
+.qrms-detail-value {
+	font-size: 15px;
+	font-weight: 600;
+	text-align: right;
+}
+
+.qrms-detail-break {
+	word-break: break-all;
+	font-weight: 400;
+}
+
+.qrms-status-active {
+	color: #00733f;
+}
+
+.qrms-status-inactive,
+.qrms-status-unreachable,
+.qrms-status-unknown {
+	color: #996800;
+}
+
+.qrms-status-invalid,
+.qrms-status-domain_mismatch {
+	color: #b32d2e;
+}
+
+/* Yeniden doğrulama bölümü */
+
+.qrms-details {
+	padding: 0;
+}
+
+.qrms-summary {
+	display: block;
+	padding: 16px;
+	min-height: 52px;
+	font-size: 16px;
+	font-weight: 600;
+	cursor: pointer;
+	box-sizing: border-box;
+}
+
+.qrms-details[open] .qrms-summary {
+	border-bottom: 1px solid #f0f0f1;
+}
+
+.qrms-details-body {
+	padding: 16px;
+}
+
+/* Sihirbaz ekranı */
+
+.qrms-wizard .qrms-card {
+	padding: 24px 18px;
+}
+
+.qrms-wizard .qrms-title {
+	margin-top: 0;
+}
+
+.qrms-notice {
+	max-width: 640px;
+}
+
+/* Geniş ekranlarda da tek sütun kalır, sadece biraz nefes alır. */
+@media screen and ( min-width: 783px ) {
+
+	.qrms-wrap {
+		padding: 20px 0 60px;
+	}
+
+	.qrms-title {
+		font-size: 24px;
+	}
+}
+
+/* =====================================================================
+   HUB EKRANI — modül satırının açtığı kart ızgarası
+
+   Sol admin menüsü tek seviyeye indirildi (bkz.
+   QRMS_Admin::hide_module_subpages); modülün alt işlerine buradaki
+   kartlardan dallanılır. Bileşen TÜM modüllerde ortaktır, modül yalnızca
+   kart listesini verir.
+
+   İkonlar dashicons — emoji değil. Emoji, admin'in yazı tipi yığınına ve
+   işletim sistemine göre kutu karakterine düşebiliyor.
+
+   Vurgu rengi `--qrms-hub-accent` ile modül bazında değiştirilebilir;
+   verilmezse WordPress'in kendi mavisi kullanılır.
+
+   Kırılımlar WordPress admin ile aynıdır: 782px (katlanan menü),
+   1200px (üç sütun). Kartlar CSS Grid satır yüksekliğini paylaşır;
+   height:100% + content-box taşması bir sonraki kategori başlığının
+   üzerine binmesin diye box-sizing border-box ve height:auto kullanılır.
+===================================================================== */
+
+.qrms-hub,
+.qrms-hub *,
+.qrms-hub *::before,
+.qrms-hub *::after {
+	box-sizing: border-box;
+}
+
+.qrms-hub {
+	--qrms-hub-accent: #2271b1;
+	max-width: 1100px;
+	min-width: 0;
+}
+
+.qrms-hub-heading {
+	font-size: 23px;
+	line-height: 1.3;
+	margin: 0 0 6px;
+	padding: 9px 0 4px;
+	word-break: break-word;
+}
+
+.qrms-hub-intro {
+	color: #50575e;
+	font-size: 14px;
+	line-height: 1.6;
+	margin: 0 0 22px;
+	max-width: 68ch;
+}
+
+/* Özet kutuları (modül isterse; ör. Yorum & Feedback) */
+
+.qrms-hub-stats {
+	display: grid;
+	gap: 12px;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	margin: 0 0 22px;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.qrms-hub-stat {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 4px solid #c3c4c7;
+	border-radius: 8px;
+	color: inherit;
+	max-width: 100%;
+	min-width: 0;
+	padding: 12px 14px;
+	text-decoration: none;
+}
+
+a.qrms-hub-stat:hover,
+a.qrms-hub-stat:focus {
+	color: inherit;
+	text-decoration: none;
+	border-color: var(--qrms-hub-accent, #2271b1);
+}
+
+a.qrms-hub-stat:focus-visible {
+	outline: 2px solid var(--qrms-hub-accent, #2271b1);
+	outline-offset: 2px;
+}
+
+/* Bekleyen iş bildiren kutu: renk tek başına yeterli bir sinyal değil, kutu
+   zeminiyle de öne çıkar (ör. "Onay Bekleyen" sıfırdan büyükken). */
+.qrms-hub-stat-alert {
+	background: #fef8ee;
+	border-color: #f0c88a;
+}
+
+a.qrms-hub-stat-alert:hover,
+a.qrms-hub-stat-alert:focus {
+	border-color: #dba617;
+}
+
+.qrms-hub-stat-alert .qrms-hub-stat-value {
+	color: #8a5700;
+}
+
+.qrms-hub-stat-label {
+	color: #646970;
+	display: block;
+	font-size: 12px;
+	line-height: 1.4;
+	margin: 0;
+}
+
+.qrms-hub-stat-value {
+	display: block;
+	font-size: 22px;
+	font-weight: 600;
+	line-height: 1.3;
+	margin: 2px 0 0;
+}
+
+.qrms-hub-stat-value a {
+	color: #1d2327;
+	text-decoration: none;
+}
+
+.qrms-hub-stat-value a:hover,
+.qrms-hub-stat-value a:focus {
+	color: #1d2327;
+	text-decoration: underline;
+}
+
+.qrms-hub-stat-value a:focus-visible {
+	outline: 2px solid var(--qrms-hub-accent, #2271b1);
+	outline-offset: 2px;
+}
+
+/* Tek satırlık yönlendirme (ör. hiç yorumu olmayan Yorum & Feedback hub'ı):
+   kısa metin + kopyalanabilir kısa kod, kartların hemen üstünde. */
+
+.qrms-hub-hint {
+	margin: 0 0 18px;
+}
+
+.qrms-hub-hint p {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0.5em 0;
+}
+
+.qrms-hub-hint .qrms-sc-tag {
+	display: inline-block;
+	padding: 3px 8px;
+}
+
+/* Genel Bakış analiz şeridi: kart değil, ince kutular, iki satır. */
+
+.qrms-hub-stats-stacked {
+	display: flex;
+	flex-direction: column;
+	gap: 14px;
+	grid-template-columns: none;
+	margin: 0 0 28px;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.qrms-hub-stats-row {
+	min-width: 0;
+	max-width: 100%;
+}
+
+.qrms-hub-stats-row-title {
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.07em;
+	line-height: 1.4;
+	margin: 0 0 8px;
+	text-transform: uppercase;
+}
+
+.qrms-hub-stats-row.is-attention .qrms-hub-stats-row-title {
+	color: #b32d2e;
+}
+
+.qrms-hub-stats-row-items {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	max-width: 100%;
+	min-width: 0;
+}
+
+.qrms-hub-stats-stacked .qrms-hub-stat {
+	flex: 1 1 140px;
+	max-width: 100%;
+	min-width: 0;
+	padding: 8px 12px;
+	border-radius: 4px;
+}
+
+.qrms-hub-stats-stacked .qrms-hub-stat-value {
+	font-size: 18px;
+	margin-top: 0;
+}
+
+/* Kart ızgarası: masaüstünde üç sütun. Satır yüksekliği grid'e aittir;
+   kartlar stretch ile eşitlenir, height:100% kullanılmaz (padding taşması
+   bir sonraki bölüm başlığını örterdi). */
+
+.qrms-hub-grid {
+	align-items: stretch;
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	margin: 0;
+	max-width: 100%;
+	min-width: 0;
+	padding: 0;
+	width: 100%;
+}
+
+.qrms-hub-card {
+	align-items: flex-start;
+	align-self: stretch;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+	color: #1d2327;
+	display: flex;
+	flex-direction: row;
+	gap: 14px;
+	height: auto;
+	max-width: 100%;
+	min-height: 64px;
+	min-width: 0;
+	padding: 16px;
+	position: relative;
+	text-decoration: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease;
+	z-index: 0;
+}
+
+.qrms-hub-card:hover,
+.qrms-hub-card:focus {
+	border-color: var(--qrms-hub-accent);
+	box-shadow: 0 4px 14px rgba( 0, 0, 0, 0.08 );
+	color: #1d2327;
+	z-index: 1;
+}
+
+.qrms-hub-card:focus-visible {
+	outline: 2px solid var(--qrms-hub-accent);
+	outline-offset: 2px;
+}
+
+.qrms-hub-icon {
+	color: var(--qrms-hub-accent);
+	flex: 0 0 24px;
+	font-size: 24px;
+	height: 24px;
+	width: 24px;
+}
+
+.qrms-hub-body {
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
+/* h3/p elemanları: tarayıcının varsayılan başlık/paragraf boşlukları
+   sıfırlanır, ölçüler buradan verilir. */
+.qrms-hub-card-title {
+	color: inherit;
+	display: block;
+	overflow-wrap: anywhere;
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 0;
+	padding: 0;
+}
+
+.qrms-hub-desc {
+	color: #646970;
+	display: block;
+	overflow-wrap: anywhere;
+	font-size: 13px;
+	line-height: 1.5;
+	margin: 5px 0 0;
+	padding: 0;
+}
+
+.qrms-hub-badge {
+	background: #d63638;
+	border-radius: 9px;
+	color: #fff;
+	display: inline-block;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.6;
+	margin-left: 6px;
+	padding: 0 8px;
+	vertical-align: middle;
+}
+
+/* Alt listeli kart: sütun. Gövde esnemez — açıklama ile liste arasında
+   uçurum oluşmasın. Fazla yükseklik listenin ALTINDA kalır. */
+
+.qrms-hub-card-has-links {
+	align-items: stretch;
+	flex-direction: column;
+	gap: 0;
+	justify-content: flex-start;
+}
+
+.qrms-hub-card-main {
+	align-items: flex-start;
+	color: inherit;
+	display: flex;
+	flex: 0 0 auto;
+	gap: 14px;
+	min-width: 0;
+	text-decoration: none;
+	width: 100%;
+}
+
+a.qrms-hub-card-main:hover,
+a.qrms-hub-card-main:focus {
+	color: inherit;
+}
+
+.qrms-hub-links {
+	border-top: 1px solid #dcdcde;
+	list-style: none;
+	margin: 10px 0 0;
+	padding: 8px 0 0;
+	width: 100%;
+}
+
+.qrms-hub-links li {
+	margin: 0;
+	padding: 0;
+}
+
+.qrms-hub-links a {
+	align-items: center;
+	border-radius: 4px;
+	color: #2271b1;
+	display: flex;
+	font-size: 12px;
+	gap: 6px;
+	line-height: 1.4;
+	margin: 0 -6px;
+	min-width: 0;
+	overflow-wrap: anywhere;
+	padding: 4px 6px;
+	text-decoration: none;
+}
+
+.qrms-hub-links a::before {
+	-webkit-font-smoothing: antialiased;
+	color: #8c8f94;
+	content: "\f345";
+	display: inline-block;
+	flex: 0 0 14px;
+	font-family: dashicons;
+	font-size: 14px;
+	font-style: normal;
+	font-weight: 400;
+	height: 14px;
+	line-height: 1;
+	speak: never;
+	text-decoration: inherit;
+	width: 14px;
+}
+
+.qrms-hub-links a:hover,
+.qrms-hub-links a:focus {
+	background: #f0f6fc;
+	color: #135e96;
+	text-decoration: none;
+}
+
+.qrms-hub-links a:hover::before,
+.qrms-hub-links a:focus::before {
+	color: var(--qrms-hub-accent, #2271b1);
+}
+
+.qrms-hub-links a:focus-visible {
+	outline: 2px solid var(--qrms-hub-accent, #2271b1);
+	outline-offset: 2px;
+}
+
+.qrms-hub-links-more {
+	color: #646970;
+	font-weight: 600;
+	margin-top: 2px;
+}
+
+.qrms-hub-links-more::before {
+	content: "\f132";
+}
+
+a.qrms-hub-links-more:hover,
+a.qrms-hub-links-more:focus {
+	background: #f6f7f7;
+	color: #1d2327;
+}
+
+/* Alt sayfaların en üstündeki "← Modül Adı" bağlantısı.
+   Sol menüde alt satır kalmadığı için modüle dönüşün tek yolu budur;
+   `.wrap` ile aynı sol boşluğu kullanır ki başlıkla hizalı dursun. */
+
+.qrms-subpage-nav {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px 6px;
+	margin: 12px 20px 0 2px;
+}
+
+.qrms-back-link {
+	align-items: center;
+	color: #50575e;
+	display: inline-flex;
+	font-size: 13px;
+	gap: 2px;
+	line-height: 1.5;
+	min-height: 32px;
+	text-decoration: none;
+}
+
+.qrms-back-link:hover,
+.qrms-back-link:focus {
+	color: #135e96;
+}
+
+.qrms-back-link .dashicons {
+	font-size: 18px;
+	height: 18px;
+	width: 18px;
+}
+
+.qrms-subpage-sep {
+	color: #8c8f94;
+	font-size: 13px;
+	line-height: 1.5;
+}
+
+.qrms-subpage-current {
+	color: #1d2327;
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 1.5;
+}
+
+/* ORTAK BÖLÜM ŞERİDİ (.qrms-modnav)
+   ---------------------------------
+   Modülün alt sayfaları arasındaki yatay gezinme. Karşılama Ekranı'nda
+   denenen premium dilin tek kopyası: şampanya altını vurgu, hap biçimli
+   sekme, aktifte vurgu kenarı + alt çizgi.
+
+   TEK SATIR KALIR. Şerit hiçbir genişlikte sarmaz; sığmadığında yatay
+   kaydırılır (kaydırma çubuğu görsel olarak gizlidir, kaydırma çalışır) ve
+   aktif sekmeyi görünür alana assets/js/admin.js getirir. Şeridin kendisi
+   `max-width: 100%` ile sınırlıdır: sayfa gövdesi yatay kaymaz.
+
+   İşaretlemeyi QRMS_Admin::render_module_nav() basar; modüllerde kopyası
+   yoktur. Vurgu rengi modül tarafında --qrms-modnav-accent ile değişebilir. */
+
+.qrms-modnav {
+	--qrms-modnav-accent: #c9a84c;
+	--qrms-modnav-accent-soft: rgba(201, 168, 76, 0.16);
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 8px;
+	margin: 10px 20px 0 2px;
+	max-width: 100%;
+	overflow-x: auto;
+	overflow-y: hidden;
+	overscroll-behavior-x: contain;
+	padding: 2px 2px 6px;
+	/* Aktif sekmenin offsetLeft'i şeride göre okunsun diye konumlandırılır. */
+	position: relative;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+	-webkit-overflow-scrolling: touch;
+}
+
+.qrms-modnav::-webkit-scrollbar {
+	height: 0;
+	width: 0;
+	display: none;
+}
+
+.qrms-modnav-tab {
+	align-items: center;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 999px;
+	color: #50575e;
+	display: inline-flex;
+	flex: 0 0 auto;
+	font-size: 13px;
+	font-weight: 600;
+	gap: 6px;
+	line-height: 1.2;
+	min-height: 40px;
+	padding: 0 14px;
+	position: relative;
+	text-decoration: none;
+	transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+	white-space: nowrap;
+}
+
+.qrms-modnav-tab .dashicons {
+	font-size: 16px;
+	height: 16px;
+	width: 16px;
+}
+
+.qrms-modnav-tab:hover,
+.qrms-modnav-tab:focus {
+	border-color: var(--qrms-modnav-accent);
+	color: #1d2327;
+}
+
+.qrms-modnav-tab:focus-visible {
+	outline: 2px solid #2271b1;
+	outline-offset: 1px;
+}
+
+.qrms-modnav-tab.is-current {
+	background: var(--qrms-modnav-accent-soft);
+	border-color: var(--qrms-modnav-accent);
+	color: #1d2327;
+}
+
+/* Aktif sekmenin alt çizgisi — hap biçiminin içinde durur. */
+.qrms-modnav-tab.is-current::after {
+	background: var(--qrms-modnav-accent);
+	border-radius: 2px;
+	bottom: 6px;
+	content: "";
+	height: 2px;
+	left: 14px;
+	position: absolute;
+	right: 14px;
+}
+
+/* Tablet: iki sütun (WP admin 782px üstü, 1200px altı) */
+
+@media screen and (max-width: 1200px) {
+	.qrms-hub-grid,
+	.qrms-hub-stats:not(.qrms-hub-stats-stacked) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+}
+
+/* Mobil: tek sütun kart, özet kutuları ikili. WP admin kırılımı 782px. */
+
+@media screen and (max-width: 782px) {
+	.qrms-hub-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.qrms-hub-heading {
+		font-size: 20px;
+	}
+
+	.qrms-hub-stat-value {
+		font-size: 19px;
+	}
+
+	.qrms-hub-stats:not(.qrms-hub-stats-stacked) {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.qrms-hub-stats-row-items {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.qrms-hub-stats-stacked .qrms-hub-stat {
+		flex: none;
+	}
+
+	.qrms-hub-card {
+		min-height: 0;
+		padding: 14px;
+	}
+
+	.qrms-hub-links {
+		margin-top: 8px;
+		padding-top: 6px;
+	}
+
+	.qrms-hub-links a {
+		line-height: 1.35;
+		padding: 3px 6px;
+	}
+
+	/* Dokunmatikte hedef büyür; sağdaki boşluk küçülür ki 320px'te bile
+	   şeritte "daha var" hissi kalsın ve sayfa yatay kaymasın. */
+	.qrms-modnav {
+		margin-right: 10px;
+	}
+
+	.qrms-modnav-tab {
+		font-size: 14px;
+		min-height: 44px;
+		padding: 0 16px;
+	}
+}
+
+/* Çok dar telefon (≈320px): özet kutuları ikili kalırsa etiketler sıkışıyordu. */
+
+@media screen and (max-width: 480px) {
+	.qrms-hub-stats:not(.qrms-hub-stats-stacked),
+	.qrms-hub-stats-row-items {
+		grid-template-columns: 1fr;
+	}
+}
+
+/* Dokunmatik: kart yüksekliği ve iç boşluk büyür, hedef >= 48px */
+
+@media (pointer: coarse) {
+	.qrms-hub-card {
+		gap: 16px;
+		min-height: 72px;
+		padding: 18px 16px;
+	}
+
+	.qrms-hub-icon {
+		flex-basis: 26px;
+		font-size: 26px;
+		height: 26px;
+		width: 26px;
+	}
+
+	.qrms-back-link {
+		min-height: 44px;
+	}
+}
+
+@media screen and (max-width: 782px) and (pointer: coarse) {
+	.qrms-hub-card {
+		min-height: 0;
+		padding: 14px;
+	}
+
+	.qrms-hub-links a {
+		min-height: 36px;
+	}
+}
+
+/* =====================================================================
+   GENEL BAKIŞ (KONTROL MERKEZİ) — kategorilere ayrılmış modül ızgarası
+
+   Kartın KENDİSİ hub bileşeninden gelir (.qrms-hub-card): aynı ikon +
+   başlık + açıklama dizilimi, aynı dokunmatik büyütmesi. Buradaki
+   kurallar yalnızca Genel Bakış'a özgüdür: ya `.qrms-overview-*` adını
+   taşır (bu ekrandan başka yerde basılmaz) ya da `.qrms-overview`
+   sarmalayıcısıyla kapsüllenir. WordPress admin'in kendi ekranlarına
+   veya modül hub'larına hiçbir kural sızmaz.
+
+   DÜZEN. Masaüstünde iki sütun: kart başına düşen genişlik arttığı için
+   açıklama ve alt bağlantı listesi kırılmadan okunur; 782px altında tek
+   sütuna düşer. Özet kutuları ızgarayı `auto-fit` ile paylaşır, yani
+   320px'te tek, geniş ekranda beşe kadar yan yana dizilir — hiçbir
+   genişlikte yatay kaydırma oluşmaz.
+
+   Durum kartın SONUNDA durur (margin-left: auto ile sağa itilir), çünkü
+   ikon-başlık dizilimi hub kartlarıyla birebir aynı kalmalı; dar ekranda
+   da başlığın altına kaymaz, sağ üstte kalır.
+===================================================================== */
+
+.qrms-overview {
+	max-width: 1240px;
+}
+
+.qrms-overview .qrms-hub-heading {
+	font-size: 24px;
+	letter-spacing: -0.01em;
+}
+
+.qrms-overview .qrms-hub-intro {
+	margin-bottom: 24px;
+	max-width: 76ch;
+}
+
+.qrms-overview-alert .qrms-button {
+	display: inline-block;
+	width: auto;
+	max-width: 100%;
+	margin-top: 12px;
+}
+
+/* BUGÜNÜN ÖZETİ ŞERİDİ
+   Sayı belirgin, açıklama küçük; kutular ızgarayı auto-fit ile paylaşır
+   (ortak `.qrms-hub-stats-row-items` kuralından daha özgül olduğu için
+   mobil kırılımlardaki sabit sütun sayılarını da devralmaz). */
+
+.qrms-overview .qrms-hub-stats-stacked {
+	gap: 18px;
+	margin-bottom: 30px;
+}
+
+.qrms-overview .qrms-hub-stats-row-items {
+	display: grid;
+	gap: 10px;
+	/* min() olmadan konteyner 190px'in altına indiğinde (320px telefonda
+	   dar sütun) parça sabit 190px'e kilitlenir ve sayfa yatay kayardı. */
+	grid-template-columns: repeat(auto-fit, minmax(min(190px, 100%), 1fr));
+}
+
+.qrms-overview .qrms-hub-stats-stacked .qrms-hub-stat {
+	border-radius: 10px;
+	flex: none;
+	padding: 12px 14px;
+}
+
+.qrms-overview .qrms-hub-stat-label {
+	color: #50575e;
+	font-size: 12px;
+	font-weight: 600;
+	overflow-wrap: anywhere;
+}
+
+.qrms-overview .qrms-hub-stats-stacked .qrms-hub-stat-value {
+	font-size: 24px;
+	letter-spacing: -0.02em;
+	margin-top: 2px;
+}
+
+.qrms-overview .qrms-hub-stat-desc {
+	color: #787c82;
+	font-size: 11px;
+	line-height: 1.45;
+	margin-top: 3px;
+	overflow-wrap: anywhere;
+}
+
+/* KATEGORİ BÖLÜMÜ
+   Kendi BFC'si: float/sticky yok, ızgara bağımsız kapanır. */
+
+.qrms-overview-group {
+	clear: both;
+	display: flow-root;
+	float: none;
+	isolation: isolate;
+	margin: 0 0 34px;
+	overflow: visible;
+	padding: 0;
+	position: relative;
+}
+
+.qrms-overview-group:last-child {
+	margin-bottom: 0;
+}
+
+.qrms-overview-group-head {
+	border-bottom: 1px solid #e4e5e7;
+	margin: 0 0 16px;
+	padding: 0 0 10px 12px;
+	position: relative;
+}
+
+/* Kategori rengi başlığın solundaki ince şerittir; kart zeminine taşmaz. */
+.qrms-overview-group-head::before {
+	background: var(--qrms-overview-group-accent, #c3c4c7);
+	border-radius: 2px;
+	bottom: 10px;
+	content: "";
+	left: 0;
+	position: absolute;
+	top: 2px;
+	width: 3px;
+}
+
+.qrms-overview-group-title {
+	align-items: center;
+	clear: both;
+	color: #1d2327;
+	display: flex;
+	float: none;
+	flex-wrap: wrap;
+	font-size: 15px;
+	font-weight: 600;
+	gap: 4px 8px;
+	letter-spacing: 0.01em;
+	line-height: 1.4;
+	margin: 0;
+	padding: 0;
+	position: static;
+}
+
+.qrms-overview-group-icon {
+	color: var(--qrms-overview-group-accent, #646970);
+	flex: 0 0 20px;
+	font-size: 20px;
+	height: 20px;
+	width: 20px;
+}
+
+.qrms-overview-group-name {
+	word-break: break-word;
+}
+
+.qrms-overview-group-count {
+	background: #f0f0f1;
+	border-radius: 999px;
+	color: #646970;
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.8;
+	padding: 0 10px;
+	white-space: nowrap;
+}
+
+.qrms-overview-group-desc {
+	color: #646970;
+	font-size: 13px;
+	line-height: 1.5;
+	margin: 4px 0 0;
+	max-width: 76ch;
+	overflow-wrap: anywhere;
+}
+
+/* KART IZGARASI — masaüstünde iki sütun, telefonda tek sütun. */
+
+.qrms-overview .qrms-hub-grid {
+	gap: 14px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Kart yüksekliği içeriğine göredir: ortak ızgara kuralı satırdaki en
+   uzun karta hizalar (stretch) — Genel Bakış'ta alt bağlantı listesi olan
+   bir kartın yanındaki kısa kart o yüzden yarısı boş dururdu. */
+.qrms-overview .qrms-hub-card {
+	align-self: start;
+	border-radius: 12px;
+	padding: 16px 18px;
+}
+
+/* İkon kategorinin rengini alır; odak halkası WordPress mavisinde kalır
+   (pastel vurgular odak göstergesi için yeterli kontrastı vermez). */
+.qrms-overview-group .qrms-hub-icon {
+	color: var(--qrms-overview-group-accent, #2271b1);
+}
+
+.qrms-overview .qrms-hub-card-title {
+	font-size: 15px;
+	letter-spacing: -0.01em;
+}
+
+.qrms-overview .qrms-hub-desc {
+	margin-top: 4px;
+}
+
+/* Gövde bağlantısının odak halkası: alt listeli kartta kartın tamamı
+   <a> olamaz (iç içe bağlantı geçersiz), o yüzden gövde ayrıca alınır. */
+.qrms-overview .qrms-hub-card-main:focus-visible {
+	border-radius: 8px;
+	outline: 2px solid #2271b1;
+	outline-offset: 2px;
+}
+
+.qrms-overview .qrms-hub-links {
+	margin-top: 12px;
+	padding-top: 8px;
+}
+
+/* KARTIN LİSANS DURUMU
+   Yeşil onay işareti yerine okunur bir etiket: renk tek başına sinyal
+   değildir, metin her temada ve ekran okuyucuda aynı şeyi söyler. */
+
+.qrms-overview-card .qrms-hub-body {
+	flex: 1 1 auto;
+}
+
+.qrms-overview-state {
+	align-self: flex-start;
+	border-radius: 999px;
+	flex: 0 0 auto;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.02em;
+	line-height: 1.7;
+	margin-left: auto;
+	padding: 0 9px;
+	white-space: nowrap;
+}
+
+.qrms-overview-state-active {
+	background: #edf7ee;
+	box-shadow: inset 0 0 0 1px #cde6d3;
+	color: #2c7a43;
+}
+
+.qrms-overview-state-passive {
+	background: #f0f0f1;
+	box-shadow: inset 0 0 0 1px #e0e0e2;
+	color: #646970;
+}
+
+/* Pasif kart: bağlantı değil, bilgi kutusu. Fare imleci ve gölge
+   değişimi de kalkar ki tıklanabilir sanılmasın. */
+
+.qrms-overview-card-passive {
+	background: #fbfbfc;
+	box-shadow: none;
+	border-style: dashed;
+	cursor: default;
+}
+
+/* Hub kartının hover kuralı bir <div>'e de uyar; burada geri alınır. */
+.qrms-overview-card-passive:hover {
+	border-color: #dcdcde;
+	box-shadow: none;
+	transform: none;
+}
+
+.qrms-overview-card-passive .qrms-hub-icon,
+.qrms-overview-card-passive .qrms-hub-card-title {
+	color: #8c8f94;
+}
+
+.qrms-overview-card-passive .qrms-hub-desc {
+	color: #8c8f94;
+}
+
+.qrms-overview-card-passive .qrms-hub-links a {
+	color: #8c8f94;
+	pointer-events: none;
+}
+
+/* KOMPAKT MODÜL LİSTESİ — Genel Bakış
+   Kartlar tek sütunlu, satırları ince çizgiyle ayrılmış bir listeye döner:
+   ikon + ad + tek satır açıklama + durum + "Ayarlar". Pakette olmayan
+   modül soluk ve tıklanamaz kalır. Yalnızca .qrms-overview-list kapsamında. */
+
+.qrms-overview .qrms-hub-grid.qrms-overview-list {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 12px;
+	gap: 0;
+	grid-template-columns: 1fr;
+	overflow: hidden;
+}
+
+.qrms-overview-list .qrms-hub-card {
+	align-items: center;
+	align-self: stretch;
+	border: 0;
+	border-top: 1px solid #ececec;
+	border-radius: 0;
+	box-shadow: none;
+	gap: 12px;
+	min-height: 56px;
+	padding: 10px 14px;
+}
+
+.qrms-overview-list .qrms-hub-card:first-child {
+	border-top: 0;
+}
+
+.qrms-overview-list a.qrms-hub-card:hover,
+.qrms-overview-list a.qrms-hub-card:focus {
+	background: #fbfaf5;
+	border-color: #ececec;
+	box-shadow: none;
+}
+
+.qrms-overview-list .qrms-hub-icon {
+	background: var(--qrms-overview-group-accent, #2271b1);
+	border-radius: 9px;
+	color: #fff;
+	flex: 0 0 36px;
+	font-size: 19px;
+	height: 36px;
+	line-height: 36px;
+	text-align: center;
+	width: 36px;
+}
+
+/* admin-type.css başlık altına 10px boşluk koyar (h3 + p kuralı); satır
+   listesinde bu boşluk satırı gereksiz şişirir. Yazı boyutlarına dokunulmaz. */
+.qrms-overview-list .qrms-hub-card-title {
+	margin-bottom: 0 !important;
+}
+
+.qrms-overview-list .qrms-hub-desc {
+	margin-top: 1px;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.qrms-overview-list .qrms-overview-state {
+	align-self: center;
+	margin-left: 0;
+}
+
+.qrms-overview-list .qrms-overview-go {
+	align-self: center;
+	background: #0d2b22;
+	border-radius: 9px;
+	color: #fff;
+	flex: 0 0 auto;
+	font-size: 13px;
+	font-weight: 600;
+	padding: 6px 14px;
+	white-space: nowrap;
+}
+
+.qrms-overview-list .qrms-overview-state-core {
+	background: #e6ecf5;
+	box-shadow: none;
+	color: #34507a;
+}
+
+.qrms-overview-list .qrms-overview-card-passive {
+	background: repeating-linear-gradient( 135deg, #faf8f2, #faf8f2 8px, #f5f2e9 8px, #f5f2e9 16px );
+	border-style: solid;
+}
+
+.qrms-overview-list .qrms-overview-card-passive .qrms-hub-icon {
+	background: #b9b8ae;
+	color: #fff;
+}
+
+/* Pasif satır metni AA kontrastı korur (#8c8f94 zeminde ~3:1 kalıyordu). */
+.qrms-overview-list .qrms-overview-card-passive .qrms-hub-card-title {
+	color: #50575e;
+}
+
+.qrms-overview-list .qrms-overview-card-passive .qrms-hub-desc {
+	color: #646970;
+}
+
+.qrms-overview-list .qrms-overview-state-passive {
+	background: #f3e9d2;
+	box-shadow: none;
+	color: #8a5a12;
+}
+
+.qrms-overview-list .qrms-overview-state-passive::before {
+	content: "\f160";
+	font-family: dashicons;
+	font-size: 12px;
+	margin-right: 4px;
+	vertical-align: -1px;
+}
+
+@media screen and (max-width: 782px) {
+	.qrms-overview-list .qrms-overview-go {
+		display: none;
+	}
+
+	/* Dar ekranda uzun açıklama en çok 2 satır: satır yüksekliği şişmesin. */
+	.qrms-overview-list .qrms-hub-desc {
+		-webkit-box-orient: vertical;
+		-webkit-line-clamp: 2;
+		display: -webkit-box;
+		line-clamp: 2;
+		white-space: normal;
+	}
+
+	.qrms-overview-list .qrms-hub-card {
+		min-height: 56px;
+		padding: 10px 12px;
+	}
+}
+
+/* Tablet: iki sütun korunur, kart içi boşluk biraz kısılır (WP 1200px). */
+
+@media screen and (max-width: 1200px) {
+	.qrms-overview .qrms-hub-card {
+		padding: 15px 16px;
+	}
+}
+
+/* Mobil: tek sütun, dokunma hedefleri büyür (WP admin kırılımı 782px). */
+
+@media screen and (max-width: 782px) {
+	.qrms-overview .qrms-hub-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.qrms-overview .qrms-hub-heading {
+		font-size: 21px;
+	}
+
+	.qrms-overview .qrms-hub-card {
+		min-height: 0;
+		padding: 14px;
+	}
+
+	.qrms-overview-group {
+		margin-bottom: 26px;
+	}
+
+	.qrms-overview-group-title {
+		font-size: 14px;
+	}
+
+	.qrms-overview-group-desc {
+		font-size: 12.5px;
+	}
+
+	.qrms-overview .qrms-hub-stats-stacked .qrms-hub-stat-value {
+		font-size: 22px;
+	}
+
+	.qrms-overview .qrms-hub-links a {
+		align-items: center;
+		min-height: 36px;
+		padding: 6px;
+	}
+
+	.qrms-overview-alert .qrms-button {
+		display: block;
+		width: 100%;
+	}
+}
+
+/* =====================================================================
+   KISA KODLAR REHBERİ
+
+   Hub kartlarından farklı: bunlar tıklanabilir bağlantı değil, okunacak
+   içerik kartlarıdır (kod bloğu + kopyala + açıklama + parametreler).
+   Daha uzun oldukları için masaüstünde iki sütun kullanırlar.
+===================================================================== */
+
+.qrms-sc-group {
+	margin: 0 0 32px;
+}
+
+.qrms-sc-group-title {
+	align-items: center;
+	display: flex;
+	font-size: 16px;
+	gap: 8px;
+	margin: 0 0 12px;
+	padding: 0;
+}
+
+.qrms-sc-group-count {
+	background: #f0f0f1;
+	border-radius: 999px;
+	color: #646970;
+	font-size: 12px;
+	font-weight: 600;
+	line-height: 1.6;
+	padding: 0 9px;
+}
+
+.qrms-sc-grid {
+	display: grid;
+	gap: 16px;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.qrms-sc-card {
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 10px;
+	box-shadow: 0 1px 2px rgba( 0, 0, 0, 0.04 );
+	padding: 16px 18px 18px;
+}
+
+.qrms-sc-head {
+	align-items: center;
+	display: flex;
+	gap: 10px;
+	justify-content: space-between;
+	margin: 0 0 10px;
+}
+
+/* Uzun kısa kodlar kartı taşırmasın: blok kendi içinde yatay kayar. */
+.qrms-sc-tag {
+	background: #f6f7f7;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	color: #1d2327;
+	display: block;
+	font-size: 13px;
+	line-height: 1.6;
+	min-width: 0;
+	overflow-x: auto;
+	padding: 6px 10px;
+	white-space: nowrap;
+}
+
+.qrms-sc-copy {
+	align-items: center;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	color: #1d2327;
+	cursor: pointer;
+	display: inline-flex;
+	flex: 0 0 auto;
+	font-size: 12px;
+	gap: 4px;
+	line-height: 1.5;
+	min-height: 32px;
+	padding: 5px 10px;
+	transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.qrms-sc-copy:hover,
+.qrms-sc-copy:focus {
+	border-color: var(--qrms-hub-accent, #2271b1);
+	color: var(--qrms-hub-accent, #2271b1);
+}
+
+.qrms-sc-copy:focus-visible {
+	outline: 2px solid var(--qrms-hub-accent, #2271b1);
+	outline-offset: 2px;
+}
+
+.qrms-sc-copy.is-copied {
+	border-color: #00a32a;
+	color: #00a32a;
+}
+
+.qrms-sc-copy .dashicons {
+	font-size: 16px;
+	height: 16px;
+	width: 16px;
+}
+
+.qrms-sc-title {
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.4;
+	margin: 0;
+	padding: 0;
+}
+
+.qrms-sc-desc {
+	color: #646970;
+	font-size: 13px;
+	line-height: 1.55;
+	margin: 6px 0 0;
+}
+
+/* Oturum/kurulum koşulu olan kısa kodlar: "sayfaya koydum ama görünmüyor"
+   şikayetinin önüne geçer. */
+.qrms-sc-note {
+	align-items: flex-start;
+	background: #fcf9e8;
+	border-radius: 6px;
+	color: #614a00;
+	display: flex;
+	font-size: 12.5px;
+	gap: 6px;
+	line-height: 1.5;
+	margin: 10px 0 0;
+	padding: 8px 10px;
+}
+
+.qrms-sc-note .dashicons {
+	flex: 0 0 16px;
+	font-size: 16px;
+	height: 16px;
+	width: 16px;
+}
+
+.qrms-sc-attrs {
+	border-top: 1px solid #f0f0f1;
+	margin: 12px 0 0;
+	padding-top: 10px;
+}
+
+.qrms-sc-attrs-title {
+	color: #646970;
+	display: block;
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.qrms-sc-attr-list {
+	margin: 8px 0 0;
+}
+
+.qrms-sc-attr {
+	font-size: 12.5px;
+	line-height: 1.55;
+	margin: 0 0 6px;
+}
+
+.qrms-sc-attr code {
+	background: #f6f7f7;
+	border-radius: 4px;
+	font-size: 12px;
+	padding: 1px 6px;
+}
+
+.qrms-sc-attr-default {
+	color: #646970;
+	font-size: 11.5px;
+	margin-left: 6px;
+}
+
+.qrms-sc-attr-desc {
+	color: #646970;
+	display: block;
+	margin-top: 2px;
+}
+
+@media screen and (max-width: 782px) {
+	.qrms-sc-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (pointer: coarse) {
+	.qrms-sc-copy {
+		min-height: 44px;
+		padding: 10px 14px;
+	}
+}
+
+
+/* Kısa kod kartları dar ekranda taşmasın: tek sütun, kart içeriği daralabilir. */
+.qrms-sc-card { min-width: 0; box-sizing: border-box; }
+@media screen and ( max-width: 782px ) {
+	.qrms-sc-grid { grid-template-columns: minmax(0, 1fr); }
+	.qrms-sc-head { flex-wrap: wrap; }
+}
+
+/* Renk seçici dokunmatik ekranda yeterince büyük olsun. */
+@media ( pointer: coarse ) {
+	#qrms-shell-content input[type="color"] { min-height: 40px; min-width: 56px; }
+}
+
+
+.qrms-wrap.qrms-wizard {
+	max-width: 640px;
+}
+
+/* Geniş tablolar ve WordPress form tabloları dar/orta ekranda taşmasın:
+   kendi içinde kayar (panel içeriği overflow-x:hidden olduğundan aksi hâlde kesilir). */
+@media screen and ( max-width: 1100px ) {
+	#qrms-shell-content table.widefat,
+	#qrms-shell-content table.form-table {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+		-webkit-overflow-scrolling: touch;
+	}
+}
+
+/* Geniş durum tabloları her ekranda kendi içinde kayar (kapsayıcıdan taşmasın). */
+#qrms-shell-content table.qrc-st {
+	display: block;
+	max-width: 100%;
+	overflow-x: auto;
+}
+
+/* Çeviri durum tablosu (qrc-stats): geniş ekranda da kapsayıcıdan taşmadan kendi içinde kayar. */
+@media (min-width: 783px) {
+	#qrms-shell-content table.qrc-stats.qrc-cards {
+		display: block;
+		max-width: 100%;
+		overflow-x: auto;
+	}
+}
+
+/* Dosya ve renk girişleri: yeterli tıklama/dokunma alanı (tüm panel sayfaları) */
+#qrms-shell-content input[type="file"] { min-height: 36px; padding-block: 4px; }
+#qrms-shell-content input[type="color"] { min-width: 56px; min-height: 36px; padding: 2px; cursor: pointer; }
+@media (pointer: coarse) {
+	#qrms-shell-content input[type="file"] { min-height: 44px; }
+	#qrms-shell-content input[type="color"] { min-width: 64px; min-height: 44px; }
+}

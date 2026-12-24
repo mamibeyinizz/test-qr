@@ -1,0 +1,1395 @@
+/**
+ * QR Menu Suite — premium admin shell (scoped under .qrms-shell / body.qrms-premium-shell-active).
+ */
+
+body.qrms-premium-shell-active {
+	--qrms-shell-forest: #0d2b22;
+	--qrms-shell-forest-mid: #173226;
+	--qrms-shell-forest-light: #1e3d2f;
+	--qrms-shell-gold: #c9a84c;
+	--qrms-shell-gold-light: #e8c766;
+	--qrms-shell-cream: #f4f1e8;
+	--qrms-shell-text: #f4f1e8;
+	--qrms-shell-text-muted: rgba(244, 241, 232, 0.72);
+	--qrms-shell-sidebar-w: 260px;
+	--qrms-shell-header-h: 64px;
+	background: var(--qrms-shell-cream);
+	color: #1a1a1a;
+	font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+	overflow-x: hidden;
+}
+
+.qrms-shell {
+	--qrms-shell-sidebar-w: 260px;
+	display: flex;
+	min-height: calc(100vh - 0px);
+	width: 100%;
+	max-width: 100vw;
+	box-sizing: border-box;
+	background: var(--qrms-shell-cream);
+}
+
+.qrms-shell *,
+.qrms-shell *::before,
+.qrms-shell *::after {
+	box-sizing: border-box;
+}
+
+.qrms-shell__backdrop {
+	position: fixed;
+	inset: 0;
+	background: rgba(13, 43, 34, 0.55);
+	z-index: 99990;
+	opacity: 0;
+	transition: opacity 0.2s ease;
+}
+
+.qrms-shell__backdrop.is-visible {
+	opacity: 1;
+}
+
+.qrms-shell__sidebar {
+	flex: 0 0 var(--qrms-shell-sidebar-w);
+	width: var(--qrms-shell-sidebar-w);
+	background: linear-gradient(180deg, var(--qrms-shell-forest) 0%, var(--qrms-shell-forest-mid) 100%);
+	color: var(--qrms-shell-text);
+	display: flex;
+	flex-direction: column;
+	padding: 20px 14px 16px;
+	border-right: 1px solid rgba(201, 168, 76, 0.12);
+	z-index: 99991;
+}
+
+.qrms-shell__brand {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	padding: 4px 8px 20px;
+	border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+	margin-bottom: 16px;
+}
+
+/* Desktop: drawer-top normal wrapper (Fix 8.1 — avoid display:contents flex regression). */
+@media screen and (min-width: 1024px) {
+	body.qrms-premium-shell-active .qrms-shell__drawer-top {
+		display: block;
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__drawer-top .qrms-shell__brand {
+		flex: 0 0 auto;
+		min-width: 0;
+	}
+}
+
+.qrms-shell__drawer-close {
+	display: none;
+}
+
+.qrms-shell__drawer-close-icon {
+	position: relative;
+	display: block;
+	width: 18px;
+	height: 18px;
+}
+
+.qrms-shell__drawer-close-icon::before,
+.qrms-shell__drawer-close-icon::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	top: 50%;
+	width: 18px;
+	height: 2px;
+	background: var(--qrms-shell-gold-light);
+	border-radius: 1px;
+}
+
+.qrms-shell__drawer-close-icon::before {
+	transform: translate(-50%, -50%) rotate(45deg);
+}
+
+.qrms-shell__drawer-close-icon::after {
+	transform: translate(-50%, -50%) rotate(-45deg);
+}
+
+.qrms-shell__brand-mark {
+	width: 36px;
+	height: 36px;
+	border-radius: 8px;
+	background: linear-gradient(135deg, var(--qrms-shell-gold) 0%, var(--qrms-shell-gold-light) 100%);
+	flex-shrink: 0;
+}
+
+.qrms-shell__brand--has-logo .qrms-shell__brand-logo {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 120px;
+}
+
+.qrms-shell__brand--has-logo .qrms-shell__brand-logo img {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 36px;
+	object-fit: contain;
+}
+
+.qrms-shell__brand-text {
+	display: flex;
+	flex-direction: column;
+	line-height: 1.15;
+}
+
+.qrms-shell__brand-name {
+	font-size: 13px;
+	font-weight: 700;
+	letter-spacing: 0.14em;
+}
+
+.qrms-shell__brand-sub {
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.18em;
+	color: var(--qrms-shell-gold-light);
+}
+
+.qrms-shell__nav {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	overflow-x: hidden;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior: contain;
+}
+
+.qrms-shell__nav-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.qrms-shell__nav-item {
+	margin: 0 0 4px;
+}
+
+.qrms-shell__nav-link {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-height: 44px;
+	padding: 10px 12px;
+	border-radius: 8px;
+	color: var(--qrms-shell-text-muted);
+	text-decoration: none;
+	font-size: 14px;
+	font-weight: 500;
+	transition: background 0.15s ease, color 0.15s ease;
+}
+
+.qrms-shell__nav-link:hover,
+.qrms-shell__nav-link:focus {
+	color: var(--qrms-shell-text);
+	background: rgba(255, 255, 255, 0.06);
+	outline: none;
+}
+
+.qrms-shell__nav-link:focus-visible {
+	box-shadow: 0 0 0 2px var(--qrms-shell-gold);
+}
+
+.qrms-shell__nav-item.is-current .qrms-shell__nav-link {
+	background: rgba(201, 168, 76, 0.14);
+	color: var(--qrms-shell-gold-light);
+	border-left: 3px solid var(--qrms-shell-gold);
+	padding-left: 9px;
+}
+
+.qrms-shell__nav-item.is-disabled .qrms-shell__nav-link {
+	cursor: default;
+	opacity: 0.55;
+}
+
+.qrms-shell__nav-note {
+	margin-left: auto;
+	font-size: 11px;
+	text-transform: uppercase;
+	letter-spacing: 0.06em;
+	color: rgba(244, 241, 232, 0.45);
+}
+
+.qrms-shell__nav-icon {
+	width: 20px;
+	height: 20px;
+	flex-shrink: 0;
+	background: currentColor;
+	opacity: 0.85;
+	mask-size: contain;
+	mask-repeat: no-repeat;
+	mask-position: center;
+	-webkit-mask-size: contain;
+	-webkit-mask-repeat: no-repeat;
+	-webkit-mask-position: center;
+}
+
+.qrms-shell__nav-icon--overview {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 4h7v7H4V4zm9 0h7v7h-7V4zM4 13h7v7H4v-7zm9 0h7v7h-7v-7z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--menu {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 6h16v2H4V6zm0 5h16v2H4v-2zm0 5h16v2H4v-2z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--tables {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 5h16v3H4V5zm2 5h12v9H6v-9z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M4 5h16v3H4V5zm2 5h12v9H6v-9z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--orders {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M7 4h10l1 3H6l1-3zm-2 5h14l-1.5 11H6.5L5 9z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M7 4h10l1 3H6l1-3zm-2 5h14l-1.5 11H6.5L5 9z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--service {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6a2.5 2.5 0 0 1 0 5.5z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--customers {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45v2h6v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M16 11c1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3 1.34 3 3 3zm-8 0c1.66 0 3-1.34 3-3S9.66 5 8 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45v2h6v-2c0-2.66-5.33-4-8-4z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--ai {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M9 3h6a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v3a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-3H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1V5a2 2 0 0 1 2-2zm1 5v2h4V8h-4z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M9 3h6a2 2 0 0 1 2 2v1h2a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2h-1v3a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2v-3H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h1V5a2 2 0 0 1 2-2zm1 5v2h4V8h-4z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--analytics {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M5 19h2V9H5v10zm6 0h2V5h-2v14zm6 0h2v-7h-2v7z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M5 19h2V9H5v10zm6 0h2V5h-2v14zm6 0h2v-7h-2v7z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__nav-icon--settings {
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 4a7.96 7.96 0 0 1-.12 1l2.11 1.65-2 3.46-2.49-1a8.06 8.06 0 0 1-1.73 1l-.38 2.65H9.17l-.38-2.65a8.06 8.06 0 0 1-1.73-1l-2.49 1-2-3.46 2.11-1.65a7.96 7.96 0 0 1-.12-1c0-.34.04-.67.12-1L2.05 9.35l2-3.46 2.49 1c.53-.4 1.11-.73 1.73-1l.38-2.65h3.7l.38 2.65c.62.27 1.2.6 1.73 1l2.49-1 2 3.46-2.11 1.65c.08.33.12.66.12 1z'/%3E%3C/svg%3E");
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Cpath d='M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zm8.94 4a7.96 7.96 0 0 1-.12 1l2.11 1.65-2 3.46-2.49-1a8.06 8.06 0 0 1-1.73 1l-.38 2.65H9.17l-.38-2.65a8.06 8.06 0 0 1-1.73-1l-2.49 1-2-3.46 2.11-1.65a7.96 7.96 0 0 1-.12-1c0-.34.04-.67.12-1L2.05 9.35l2-3.46 2.49 1c.53-.4 1.11-.73 1.73-1l.38-2.65h3.7l.38 2.65c.62.27 1.2.6 1.73 1l2.49-1 2 3.46-2.11 1.65c.08.33.12.66.12 1z'/%3E%3C/svg%3E");
+}
+
+.qrms-shell__sidebar-foot {
+	margin-top: 12px;
+	padding-top: 12px;
+	border-top: 1px solid rgba(201, 168, 76, 0.15);
+}
+
+.qrms-shell__wp-admin-link {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 4px 8px 10px;
+	padding: 10px 12px;
+	border-radius: 10px;
+	border: 1px dashed rgba(201, 168, 76, 0.35);
+	background: rgba(12, 18, 14, 0.45);
+	color: var(--qrms-shell-text-muted);
+	text-decoration: none;
+	font-size: 12.5px;
+	font-weight: 600;
+	transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+}
+
+.qrms-shell__wp-admin-link:hover,
+.qrms-shell__wp-admin-link:focus {
+	color: var(--qrms-shell-gold-light);
+	border-color: rgba(201, 168, 76, 0.55);
+	background: rgba(201, 168, 76, 0.08);
+	outline: 0;
+}
+
+.qrms-shell__wp-admin-icon {
+	flex-shrink: 0;
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	opacity: 0.85;
+}
+
+.qrms-shell__account-wrap {
+	position: relative;
+}
+
+.qrms-shell__account-wrap--sidebar {
+	display: flex;
+	width: 100%;
+	padding: 12px 8px 4px;
+}
+
+.qrms-shell__account-trigger {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: transparent;
+	cursor: pointer;
+	font: inherit;
+	color: inherit;
+	text-align: left;
+	width: 100%;
+	border-radius: 8px;
+}
+
+.qrms-shell__account-trigger:focus-visible {
+	outline: 2px solid var(--qrms-shell-gold);
+	outline-offset: 2px;
+}
+
+.qrms-shell__account-wrap--header .qrms-shell__account-trigger {
+	width: auto;
+	padding: 6px 10px;
+	border-radius: 999px;
+	background: var(--qrms-shell-cream);
+	border: 1px solid rgba(13, 43, 34, 0.08);
+}
+
+.qrms-shell__account-wrap--header .qrms-shell__account-trigger:focus-visible {
+	outline-offset: 3px;
+}
+
+.qrms-shell__account {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 12px 8px 4px;
+}
+
+.qrms-shell__account-avatar {
+	width: 40px;
+	height: 40px;
+	border-radius: 50%;
+	background: var(--qrms-shell-forest-light);
+	color: var(--qrms-shell-gold-light);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	font-size: 13px;
+	font-weight: 700;
+	flex-shrink: 0;
+	border: 1px solid rgba(201, 168, 76, 0.35);
+}
+
+.qrms-shell__account-avatar--sm {
+	width: 36px;
+	height: 36px;
+	font-size: 12px;
+}
+
+.qrms-shell__account-meta {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+}
+
+.qrms-shell__account-name {
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--qrms-shell-text);
+	white-space: nowrap;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.qrms-shell__account-role {
+	font-size: 11px;
+	color: var(--qrms-shell-text-muted);
+}
+
+.qrms-shell__account-menu {
+	position: absolute;
+	z-index: 220;
+	min-width: 220px;
+	max-width: min(280px, calc(100vw - 24px));
+	padding: 8px 0;
+	background: #fff;
+	border: 1px solid rgba(13, 43, 34, 0.1);
+	border-radius: 10px;
+	box-shadow: 0 12px 32px rgba(13, 43, 34, 0.14);
+}
+
+.qrms-shell__account-menu-meta {
+	padding: 8px 14px 6px;
+}
+
+.qrms-shell__account-menu-meta .qrms-shell__account-name {
+	display: block;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--qrms-shell-forest);
+}
+
+.qrms-shell__account-menu-meta .qrms-shell__account-role {
+	display: block;
+	margin-top: 2px;
+	color: #1a1a1a;
+}
+
+.qrms-shell__account-menu-divider {
+	height: 1px;
+	margin: 4px 0;
+	background: rgba(13, 43, 34, 0.08);
+}
+
+.qrms-shell__account-logout {
+	display: block;
+	padding: 10px 14px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--qrms-shell-forest);
+	text-decoration: none;
+	border-radius: 0;
+}
+
+.qrms-shell__account-logout:hover,
+.qrms-shell__account-logout:focus-visible {
+	background: rgba(13, 43, 34, 0.05);
+	color: var(--qrms-shell-forest);
+	outline: none;
+}
+
+.qrms-shell__account-logout:focus-visible {
+	box-shadow: inset 0 0 0 2px var(--qrms-shell-gold);
+}
+
+.qrms-shell__account-wrap--sidebar .qrms-shell__account-menu {
+	left: 0;
+	right: 0;
+	bottom: calc(100% + 8px);
+}
+
+.qrms-shell__account-wrap--header .qrms-shell__account-menu {
+	top: calc(100% + 8px);
+	right: 0;
+}
+
+.qrms-shell__main {
+	flex: 1 1 auto;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	max-width: 100%;
+}
+
+.qrms-shell__header {
+	flex: 0 0 auto;
+	min-height: var(--qrms-shell-header-h);
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	padding: 12px 20px;
+	background: #fff;
+	border-bottom: 1px solid rgba(13, 43, 34, 0.08);
+	position: sticky;
+	top: 0;
+	z-index: 100;
+}
+
+.qrms-shell__header-start {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+}
+
+.qrms-shell__menu-toggle {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	flex-direction: column;
+	gap: 5px;
+	width: 44px;
+	height: 44px;
+	padding: 0;
+	border: 1px solid rgba(13, 43, 34, 0.12);
+	border-radius: 8px;
+	background: #fff;
+	cursor: pointer;
+}
+
+.qrms-shell__menu-toggle:focus-visible {
+	outline: 2px solid var(--qrms-shell-gold);
+	outline-offset: 2px;
+}
+
+.qrms-shell__menu-toggle-bar {
+	display: block;
+	width: 18px;
+	height: 2px;
+	background: var(--qrms-shell-forest);
+	border-radius: 1px;
+}
+
+.qrms-shell__titles {
+	min-width: 0;
+}
+
+.qrms-shell__breadcrumb {
+	margin: 0 0 2px;
+	font-size: 12px;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: 0.08em;
+	color: rgba(13, 43, 34, 0.55);
+	max-width: 100%;
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+.qrms-shell__title {
+	margin: 0;
+	font-size: clamp(18px, 2.5vw, 22px);
+	font-weight: 600;
+	color: var(--qrms-shell-forest);
+	line-height: 1.25;
+}
+
+.qrms-shell__header-end {
+	flex-shrink: 0;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Modüllerin üst çubuk hızlı eylemleri (ör. ödül kodu doğrula). */
+.qrms-shell__action {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 44px;
+	padding: 0 14px;
+	border-radius: 999px;
+	background: var(--qrms-shell-cream);
+	border: 1px solid rgba(13, 43, 34, 0.12);
+	color: var(--qrms-shell-forest);
+	font-size: 13px;
+	font-weight: 600;
+	text-decoration: none;
+	white-space: nowrap;
+}
+.qrms-shell__action:hover,
+.qrms-shell__action:focus-visible {
+	border-color: var(--qrms-shell-forest);
+	color: var(--qrms-shell-forest);
+}
+.qrms-shell__action:focus-visible {
+	outline: 2px solid var(--qrms-shell-forest);
+	outline-offset: 2px;
+}
+@media (max-width: 782px) {
+	.qrms-shell__action { width: 44px; padding: 0; justify-content: center; }
+	.qrms-shell__action-label { display: none; }
+}
+
+.qrms-shell__header-end .qrms-shell__account-wrap--header .qrms-shell__account-name {
+	color: var(--qrms-shell-forest);
+	font-size: 13px;
+}
+
+.qrms-shell__header-account {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 6px 10px;
+	border-radius: 999px;
+	background: var(--qrms-shell-cream);
+	border: 1px solid rgba(13, 43, 34, 0.08);
+}
+
+.qrms-shell__header-account .qrms-shell__account-name {
+	color: var(--qrms-shell-forest);
+	font-size: 13px;
+}
+
+.qrms-shell__content {
+	flex: 1 1 auto;
+	padding: 16px 20px 32px;
+	max-width: 100%;
+	overflow-x: hidden;
+}
+
+body.qrms-premium-shell-active .qrms-shell__content .qrms-hub-heading,
+body.qrms-premium-shell-active .qrms-shell__content .qrms-title,
+body.qrms-premium-shell-active .qrms-shell__content .qmo-baslik,
+body.qrms-premium-shell-active .qrms-shell__content .qmo-cb-hero-title,
+body.qrms-premium-shell-active .qrms-shell__content .qrm-page-title,
+body.qrms-premium-shell-active .qrms-shell__content .qrae-title,
+body.qrms-premium-shell-active .qrms-shell__content .qrms-an-title,
+body.qrms-premium-shell-active .qrms-shell__content .qrm-cf-wrap .qrm-cf-head h1,
+body.qrms-premium-shell-active .qrms-shell__content .wrap > h1,
+body.qrms-premium-shell-active .qrms-shell__content--hybrid .wrap > h1.wp-heading-inline {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+body.qrms-premium-shell-hybrid .qrms-shell__content--hybrid {
+	padding: 12px 16px 32px;
+	max-width: 100%;
+}
+
+body.qrms-premium-shell-hybrid .qrms-shell__content--hybrid .wrap {
+	margin: 0;
+	max-width: none;
+}
+
+/*
+ * Fix 9 — Native/hybrid WordPress Screen Options + wp-toolbar offset (premium shell only).
+ * #screen-meta* precedes #qrms-shell in #wpbody-content; absolute placement keeps shell flush
+ * while Screen Options stay usable below the sticky shell header.
+ */
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid #wpbody-content {
+	position: relative;
+}
+
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta-links {
+	box-sizing: border-box;
+	float: none;
+	left: calc(var(--qrms-shell-sidebar-w, 260px) + 20px);
+	margin: 0;
+	max-width: none;
+	padding: 0;
+	position: absolute;
+	right: 20px;
+	top: var(--qrms-shell-header-h, 64px);
+	z-index: 95;
+}
+
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta {
+	box-sizing: border-box;
+	float: none;
+	left: calc(var(--qrms-shell-sidebar-w, 260px) + 20px);
+	margin: 0;
+	max-width: none;
+	position: absolute;
+	right: 20px;
+	top: calc(var(--qrms-shell-header-h, 64px) + 36px);
+	z-index: 95;
+}
+
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-options-link-wrap a,
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid #contextual-help-link-wrap a {
+	border-radius: 8px;
+}
+
+body.qrms-premium-shell-active.qrms-premium-shell-hybrid .qrms-shell__content--hybrid {
+	padding-top: 48px;
+}
+
+@media screen and (max-width: 1023px) {
+	body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta-links,
+	body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta {
+		left: 20px;
+		right: 20px;
+	}
+}
+
+@media screen and (max-width: 767px) {
+	body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta-links,
+	body.qrms-premium-shell-active.qrms-premium-shell-hybrid #screen-meta {
+		left: 14px;
+		right: 14px;
+	}
+}
+
+.qrms-shell__nav-group {
+	margin: 14px 0 6px;
+	padding: 0 8px;
+	list-style: none;
+}
+
+.qrms-shell__nav-group:first-child {
+	margin-top: 4px;
+}
+
+.qrms-shell__nav-group-title {
+	display: block;
+	font-size: 11px;
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.1em;
+	color: rgba(244, 241, 232, 0.45);
+}
+
+.qrms-shell__nav-icon.dashicons {
+	width: 20px;
+	height: 20px;
+	font-size: 18px;
+	line-height: 20px;
+	background: none;
+	mask: none;
+	-webkit-mask: none;
+	opacity: 0.9;
+}
+
+body.qrms-premium-shell-servis .qrms-shell__sidebar-foot .qrms-shell__nav-item {
+	display: none;
+}
+
+body.qrms-premium-shell-active .qrms-shell__content .qrms-hub {
+	max-width: 1280px;
+	margin: 0 auto;
+	padding: 0;
+}
+
+body.qrms-premium-shell-active .qrms-shell__content .rma-hub {
+	--qrms-hub-accent: #c9a84c;
+}
+
+body.qrms-premium-shell-active .qrms-shell__content .rma-hub .qrms-hub-hint,
+body.qrms-premium-shell-active .qrms-shell__content .rma-hub .qrms-hub-notice {
+	margin-bottom: 20px;
+}
+
+body.qrms-premium-shell-active .qrms-shell__content .qrms-hub-intro {
+	color: rgba(13, 43, 34, 0.72);
+}
+
+.qrms-shell__sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	padding: 0;
+	margin: -1px;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Tablet: collapsible sidebar */
+
+@media screen and (max-width: 1023px) {
+	html.qrms-shell-scroll-locked,
+	body.qrms-premium-shell-active.qrms-shell-scroll-locked {
+		overflow: hidden;
+		height: 100%;
+	}
+
+	body.qrms-premium-shell-active.qrms-shell-scroll-locked {
+		width: 100%;
+	}
+
+	body.qrms-premium-shell-active.qrms-shell-sidebar-open .qrms-shell__sidebar {
+		transform: translateX(0);
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__menu-toggle {
+		display: inline-flex;
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__sidebar {
+		position: fixed;
+		top: 0;
+		left: 0;
+		bottom: 0;
+		max-height: 100vh;
+		height: 100vh;
+		height: 100dvh;
+		overflow: hidden;
+		overscroll-behavior: contain;
+		transform: translateX(-105%);
+		transition: transform 0.22s ease;
+		box-shadow: 8px 0 32px rgba(0, 0, 0, 0.2);
+	}
+
+	body.qrms-premium-shell-active.qrms-shell-sidebar-open .qrms-shell__backdrop {
+		display: block;
+		touch-action: none;
+	}
+
+	body.qrms-premium-shell-active.qrms-shell-sidebar-open .qrms-shell__backdrop[hidden] {
+		display: block;
+	}
+
+	body.qrms-premium-shell-active.qrms-shell-sidebar-open .qrms-shell__main {
+		touch-action: none;
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__sidebar-foot .qrms-shell__account-wrap--sidebar {
+		display: none;
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__drawer-top {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 8px;
+		padding-bottom: 0;
+		margin-bottom: 16px;
+		border-bottom: 1px solid rgba(201, 168, 76, 0.15);
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__drawer-top .qrms-shell__brand {
+		border-bottom: 0;
+		flex: 1 1 auto;
+		margin-bottom: 0;
+		min-width: 0;
+		padding-bottom: 4px;
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__drawer-close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		flex-shrink: 0;
+		width: 44px;
+		height: 44px;
+		margin-top: 2px;
+		padding: 0;
+		border: 1px solid rgba(201, 168, 76, 0.35);
+		border-radius: 8px;
+		background: rgba(13, 43, 34, 0.35);
+		cursor: pointer;
+		color: var(--qrms-shell-gold-light);
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__drawer-close:focus-visible {
+		outline: 2px solid var(--qrms-shell-gold);
+		outline-offset: 2px;
+	}
+}
+
+@media screen and (min-width: 1024px) {
+	body.qrms-premium-shell-active .qrms-shell__sidebar {
+		position: relative;
+		transform: none;
+		box-shadow: none;
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__menu-toggle {
+		display: none;
+	}
+
+	body.qrms-premium-shell-active .qrms-shell__backdrop {
+		display: none !important;
+	}
+}
+
+@media screen and (max-width: 767px) {
+	.qrms-shell__header {
+		padding: 10px 14px;
+	}
+
+	.qrms-shell__content {
+		padding: 12px 14px 24px;
+	}
+
+	.qrms-shell__account-wrap--header .qrms-shell__account-name {
+		display: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qrms-shell__sidebar,
+	.qrms-shell__backdrop {
+		transition: none !important;
+	}
+
+	body.qrms-premium-shell-active.qrms-shell-scroll-locked {
+		transition: none;
+	}
+}
+
+/* =====================================================================
+   Başlıktaki özellik araması (QRMS_Admin_Shell::render_ozellik_arama)
+   ===================================================================== */
+
+.qrms-oz {
+	position: relative;
+	flex: 1 1 auto;
+	display: flex;
+	justify-content: center;
+	min-width: 0;
+	max-width: 520px;
+	margin: 0 auto;
+}
+
+.qrms-oz__ac {
+	display: none;
+}
+
+.qrms-oz__kutu {
+	position: relative;
+	width: 100%;
+}
+
+.qrms-oz__ikon {
+	position: absolute;
+	left: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 18px;
+	height: 18px;
+	font-size: 18px;
+	color: #5b6b63;
+	pointer-events: none;
+}
+
+.qrms-shell .qrms-oz__girdi {
+	box-sizing: border-box;
+	width: 100%;
+	height: 44px;
+	margin: 0;
+	padding: 0 70px 0 40px;
+	background: #f7f5ee;
+	border: 1px solid rgba(13, 43, 34, 0.14);
+	border-radius: 12px;
+	color: #1a1a1a;
+	font-size: 15px;
+	line-height: 42px;
+	box-shadow: none;
+	-webkit-appearance: none;
+	appearance: none;
+	transition: border-color 0.15s ease, box-shadow 0.15s ease, background 0.15s ease;
+}
+
+.qrms-shell .qrms-oz__girdi::-webkit-search-cancel-button {
+	display: none;
+}
+
+.qrms-shell .qrms-oz__girdi::placeholder {
+	color: #66736c;
+	opacity: 1;
+}
+
+.qrms-shell .qrms-oz__girdi:focus {
+	outline: 0;
+	background: #fff;
+	border-color: var(--qrms-shell-gold, #c9a84c);
+	box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.25);
+}
+
+.qrms-oz__kisayol {
+	position: absolute;
+	right: 12px;
+	top: 50%;
+	transform: translateY(-50%);
+	min-width: 22px;
+	padding: 1px 6px;
+	border: 1px solid rgba(13, 43, 34, 0.18);
+	border-bottom-width: 2px;
+	border-radius: 6px;
+	background: #fff;
+	color: #4d5a53;
+	font: 600 12px/18px ui-monospace, SFMono-Regular, Menlo, monospace;
+	text-align: center;
+}
+
+.qrms-oz__girdi:focus ~ .qrms-oz__kisayol {
+	display: none;
+}
+
+.qrms-oz__kapat {
+	display: none;
+	position: absolute;
+	right: 4px;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: #4d5a53;
+	font-size: 24px;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.qrms-oz__liste {
+	position: absolute;
+	top: calc(100% + 8px);
+	left: 0;
+	right: 0;
+	z-index: 200;
+	margin: 0;
+	padding: 6px;
+	max-height: min(60vh, 440px);
+	overflow-y: auto;
+	list-style: none;
+	background: #fff;
+	border: 1px solid rgba(13, 43, 34, 0.12);
+	border-radius: 14px;
+	box-shadow: 0 18px 44px -12px rgba(13, 43, 34, 0.3);
+}
+
+.qrms-oz__liste[hidden] {
+	display: none;
+}
+
+.qrms-oz__oge {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+	margin: 0;
+	padding: 10px 12px;
+	border-radius: 10px;
+	border-left: 3px solid transparent;
+	cursor: pointer;
+}
+
+.qrms-oz__oge[aria-selected="true"],
+.qrms-oz__oge:hover {
+	background: #f4f1e8;
+	border-left-color: var(--qrms-shell-gold, #c9a84c);
+}
+
+.qrms-oz__baslik {
+	color: #0d2b22;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+.qrms-oz__grup {
+	color: #5b6b63;
+	font-size: 13px;
+	line-height: 1.35;
+}
+
+.qrms-oz__bos {
+	margin: 0;
+	padding: 14px 12px;
+	color: #4d5a53;
+	font-size: 14px;
+	line-height: 1.5;
+}
+
+/* Aramadan çapayla gelinen bölüm kısa süre vurgulanır, başlığın altında kalmaz. */
+.qrms-shell :target {
+	scroll-margin-top: 96px;
+}
+
+.qrms-shell .qrms-an-panel:target,
+.qrms-shell .qrms-an-panel:has(:target) {
+	animation: qrms-oz-vurgu 2.4s ease-out 1;
+}
+
+@keyframes qrms-oz-vurgu {
+	0%, 35% {
+		box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.55);
+	}
+	100% {
+		box-shadow: 0 0 0 0 rgba(201, 168, 76, 0);
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	.qrms-shell .qrms-an-panel:target,
+	.qrms-shell .qrms-an-panel:has(:target) {
+		animation: none;
+		box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.55);
+	}
+}
+
+/* Dar ekran: büyüteç düğmesi; açılınca kutu başlığın üstünü kaplar. */
+@media (max-width: 900px) {
+
+	.qrms-oz {
+		flex: 0 0 auto;
+		margin: 0 0 0 auto;
+		max-width: none;
+		position: static;
+	}
+
+	.qrms-oz__ac {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		width: 44px;
+		height: 44px;
+		padding: 0;
+		border: 1px solid rgba(13, 43, 34, 0.14);
+		border-radius: 12px;
+		background: #f7f5ee;
+		color: #0d2b22;
+		cursor: pointer;
+	}
+
+	.qrms-oz__kutu {
+		display: none;
+		position: absolute;
+		left: 12px;
+		right: 12px;
+		top: 50%;
+		transform: translateY(-50%);
+		z-index: 210;
+		width: auto;
+	}
+
+	.qrms-oz.is-acik .qrms-oz__kutu {
+		display: block;
+	}
+
+	.qrms-oz__kisayol {
+		display: none;
+	}
+
+	.qrms-oz.is-acik .qrms-oz__kapat {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+	}
+
+	.qrms-shell .qrms-oz__girdi {
+		padding-right: 48px;
+		background: #fff;
+		font-size: 16px;
+	}
+}
+
+/* Yön bilgisi: modül ana sayfalarında "Nereden başlamalıyım?" */
+.qrms-yon {
+	margin: 0 0 20px;
+	background: #fff;
+	border: 1px solid #e3e6e1;
+	border-left: 4px solid var(--qrms-shell-forest-light);
+	border-radius: 12px;
+	color: #1d2a24;
+}
+.qrms-yon__baslik {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px 10px;
+	min-height: 44px;
+	padding: 10px 16px;
+	cursor: pointer;
+	list-style: none;
+}
+.qrms-yon__baslik::-webkit-details-marker { display: none; }
+.qrms-yon__baslik::after {
+	content: "";
+	margin-left: auto;
+	width: 8px;
+	height: 8px;
+	border-right: 2px solid currentColor;
+	border-bottom: 2px solid currentColor;
+	transform: rotate(45deg);
+	transition: transform .15s ease;
+}
+.qrms-yon[open] > .qrms-yon__baslik::after { transform: rotate(-135deg); }
+.qrms-yon__ikon { color: #7f6419; }
+.qrms-yon__soru { font-size: 15px; font-weight: 700; }
+.qrms-yon__ozet { font-size: 14px; color: #4b5a52; }
+.qrms-yon__adimlar {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 8px;
+	margin: 0;
+	padding: 0 16px 14px;
+	list-style: none;
+}
+.qrms-yon__adim {
+	display: flex;
+	align-items: flex-start;
+	gap: 10px;
+	margin: 0;
+	font-size: 14px;
+	line-height: 1.45;
+}
+.qrms-yon__no {
+	flex: none;
+	display: inline-grid;
+	place-items: center;
+	width: 24px;
+	height: 24px;
+	border-radius: 50%;
+	background: var(--qrms-shell-forest);
+	color: #fff;
+	font-size: 13px;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+.qrms-yon__link {
+	display: inline-block;
+	min-height: 24px;
+	color: #173226;
+	font-weight: 700;
+	text-decoration: none;
+}
+.qrms-yon__link:hover,
+.qrms-yon__link:focus-visible { color: #7f6419; text-decoration: none; }
+.qrms-yon__metin { color: #1d2a24; }
+.qrms-yon__baslik:focus-visible,
+.qrms-yon__link:focus-visible { outline: 2px solid #7f6419; outline-offset: 2px; border-radius: 6px; }
+
+
+/* ==========================================================================
+   Genel Bakış, Entegrasyonlar & Kısa Kodlar, Acil Durum — yerleşim
+   İçerik, panel içerik alanının %90'ıdır: sağdan ve soldan %5 boşluk. WordPress'in
+   .wrap kenar boşluğu (2px / 20px) ve sayfaların kendi max-width sınırları sağ-sol
+   simetrisini bozuyordu (ör. Acil Durum: sol %3,6, sağ %6,7).
+   ========================================================================== */
+body.toplevel_page_qrms-overview .qrms-shell__content,
+body.qr-menu_page_qrms-shortcodes .qrms-shell__content,
+body.qr-menu_page_qrms-acil-durum .qrms-shell__content,
+body.qr-menu_page_qrms-settings .qrms-shell__content,
+body.qr-menu_page_qrms-guvenlik-oturum .qrms-shell__content,
+body.qr-menu_page_qrms-module-restoran-menu .qrms-shell__content {
+	padding-inline: 5%;
+	box-sizing: border-box;
+}
+
+body.toplevel_page_qrms-overview .qrms-shell__content > .wrap,
+body.qr-menu_page_qrms-shortcodes .qrms-shell__content > .wrap,
+body.qr-menu_page_qrms-acil-durum .qrms-shell__content > .wrap,
+body.toplevel_page_qrms-overview .qrms-shell__content > .qrms-yon,
+body.qr-menu_page_qrms-settings .qrms-shell__content > .wrap,
+body.qr-menu_page_qrms-guvenlik-oturum .qrms-shell__content > .wrap,
+body.qr-menu_page_qrms-module-restoran-menu .qrms-shell__content > .wrap,
+body.qr-menu_page_qrms-module-restoran-menu .qrms-shell__content > .qrms-yon {
+	box-sizing: border-box;
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}
+
+/* Kartların içindeki metin kenara yapışmasın (sıfır değil, aşırı da değil). */
+body.toplevel_page_qrms-overview .qrms-hub-links { padding-bottom: 14px; }
+body.toplevel_page_qrms-overview .qrms-overview-group-head { padding-block: 10px; padding-right: 12px; }
+body.toplevel_page_qrms-overview .qrms-hub-stats:not(.qrms-hub-stats-stacked) > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+
+/* Sistem Ayarları sekme şeridi: tek satır, taşarsa yatay kaydır */
+body.qr-menu_page_qrms-settings .qrms-tabs {
+	flex-wrap: nowrap;
+	overflow-x: auto;
+	scrollbar-width: none;
+}
+body.qr-menu_page_qrms-settings .qrms-tabs::-webkit-scrollbar { display: none; }
+body.qr-menu_page_qrms-settings .qrms-tab { flex: none; white-space: nowrap; }
+body.qr-menu_page_qrms-settings .qrms-wrap { max-width: none; }
+
+@media (pointer: coarse) {
+	body.qr-menu_page_qrms-settings input[type="file"],
+	body.qr-menu_page_qrms-settings input[type="range"] { min-height: 44px; }
+}
+
+/* Sayfa 11–20: Menü alt sayfaları, QR Kodlar, Servis Paneli — içerik %90, sağ/sol %5 */
+body[class*="qr-menu_page_qrms-rm-"] .qrms-shell__content,
+body.qr-menu_page_qrms-module-qr-masa .qrms-shell__content,
+body.qr-menu_page_qrms-module-qr-servis-paneli .qrms-shell__content,
+body.qr-menu_page_qrms-sp-ayarlar .qrms-shell__content {
+	padding-inline: 5%;
+	box-sizing: border-box;
+}
+body[class*="qr-menu_page_qrms-rm-"] .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body.qr-menu_page_qrms-module-qr-masa .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body.qr-menu_page_qrms-module-qr-servis-paneli .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body.qr-menu_page_qrms-sp-ayarlar .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon) {
+	box-sizing: border-box;
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}
+
+/* Sayfa 21–30: Menü Analizleri + Menü Performansı — içerik %90, sağ/sol %5 */
+body[class*="qr-menu_page_qrms-an-"] .qrms-shell__content,
+body.qr-menu_page_qrms-analiz-ayarlar .qrms-shell__content,
+body[class*="qr-menu_page_qrms-mm-"] .qrms-shell__content {
+	padding-inline: 5%;
+	box-sizing: border-box;
+}
+body[class*="qr-menu_page_qrms-an-"] .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body.qr-menu_page_qrms-analiz-ayarlar .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body[class*="qr-menu_page_qrms-mm-"] .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon) {
+	box-sizing: border-box;
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}
+
+/* Üst başlık yolu (kicker) mobilde kısaltılmasın: gerekirse satıra böl */
+@media (max-width: 782px) {
+	.qrms-shell__breadcrumb {
+		white-space: normal;
+		overflow: visible;
+		text-overflow: clip;
+		overflow-wrap: break-word;
+		line-height: 1.3;
+	}
+}
+
+/* Sayfa 31–40: Yorumlar & Geri Bildirim — içerik %90, sağ/sol %5 */
+body[class*="qr-menu_page_qrms-yf-"] .qrms-shell__content {
+	padding-inline: 5%;
+	box-sizing: border-box;
+}
+body[class*="qr-menu_page_qrms-yf-"] .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon) {
+	box-sizing: border-box;
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}
+
+/* WordPress bildirim kapatma düğmesi: yeterli tıklama/dokunma alanı */
+#qrms-shell-content .notice-dismiss { width: 36px; height: 36px; padding: 0; }
+#qrms-shell-content .notice-dismiss::before { line-height: 36px; width: 36px; height: 36px; }
+@media (pointer: coarse) {
+	#qrms-shell-content .notice-dismiss { width: 44px; height: 44px; }
+	#qrms-shell-content .notice-dismiss::before { line-height: 44px; width: 44px; height: 44px; }
+}
+
+/* Sayfa 41–50: AI Menü Asistanı — içerik %90, sağ/sol %5 */
+body[class*="qr-menu_page_qrms-chatbot-"] .qrms-shell__content {
+	padding-inline: 5%;
+	box-sizing: border-box;
+}
+body[class*="qr-menu_page_qrms-chatbot-"] .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon) {
+	box-sizing: border-box;
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}
+
+/* Sayfa 51–60: Sohbet kayıtları/öneriler + Diller & Çeviriler — içerik %90, sağ/sol %5 */
+body[class*="qr-menu_page_qrms-cv-"] .qrms-shell__content {
+	padding-inline: 5%;
+	box-sizing: border-box;
+}
+body[class*="qr-menu_page_qrms-cv-"] .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon) {
+	box-sizing: border-box;
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}
+
+/* Sayfa 61–68: Karşılama Ekranı, Galeri, Çalışma Saatleri, Header & Footer — içerik %90, sağ/sol %5 */
+body[class*="qr-menu_page_qrms-ae-"] .qrms-shell__content,
+body.qr-menu_page_qrms-module-qr-galeri .qrms-shell__content,
+body.qr-menu_page_qrms-module-qr-calisma-saatleri .qrms-shell__content,
+body.qr-menu_page_qrms-module-header-footer-builder .qrms-shell__content {
+	padding-inline: 5%;
+	box-sizing: border-box;
+}
+body[class*="qr-menu_page_qrms-ae-"] .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body.qr-menu_page_qrms-module-qr-galeri .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body.qr-menu_page_qrms-module-qr-calisma-saatleri .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon),
+body.qr-menu_page_qrms-module-header-footer-builder .qrms-shell__content > :is(.wrap, .qrms-wrap, .qrms-yon) {
+	box-sizing: border-box;
+	margin-inline: 0;
+	max-width: none;
+	width: 100%;
+}

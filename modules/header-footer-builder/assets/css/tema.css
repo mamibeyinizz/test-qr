@@ -1,0 +1,281 @@
+/**
+ * Tema anahtarı (Koyu ↔ Açık) — header sağ üst.
+ *
+ * İKİ YÖNLÜ: sitenin kendi teması (koyu ya da açık) hiçbir öznitelik yokken
+ * geçerlidir; anahtar ters moda geçince <html data-qrms-tema="light|dark">
+ * eklenir. Paletler zemin VE yazı renklerini BİRLİKTE belirler — yalnızca
+ * zemini çevirip kayıtlı açık/koyu yazı renklerini bırakmak okunmaz metin
+ * üretir (beyaz üstüne beyaz). Tüm renkler tek bir belirteç kümesinden
+ * (--qrms-t-*) okunur; yönetimde kayıtlı renk ayarlarını ezebilmek için
+ * değişken atamalarında !important kullanılır.
+ */
+
+/* ---------------------------------------------------------------------------
+   Anahtar
+   ------------------------------------------------------------------------ */
+.hfb-header__end {
+  align-items: center;
+  display: flex;
+  flex-shrink: 0;
+  gap: 0.5rem;
+  margin-left: 0.85rem;
+}
+
+.hfb-header-wrap .hfb-tema-switch {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.hfb-tema-switch__iz {
+  background: #1d1c19;
+  border: 1px solid rgba(201, 168, 76, 0.45);
+  border-radius: 999px;
+  display: block;
+  height: 28px;
+  position: relative;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  width: 52px;
+}
+
+.hfb-tema-switch__top {
+  align-items: center;
+  background: var(--hfb-icon-color, #c9a84c);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  color: #0a0a0c;
+  display: flex;
+  height: 22px;
+  justify-content: center;
+  left: 3px;
+  position: absolute;
+  top: 2px;
+  transform: translateX(24px);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease;
+  width: 22px;
+}
+
+.hfb-tema-switch__top svg {
+  height: 13px;
+  width: 13px;
+}
+
+.hfb-tema-switch__gunes { display: none; }
+
+.hfb-header-wrap .hfb-tema-switch:focus-visible .hfb-tema-switch__iz {
+  outline: 2px solid var(--hfb-icon-color, #c9a84c);
+  outline-offset: 2px;
+}
+
+/* Açık tema: topuz sola, güneş ikonu. */
+html[data-qrms-eff="light"] .hfb-tema-switch__iz {
+  background: #efe9dc;
+  border-color: #d8cfbd;
+}
+html[data-qrms-eff="light"] .hfb-tema-switch__top {
+  background: #ffffff;
+  color: #a9822b;
+  transform: translateX(0);
+}
+html[data-qrms-eff="light"] .hfb-tema-switch__ay { display: none; }
+html[data-qrms-eff="light"] .hfb-tema-switch__gunes { display: block; }
+
+@container hfb-header (max-width: 768px) {
+  /* Logo tam ortada kalsın: iki yan sütun eşit genişlikte. */
+  .hfb-header__inner:has(.hfb-header__lang-mobile):has(.hfb-header__end) {
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .hfb-header__inner:has(.hfb-header__lang-mobile) .hfb-header__end {
+    grid-column: 3;
+    grid-row: 1;
+    justify-self: end;
+    margin-left: 0;
+  }
+  .hfb-header__end { gap: 0.25rem; margin-left: auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hfb-tema-switch__iz,
+  .hfb-tema-switch__top { transition: none; }
+}
+
+/* ---------------------------------------------------------------------------
+   Paletler (tek belirteç kümesi)
+   ------------------------------------------------------------------------ */
+html[data-qrms-tema="light"] {
+  color-scheme: light;
+  --qrms-t-bg: #f6f3ec;
+  --qrms-t-surface: #ffffff;
+  --qrms-t-surface-2: #f6f3ec;
+  --qrms-t-text: #1c1a16;
+  --qrms-t-muted: #6a645a;
+  --qrms-t-border: #e4ded2;
+  --qrms-t-line: #ece6da;
+  --qrms-t-accent: #7d5f19;
+  --qrms-t-accent: color-mix(in srgb, var(--qrms-accent, #c9a84c) 62%, #000);
+  --qrms-t-accent-bg: #f7f0de;
+  --qrms-t-accent-bg: color-mix(in srgb, var(--qrms-accent, #c9a84c) 12%, #fff);
+  --qrms-t-accent-text-on-fill: #ffffff;
+  --qrms-t-on-accent: #1c1a16;
+}
+html[data-qrms-tema="dark"] {
+  color-scheme: dark;
+  --qrms-t-bg: #0a0a0a;
+  --qrms-t-surface: #111111;
+  --qrms-t-surface-2: #0a0a0a;
+  --qrms-t-text: #f5f0e8;
+  --qrms-t-muted: #9a958c;
+  --qrms-t-border: #2a2a2a;
+  --qrms-t-line: #292929;
+  --qrms-t-accent: var(--qrms-accent, #c9a84c);
+  --qrms-t-accent-bg: color-mix(in srgb, var(--qrms-accent, #c9a84c) 10%, #0a0a0a);
+  --qrms-t-on-accent: #0a0a0c;
+}
+
+html[data-qrms-tema] {
+  /* Restoran menüsü */
+  --rma-bg: var(--qrms-t-bg) !important;
+  --rma-card: var(--qrms-t-surface) !important;
+  --rma-text: var(--qrms-t-text) !important;
+  --rma-border: var(--qrms-t-border) !important;
+  --rma-accent: var(--qrms-t-accent) !important;
+  --rma-accent-dim: color-mix(in srgb, var(--qrms-t-accent) 40%, transparent) !important;
+  --rma-desc: var(--qrms-t-muted) !important;
+  --rma-toolbar-bg: var(--qrms-t-bg) !important;
+  --rma-modal-bg: var(--qrms-t-surface) !important;
+  --rma-filter-btn-border: var(--qrms-t-border) !important;
+  --rma-filter-btn-text: var(--qrms-t-muted) !important;
+  --rma-section-title: var(--qrms-t-text) !important;
+  --rma-nav-bg: var(--qrms-t-bg) !important;
+  --rma-nav-text: var(--qrms-t-muted) !important;
+  --rma-nav-active: var(--qrms-t-accent) !important;
+  --rma-nav-active-text: #0a0a0a;
+  --rma-nav-border: var(--qrms-t-border) !important;
+  --rma-heading-color: var(--qrms-t-text) !important;
+  --rma-body-color: var(--qrms-t-text) !important;
+  --rma-desc-color: var(--qrms-t-muted) !important;
+  --rma-price-color: var(--qrms-t-accent) !important;
+}
+html[data-qrms-tema="light"] {
+  --rma-gold-glow: none !important;
+  /* Açık temada vurgu koyulaştırılır (bkz. --qrms-t-accent): aktif sekme yazısı beyaz. */
+  --rma-nav-active-text: #fff;
+  --rma-shadow: 0 8px 24px rgba(28, 26, 22, 0.08) !important;
+}
+
+html[data-qrms-tema],
+html[data-qrms-tema]:has(.hfb-footer__call-wrap .qmo-cagri-bar) {
+  background-color: var(--qrms-t-bg) !important;
+}
+html[data-qrms-tema] body {
+  background-color: var(--qrms-t-bg) !important;
+  color: var(--qrms-t-text);
+}
+
+/* Header + hamburger paneli */
+html[data-qrms-tema] .hfb-header-wrap {
+  --hfb-ink: var(--qrms-t-surface) !important;
+  --hfb-header-bg: var(--qrms-t-surface) !important;
+  --hfb-icon-color: var(--qrms-t-accent) !important;
+  --hfb-hamburger-icon: var(--qrms-t-text) !important;
+  --hfb-panel-bg: var(--qrms-t-surface) !important;
+  --hfb-panel-font-color: var(--qrms-t-text) !important;
+  --hfb-close-color: var(--qrms-t-text) !important;
+  --hfb-text: var(--qrms-t-text) !important;
+  --hfb-muted: var(--qrms-t-muted) !important;
+  --hfb-border: var(--qrms-t-border) !important;
+  --hfb-gold: var(--qrms-t-accent) !important;
+}
+
+/* Footer: zemin + TÜM kayıtlı yazı renkleri (kayıtlı ayarlar satır içi gelir). */
+html[data-qrms-tema] .hfb-footer-wrap {
+  --hfb-ink: var(--qrms-t-surface) !important;
+  --hfb-footer-bg: var(--qrms-t-surface) !important;
+  --hfb-text: var(--qrms-t-text) !important;
+  --hfb-muted: var(--qrms-t-muted) !important;
+  --hfb-border: var(--qrms-t-border) !important;
+  --hfb-gold: var(--qrms-t-accent) !important;
+  --hfb-footer-brand-color: var(--qrms-t-text) !important;
+  --hfb-footer-menu-title-color: var(--qrms-t-accent) !important;
+  --hfb-footer-menu-item-color: var(--qrms-t-text) !important;
+  --hfb-footer-menu-item-hover: var(--qrms-t-accent) !important;
+  --hfb-footer-text-body-color: var(--qrms-t-text) !important;
+  --hfb-footer-text-small-color: var(--qrms-t-muted) !important;
+  --hfb-footer-hours-title-color: var(--qrms-t-accent) !important;
+  --hfb-footer-hours-item-color: var(--qrms-t-text) !important;
+  --hfb-footer-contact-title-color: var(--qrms-t-accent) !important;
+  --hfb-footer-contact-item-color: var(--qrms-t-text) !important;
+  --hfb-footer-copyright-color: var(--qrms-t-muted) !important;
+}
+/* Sabit garson/hesap çubuğu: altın buton + okunur yazı, ikincil buton vurgu renginde. */
+html[data-qrms-tema] .hfb-footer-wrap .hfb-footer__call-btn--primary {
+  color: var(--qrms-t-on-accent) !important;
+}
+html[data-qrms-tema] .hfb-footer-wrap .hfb-footer__call-btn--secondary {
+  background-color: var(--qrms-t-surface) !important;
+  color: var(--qrms-t-accent) !important;
+}
+
+/* Çalışma saatleri */
+html[data-qrms-tema] .qrms-cs-card {
+  --qrms-cs-bg: var(--qrms-t-surface) !important;
+  --qrms-cs-border: var(--qrms-t-border) !important;
+  --qrms-cs-text: var(--qrms-t-text) !important;
+  --qrms-cs-day: var(--qrms-t-text) !important;
+  --qrms-cs-hours: var(--qrms-t-text) !important;
+  --qrms-cs-divider: var(--qrms-t-line) !important;
+  --qrms-cs-today: var(--qrms-t-accent) !important;
+  --qrms-cs-today-bg: var(--qrms-t-accent-bg) !important;
+  --qrms-cs-closed: var(--qrms-t-muted) !important;
+}
+html[data-qrms-tema="light"] .qrms-cs-status.is-open { background: #e8f6ef; border-color: #9fd8bc; color: #1f7a52; }
+html[data-qrms-tema="light"] .qrms-cs-status.is-open .qrms-cs-status-dot { background: #1f9a62; }
+html[data-qrms-tema="light"] .qrms-cs-status.is-closing { background: #fbf1de; border-color: #e6c489; color: #8a5a0e; }
+html[data-qrms-tema="light"] .qrms-cs-status.is-shut { background: #f1efea; border-color: #ddd8ce; color: #6a645a; }
+html[data-qrms-tema="dark"] .qrms-cs-status.is-open { background: #10271E; border-color: #286B50; color: #55C994; }
+html[data-qrms-tema="dark"] .qrms-cs-status.is-open .qrms-cs-status-dot { background: #55C994; }
+html[data-qrms-tema="dark"] .qrms-cs-status.is-closing { background: #251C0B; border-color: #6B4F1A; color: #E2A84A; }
+html[data-qrms-tema="dark"] .qrms-cs-status.is-shut { background: #141414; border-color: #333333; color: #A3A3A3; }
+
+/* Kampanya bandı alt şeridi */
+html[data-qrms-tema] .qmo-banner-root { --qmo-ink: var(--qrms-t-bg); }
+
+/* Sepet çekmecesi */
+html[data-qrms-tema] .qmo-sepet-root {
+  --qmo-bg: var(--qrms-t-surface);
+  --qmo-card: var(--qrms-t-surface-2);
+  --qmo-txt: var(--qrms-t-text);
+  --qmo-mut: var(--qrms-t-muted);
+  --qmo-gold: var(--qrms-t-accent);
+  --qmo-gold2: var(--qrms-t-accent);
+}
+
+/* Elementor sayfa konteynerlerinin düz renk zeminleri (görsel zeminler korunur). */
+html[data-qrms-tema] .elementor .e-con,
+html[data-qrms-tema] .elementor .elementor-section {
+  background-color: transparent !important;
+}
+
+/* Açık temada vurgu rengi dolgu olarak kullanılan yerlerde (aktif kategori, rozet) yazı beyaz. */
+html[data-qrms-tema="light"] .rma-nav-btn.active,
+html[data-qrms-tema="light"] .rma-badge.popular {
+  color: var(--qrms-t-accent-text-on-fill) !important;
+}
+
+/* Sayfa başlığı (tema H1) koyu zeminde koyu kalıp okunmaz oluyordu. */
+html[data-qrms-eff="dark"] .page-header .entry-title,
+html[data-qrms-eff="dark"] .site-main > .page-header h1 {
+  color: #f5f0e8;
+}
+
+html[data-qrms-eff="light"] .page-header .entry-title,
+html[data-qrms-eff="light"] .site-main > .page-header h1 {
+  color: #1d1c19;
+}

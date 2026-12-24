@@ -1,0 +1,460 @@
+/* =====================================================================
+   QMO KAMPANYA BANNER SLIDER — FRONTEND STİLLERİ
+   Sayfa başı, tam genişlik · peek (komşu slaytların kenarı görünür)
+   Dark gold tema · container query (cqi) · .qmo-banner- prefix
+
+   Oran, geçiş biçimi, oklar ve başlık yönetimden gelir
+   (bkz. QMO_Banner_Slider_Settings); kök öğeye yazılan
+   --qmo-banner-* değişkenleri buradaki varsayılanları ezer.
+
+   Öne çıkan slider'ın (frontend-slider.css) stilleriyle hiçbir seçici
+   paylaşmaz; iki modül birbirini etkilemez.
+===================================================================== */
+
+.qmo-banner-root {
+    --qmo-ink:       #0a0a0c;
+    --qmo-gold:      #c9a84c;
+    --qmo-gold-soft: #e8c766;
+    --qmo-font-body: 'Manrope', system-ui, sans-serif;
+
+    /* Peek: aktif slayt ortada, iki yanda komşularının kenarı görünür.
+       Gutter %6. Gap, cqi kullandığı için kapsayıcının KENDİSİNDE
+       geçersizdir (1cqi yalnızca torunlarda çözülür); px yedek burada,
+       asıl clamp track üzerindeki peek kuralında yazılır. */
+    --qmo-banner-peek:   6%;
+    --qmo-banner-gap:    10px;
+    --qmo-banner-radius: 14px;
+
+    box-sizing: border-box;
+    container-type: inline-size;
+    container-name: qmo-banner;
+    /* Şeffaf: soluk komşu slaytlar sayfa zeminine karışır (koyu/açık modda
+       kendiliğinden uyar). Sabit siyah zemin iki yanda kararma yapıyordu. */
+    background: transparent;
+    display: block;
+    font-family: var(--qmo-font-body);
+    /* Elementor sütunu / flex ebeveyn içinde yüzde hesabı kilitlenmesin. */
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.qmo-banner-viewport {
+    /* İlk satır --qmo-banner-oran'ı desteklemeyen tarayıcının payı;
+       ikincisi ayardan gelen oranı uygular. */
+    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--qmo-banner-oran, 16 / 9);
+    box-sizing: border-box;
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.qmo-banner-track {
+    /* border-box şart: peek, track'in İÇ genişliğini daraltan bir
+       padding'le kuruluyor (aşağıya bkz.). content-box kalsaydı padding
+       genişliğe eklenir, slaytlar viewport'u taşırdı. */
+    align-items: stretch;
+    box-sizing: border-box;
+    display: flex;
+    height: 100%;
+    min-height: 0;
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
+    width: 100%;
+}
+
+/* Slayt, track'in İÇ genişliğinin tamamıdır. Peek kapalıyken bu
+   viewport'un tamamı; peek açıkken track padding'i kadar daralmış
+   hâlidir (%88). Yüzdeler flex kapsayıcısının content box'ına
+   çözüldüğü için tek kural iki durumu da karşılar. */
+.qmo-banner-slide {
+    box-sizing: border-box;
+    display: block;
+    flex: 0 0 100%;
+    height: 100%;
+    /* min-width/min-height: auto (varsayılan) görselin intrinsic
+       boyutuna kilitlenirdi; 2. ve 3. slaytlar 16:9 ipucuyla
+       viewport'un 3:1 kutusunu "patlatırdı". 0, flex-basis'in
+       content box'a göre %100 kalmasına izin verir. */
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    text-decoration: none;
+}
+
+a.qmo-banner-slide:focus-visible {
+    outline: 2px solid var(--qmo-gold);
+    outline-offset: -4px;
+}
+
+/* Mobil oran açıkken kısa kod <img>'i bir <picture> ile sarar. display:
+   contents kutu üretmez: <img> yine .qmo-banner-slide'ın doğrudan çocuğu
+   gibi konumlanır, aşağıdaki position:absolute kuralı olduğu gibi çalışır.
+   Mobil oran kapalıyken <picture> hiç basılmaz. */
+.qmo-banner-picture {
+    display: contents;
+}
+
+/* Özgüllük bilerek yüksek: Elementor'un `.elementor img{height:auto}` ve tema
+   reset'inin `img{height:auto}` kuralları (0,1,1) tek sınıflı seçiciyi (0,1,0)
+   eziyordu; görsel slayttan kısa kalıp altta boş şerit bırakıyor, alt köşeler
+   yuvarlak görünmüyordu. */
+.qmo-banner-root .qmo-banner-img {
+    /* Akıştan çıkarılır: intrinsic en-boy oranı slaydın kutusunu
+       büyütmez.
+
+       object-fit ARTIK ASIL KIRPMA DEĞİL, GÜVENLİK AĞIDIR: görseller
+       kaydedilirken sunucuda hedef orana kırpılıyor (bkz.
+       includes/class-banner-kirpma.php), yani buraya gelen dosya zaten
+       doğru orandadır ve cover hiçbir şeyi kesmez. Kural yine de durur,
+       çünkü (a) yuvarlama farkından kalan 1px'i yutar, (b) henüz yeniden
+       kırpılmamış eski kayıtlarda ve GD/Imagick'in çalışmadığı sunucularda
+       tek savunma odur. Eski kayıtlarda kadraj kaymasın diye kısa kod
+       object-position'ı satır içi olarak kaydın odağına göre basar
+       (kırpılmış görselde basmaz — orada kadraj dosyanın kendisinde).
+       :first-child yok — kural tüm .qmo-banner-img'lere uygulanır. */
+    display: block;
+    height: 100%;
+    left: 0;
+    max-width: none;
+    object-fit: cover;
+    object-position: center;
+    position: absolute;
+    top: 0;
+    -webkit-user-drag: none;
+    user-select: none;
+    width: 100%;
+}
+
+/* ---------------------------------------------------------------------
+   PEEK (is-peek)
+   Aktif slayt ortada durur, iki yanda komşu slaytların kenarı ince bir
+   şerit hâlinde görünür.
+
+   Teknik: track'e --qmo-banner-peek kadar YATAY PADDING verilir. Padding
+   yüzdesi kapsayan bloğun (viewport) genişliğine çözülür; peek slaytın
+   `width: 100%` yüzdesi flex kapsayıcısının CONTENT BOX'ına — yani
+   padding düşülmüş genişliğe. Böylece slayt kendiliğinden %88 olur ve
+   ilk slayt padding sayesinde zaten ortalanmış başlar; ayrıca bir
+   telafi transform'u gerekmez. min-width sıfır şarttır: yüzde-yüz
+   min-width bazı motorlarda track'in border-box'ına çözülüp komşu
+   şeridi yutardı.
+
+   `is-peek` sınıfını kısa kod YALNIZCA birden fazla banner varken basar
+   (bkz. shortcode-banner-slider.php): tek banner'da yanında gösterilecek
+   komşu olmadığı için peek yalnızca iki yanda boş koyu şerit bırakırdı.
+
+   Uç slaytlar: kaydırma modunda JS son slaydın klonunu başa, ilk
+   slaydın klonunu sona ekler (bkz. frontend-banner-slider.js). Peek
+   her iki uçta da gerçek bir komşu gösterir; sınırda transition
+   kapatılıp gerçek slayta atlanır. Klonlar nokta/aria sayısına
+   girmez (data-qmo-banner-clone). Solma modunda klon yoktur.
+--------------------------------------------------------------------- */
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-track {
+    /* 1cqi burada (torun) geçerlidir; kökteki yedek px'i ezer. */
+    --qmo-banner-gap: clamp(8px, 1cqi, 12px);
+    gap: var(--qmo-banner-gap);
+    padding-inline: var(--qmo-banner-peek);
+}
+
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-slide {
+    /* Köşe yuvarlama peek'in bir parçası: slayt artık kenardan kenara
+       değil, çerçevenin içinde duran bir kart gibi görünüyor.
+
+       flex: 0 0 auto + width: 100% — yüzde, track'in CONTENT box'ına
+       (padding düşülmüş %88) çözülür. Eski yüzde-yüz min-width bazı
+       tarayıcılarda track'in border-box'ına (viewport) çözülüyordu:
+       slayt tam genişlik kalır, sağdaki komşu overflow:hidden ile
+       kesilir, soldaki %6 gutter ise kök ile aynı koyu renkte
+       kaybolur — canlı sitede "peek yok, slaytlar tam genişlik"
+       görünümünün nedeni buydu. */
+    border-radius: var(--qmo-banner-radius);
+    flex: 0 0 auto;
+    max-width: 100%;
+    min-height: 0;
+    min-width: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease;
+    width: 100%;
+}
+
+/* Peek açıkken slayt, viewport'tan DAR (gutter düşülmüş) olduğu için viewport'un
+   oranı slayta uymuyordu: yükseklik tam genişliğe göre, görsel dar genişliğe göre
+   hesaplanıyor, altta boş şerit kalıyordu. Oran artık slaydın kendisinde; viewport
+   ve track içeriğe göre yükselir, görsel kırpılmadan ve dört köşesi yuvarlak oturur. */
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-viewport,
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-track {
+    aspect-ratio: auto;
+    height: auto;
+}
+
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-slide {
+    aspect-ratio: var(--qmo-banner-oran, 16 / 9);
+    height: auto;
+}
+
+@media (max-width: 720px) {
+    .qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-slide {
+        aspect-ratio: var(--qmo-banner-oran-mobil, var(--qmo-banner-oran, 16 / 9));
+    }
+}
+
+/* Komşu şeritler hafifçe geri çekilir; odak ortadaki slaytta kalır.
+   Solma modunda görünürlüğü zaten .is-fade kuralları yönettiği için bu
+   seçici :not(.is-fade) altındadır — iki kural asla çakışmaz. */
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-slide:not(.is-active) {
+    opacity: 0.55;
+}
+
+/* Oklar peek gutter'ının üstüne binmesin: gutter komşu slaytın şeridi,
+   ok ise aktif slaytın kenarına oturmalı. */
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-nav-prev {
+    left: calc(var(--qmo-banner-peek) + 1.5cqi);
+}
+
+.qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-nav-next {
+    right: calc(var(--qmo-banner-peek) + 1.5cqi);
+}
+
+/* ---------------------------------------------------------------------
+   SOLMA GEÇİŞİ (is-fade)
+   Slaytlar üst üste yığılır; kayma yerine opaklık değişir. Track'in
+   transform'u JS tarafında hiç yazılmaz, yine de burada sıfırlanır ki
+   biçim ortada değiştirilse bile kalıntı kaymasın.
+
+   Peek bu modda KAPALIDIR (yukarıdaki kuralların hepsi :not(.is-fade)
+   altında): slaytlar üst üste durduğu için "komşunun kenarı" diye bir
+   şey yoktur — gutter'da görünecek slayt zaten opacity:0 olurdu ve
+   yanlarda yalnızca boş koyu şeritler kalırdı.
+--------------------------------------------------------------------- */
+.qmo-banner-root.is-fade .qmo-banner-track {
+    display: block;
+    position: relative;
+    transform: none;
+    transition: none;
+}
+
+.qmo-banner-root.is-fade .qmo-banner-slide {
+    inset: 0;
+    opacity: 0;
+    pointer-events: none;
+    position: absolute;
+    transition: opacity 0.6s ease;
+}
+
+.qmo-banner-root.is-fade .qmo-banner-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+    z-index: 1;
+}
+
+/* ---------------------------------------------------------------------
+   BANNER BAŞLIĞI
+   Görselin alt kısmına binen okunur bir şerit. Yazı tipi, renk, punto,
+   kalınlık ve hizalama yönetimden gelir.
+--------------------------------------------------------------------- */
+.qmo-banner-caption {
+    background: linear-gradient(to top, rgba(10, 10, 12, 0.72), rgba(10, 10, 12, 0));
+    bottom: 0;
+    box-sizing: border-box;
+    display: block;
+    left: 0;
+    padding: 8cqi 4cqi 7cqi;
+    pointer-events: none;
+    position: absolute;
+    right: 0;
+    z-index: 1;
+}
+
+.qmo-banner-title {
+    color: var(--qmo-banner-title-color, #f5f0e8);
+    display: block;
+    font-family: var(--qmo-banner-title-font, 'Playfair Display', Georgia, serif);
+    font-size: var(--qmo-banner-title-size, 32px);
+    font-weight: var(--qmo-banner-title-weight, 600);
+    line-height: 1.2;
+    margin: 0;
+    text-align: var(--qmo-banner-title-align, center);
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------------------------------------------------------------------
+   OK NAVİGASYONU
+   Yönetimden kapatılabilir; tek banner varken kısa kod zaten basmaz.
+--------------------------------------------------------------------- */
+.qmo-banner-nav {
+    display: block;
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 3;
+}
+
+.qmo-banner-nav-btn {
+    align-items: center;
+    appearance: none;
+    background: rgba(10, 10, 12, 0.45);
+    border: 1px solid rgba(232, 199, 102, 0.35);
+    border-radius: 999px;
+    color: var(--qmo-gold-soft);
+    cursor: pointer;
+    display: flex;
+    font-family: var(--qmo-font-body);
+    font-size: 22px;
+    height: 40px;
+    justify-content: center;
+    line-height: 1;
+    padding: 0 0 3px;
+    pointer-events: auto;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    width: 40px;
+}
+
+.qmo-banner-nav-prev { left: 2.5cqi; }
+.qmo-banner-nav-next { right: 2.5cqi; }
+
+.qmo-banner-nav-btn:hover {
+    background: rgba(10, 10, 12, 0.75);
+    border-color: var(--qmo-gold);
+    color: #fff;
+}
+
+.qmo-banner-nav-btn:focus-visible {
+    outline: 2px solid var(--qmo-gold-soft);
+    outline-offset: 2px;
+}
+
+.qmo-banner-dots {
+    align-items: center;
+    background: linear-gradient(to top, rgba(10, 10, 12, 0.55), rgba(10, 10, 12, 0));
+    bottom: 0;
+    display: flex;
+    gap: 1.2cqi;
+    justify-content: center;
+    left: 0;
+    padding: 4cqi 2cqi 2.2cqi;
+    position: absolute;
+    right: 0;
+    z-index: 2;
+}
+
+.qmo-banner-dot {
+    appearance: none;
+    background: rgba(245, 240, 232, 0.45);
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    height: 8px;
+    padding: 0;
+    position: relative;
+    transition: background 0.25s ease, width 0.25s ease;
+    width: 8px;
+}
+
+.qmo-banner-dot:hover {
+    background: var(--qmo-gold-soft);
+}
+
+.qmo-banner-dot.is-active {
+    background: var(--qmo-gold);
+    width: 22px;
+}
+
+.qmo-banner-dot:focus-visible {
+    outline: 2px solid var(--qmo-gold-soft);
+    outline-offset: 3px;
+}
+
+/* Dokunmatik hedef en az 24px kalsın: nokta küçük görünür, tıklama alanı
+   ::after ile büyütülür. */
+.qmo-banner-dot::after {
+    content: '';
+    inset: -8px;
+    position: absolute;
+}
+
+/* ---------------------------------------------------------------------
+   MOBİL ORAN — VIEWPORT kırılımı (@media), kapsayıcı kırılımı DEĞİL
+
+   Bu kural bilerek @container değil @media altında: kutunun oranını
+   belirleyen kırılım, kısa kodun <picture><source media="..."> ile hangi
+   dosyayı verdiğini belirleyen kırılımla AYNI referansa bakmak zorunda.
+   <source media> yalnızca viewport sorgusu kabul ettiği için oran kararı
+   da viewport'a bağlandı.
+
+   Ayrışsalardı ne olurdu: dar bir Elementor kolonunda (kapsayıcı 500px,
+   viewport 1200px) @container eşleşir, <source media> eşleşmez; kutu
+   mobil orana geçerken tarayıcı masaüstü kırpmasını indirirdi ve
+   object-fit onu yanlardan keserdi — yani "mobil oran" yalnızca CSS
+   ezmesi olur, sunucudaki mobil kırpma hiç kullanılmazdı.
+
+   Sayı QMO_Banner_Slider_Settings::MOBIL_KIRILIM ile aynı olmalıdır
+   (CSS PHP okuyamaz; eşitlik testle doğrulanır).
+
+   "Mobilde farklı oran kullan" kapalıyken --qmo-banner-oran-mobil
+   masaüstü oranının aynısı basılır, yani bu kural hiçbir şeyi değiştirmez.
+--------------------------------------------------------------------- */
+@media (max-width: 720px) {
+    .qmo-banner-viewport {
+        aspect-ratio: var(--qmo-banner-oran-mobil, var(--qmo-banner-oran, 16 / 9));
+    }
+}
+
+/* Dar KAPSAYICIDA başlık ve oklar küçülür. Buradaki kurallar "ne kadar
+   yer var" sorusudur ve hiçbir dosya seçimini etkilemez; bu yüzden
+   kapsayıcı sorgusunda kalmaları doğrudur. */
+@container qmo-banner (max-width: 720px) {
+    /* Gutter daraldıkça slaytlar arası boşluk onun daha büyük bir payını
+       yiyor: 375px'te %6 gutter 22,5px, gap 8px, geriye görünen komşu
+       şeridi olarak 14,5px (%3,9) kalıyor. Peek'i biraz açarak şeridi
+       masaüstündeki ~%5 seviyesinde tutuyoruz.
+
+       Değişken track ve nav'a yazılıyor, köke değil: @container kuralları
+       sorguladıkları kapsayıcının KENDİSİNİ (.qmo-banner-root) seçemez,
+       yalnızca torunlarını. Peek'i kullanan iki yer de bunlar. */
+    .qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-track,
+    .qmo-banner-root.is-peek:not(.is-fade) .qmo-banner-nav {
+        --qmo-banner-peek: 7.5%;
+    }
+
+    .qmo-banner-title {
+        font-size: var(--qmo-banner-title-size-mobile, 20px);
+    }
+
+    .qmo-banner-nav-btn {
+        font-size: 18px;
+        height: 32px;
+        width: 32px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qmo-banner-track {
+        transition: none;
+    }
+
+    .qmo-banner-root.is-fade .qmo-banner-slide,
+    .qmo-banner-root.is-peek .qmo-banner-slide {
+        transition: none;
+    }
+
+    .qmo-banner-dot,
+    .qmo-banner-nav-btn {
+        transition: none;
+    }
+}
+
+/* Sağdan sola diller (ar/he/fa): flex izi sağdan başlar, JS ise sola doğru
+   (negatif translateX) kaydırır; slaytlar görünür alanın dışına düşüp banner
+   boş görünüyordu. Görsel slayt şeridi yön bağımsızdır, iz LTR tutulur. */
+[dir="rtl"] .qmo-banner-root .qmo-banner-viewport,
+[dir="rtl"] .qmo-banner-root .qmo-banner-track {
+    direction: ltr;
+}

@@ -1,0 +1,809 @@
+/* Porsiyon / ekstra / servis saati / özel rozet yönetim arayüzü. */
+
+.rma-secenek-kutu .rma-secenek-h {
+    margin: 4px 0 6px;
+    font-size: 14px;
+}
+
+.rma-secenek-not {
+    margin: 0 0 10px;
+    color: #666;
+    font-size: 12px;
+    max-width: 720px;
+}
+
+.rma-tekrar {
+    margin-bottom: 8px;
+}
+
+.rma-tekrar td,
+.rma-tekrar th {
+    padding: 6px 8px;
+}
+
+.rma-tekrar-sil {
+    color: #b32d2e;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.rma-secenek-kutucuklar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 14px;
+    margin: 8px 0 14px;
+}
+
+.rma-secenek-kutucuklar label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #dcdcdc;
+    border-radius: 4px;
+    padding: 5px 10px;
+    background: #fafafa;
+}
+
+.rma-secenek-sayi {
+    background: #e3e6e8;
+    border-radius: 10px;
+    padding: 0 7px;
+    font-size: 11px;
+    color: #555;
+}
+
+.rma-rozet-onizleme {
+    display: inline-block;
+    border-radius: 3px;
+    padding: 2px 8px;
+    font-size: 11px;
+    font-weight: 600;
+    color: #111;
+}
+
+.rma-servis-gunler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-bottom: 8px;
+}
+
+.rma-servis-saatler label {
+    margin-right: 16px;
+}
+
+.rma-servis-alan.rma-pasif {
+    opacity: .45;
+    pointer-events: none;
+}
+
+/* =====================================================================
+   "EKSTRALAR VE ROZETLER" SAYFASI
+
+   Aşağıdaki tüm kurallar .rma-secenek-sayfa (yalnızca bu ekranda basılan
+   kök eleman) altında kapsanır — ürün düzenleme ekranındaki "Seçenekler"
+   meta kutusuna (yukarıdaki .rma-secenek-kutu kuralları) dokunmaz.
+   Değişken değerleri .rma-admin sarmalayıcısından (assets/css/admin-ui.css)
+   gelir; bu sayfa her zaman o sarmalayıcı içinde basılır.
+===================================================================== */
+
+.rma-secenek-sayfa {
+    --rma-sira-btn: 26px;
+}
+
+/* Ana .rma-admin paneli bu sayfadayken biraz daha kompakt: gereksiz
+   boşluk azaltılır ama paylaşılan .rma-admin kuralı DEĞİŞTİRİLMEZ —
+   yalnızca bu sayfa içerdiğinde geçerli olur. */
+.rma-admin:has(.rma-secenek-sayfa) {
+    padding: 22px 24px 28px;
+}
+
+.rma-secenek-sayfa h2,
+.rma-secenek-sayfa h3 {
+    color: var(--rma-a-text, #f5f0e8);
+}
+
+/* ---------------------------------------------------------------
+   SEKMELER — segmented control (WordPress nav-tab değil)
+--------------------------------------------------------------- */
+.rma-secenek-sekmeler {
+    display: flex;
+    gap: 4px;
+    margin: 0 0 22px;
+    max-width: 440px;
+    padding: 4px;
+    background: var(--rma-a-surface-2, #1a1a1a);
+    border: 1px solid var(--rma-a-border, #2e2e2e);
+    border-radius: 10px;
+}
+
+.rma-secenek-sekme {
+    background: transparent;
+    border: 0;
+    border-radius: 7px;
+    color: var(--rma-a-muted, #8f8a82);
+    cursor: pointer;
+    flex: 1 1 50%;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    text-align: center;
+    text-decoration: none;
+    transition: color .15s, background-color .15s;
+}
+
+.rma-secenek-sekme:hover {
+    background: rgba(255, 255, 255, .04);
+    color: var(--rma-a-text, #f5f0e8);
+}
+
+.rma-secenek-sekme.is-active {
+    background: var(--rma-a-accent-soft, rgba(201, 168, 76, .14));
+    color: var(--rma-a-accent, #c9a84c);
+}
+
+/* Erişilebilir klavye odağı korunur; WordPress'in varsayılan mavi
+   outline'ı yerine markaya uygun altın halka kullanılır. */
+.rma-secenek-sekme:focus-visible {
+    outline: 2px solid var(--rma-a-accent, #c9a84c);
+    outline-offset: 2px;
+}
+
+.rma-secenek-panel[hidden] {
+    display: none !important;
+}
+
+/* ---------------------------------------------------------------
+   EKSTRA GRUP KARTI ("Soslar", "İçecekler" …)
+--------------------------------------------------------------- */
+.rma-liste-kap {
+    background: var(--rma-a-surface-2, #1a1a1a);
+    border: 1px solid var(--rma-a-border, #2e2e2e);
+    border-radius: 10px;
+    padding: 14px 16px 16px;
+    margin-bottom: 12px;
+    position: relative;
+}
+
+.rma-liste-baslik {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 0 0 12px;
+    /* Sol boşluk, sıralama kontrolleri kümesinin genişliğini karşılar. */
+    padding-left: calc(3 * var(--rma-sira-btn) + 2 * 3px + 12px);
+}
+
+.rma-liste-baslik input[type="text"] {
+    flex: 1 1 100%;
+    font-size: 14px;
+    font-weight: 600;
+    max-width: 380px;
+}
+
+.rma-kullanim-sayaci {
+    color: var(--rma-a-muted, #8f8a82);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.rma-liste-sil {
+    background: transparent;
+    border: 0;
+    border-radius: 6px;
+    color: var(--rma-a-danger, #e05252);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    margin-left: auto;
+    opacity: .75;
+    padding: 4px 8px;
+    text-decoration: none;
+    transition: background-color .15s, opacity .15s;
+}
+
+.rma-liste-sil:hover {
+    background: rgba(224, 82, 82, .12);
+    opacity: 1;
+}
+
+.rma-liste-sil:focus-visible {
+    box-shadow: 0 0 0 2px rgba(224, 82, 82, .4);
+    opacity: 1;
+    outline: none;
+}
+
+/* ---------------------------------------------------------------
+   SIRALAMA KONTROLLERİ — tutamaç + yukarı/aşağı
+--------------------------------------------------------------- */
+.rma-sira-arac {
+    display: flex;
+    gap: 3px;
+    position: absolute;
+    left: 8px;
+    top: 14px;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo .rma-sira-arac {
+    position: static;
+}
+
+.rma-sira-tutamac,
+.rma-sira-yukari,
+.rma-sira-asagi {
+    align-items: center;
+    background: var(--rma-a-raised, #202020);
+    border: 1px solid var(--rma-a-border, #2e2e2e);
+    border-radius: 5px;
+    color: var(--rma-a-muted, #8f8a82);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 11px;
+    height: var(--rma-sira-btn);
+    justify-content: center;
+    min-width: var(--rma-sira-btn);
+    padding: 0;
+    transition: border-color .15s, color .15s, background-color .15s;
+}
+
+.rma-sira-tutamac:hover,
+.rma-sira-yukari:hover,
+.rma-sira-asagi:hover {
+    background: var(--rma-a-surface, #131313);
+    border-color: var(--rma-a-accent, #c9a84c);
+    color: var(--rma-a-accent, #c9a84c);
+}
+
+.rma-sira-tutamac:focus-visible,
+.rma-sira-yukari:focus-visible,
+.rma-sira-asagi:focus-visible {
+    outline: 2px solid var(--rma-a-accent, #c9a84c);
+    outline-offset: 1px;
+}
+
+.rma-sira-tutamac {
+    cursor: grab;
+}
+
+.rma-sira-tutamac:active {
+    cursor: grabbing;
+}
+
+.rma-surukleniyor {
+    opacity: .55;
+}
+
+.rma-suruk-hedef {
+    outline: 2px dashed var(--rma-a-accent, #c9a84c);
+}
+
+/* ---------------------------------------------------------------
+   TABLOLARI LİSTEYE DÖNÜŞTÜR — beyaz WordPress tablosu kaldırılır.
+   Satır/hücre sırası PHP tarafında sabit olduğundan (bkz.
+   render_tekrar_sablonu / render_rozet_sablonu), sütun genişlikleri
+   data-label yerine :nth-child ile verilir — bu, JS ile sonradan
+   eklenen satırlarda da (data-label taşımazlar) doğru çalışır.
+--------------------------------------------------------------- */
+.rma-secenek-sayfa .rma-secenek-tablo {
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    display: block;
+    margin: 2px 0 10px;
+    width: 100%;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo thead {
+    display: none;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo tbody {
+    display: block;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo tr.rma-tekrar-satir {
+    align-items: center;
+    border-bottom: 1px solid var(--rma-a-border-soft, #242424);
+    display: flex;
+    gap: 8px;
+    padding: 7px 2px;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo:not(.rma-rozet-tablo) tbody tr.rma-tekrar-satir:last-child {
+    border-bottom: 0;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo td {
+    border: 0;
+    display: block;
+    padding: 0;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo td input[type="text"] {
+    width: 100%;
+}
+
+/* Ekstra ürün satırı: ad geniş, fiyat dar + ₺ öneki, sil küçük. */
+.rma-secenek-sayfa .rma-secenek-tablo:not(.rma-rozet-tablo) td:nth-child(1) {
+    flex: 1 1 auto;
+    min-width: 0;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo:not(.rma-rozet-tablo) td:nth-child(2) {
+    flex: 0 0 92px;
+    position: relative;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo:not(.rma-rozet-tablo) td:nth-child(2) input {
+    padding-left: 20px;
+    text-align: right;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo:not(.rma-rozet-tablo) td:nth-child(2)::before {
+    color: var(--rma-a-muted, #8f8a82);
+    content: '₺';
+    font-size: 12px;
+    left: 8px;
+    pointer-events: none;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo:not(.rma-rozet-tablo) td:nth-child(3) {
+    flex: 0 0 auto;
+}
+
+/* Ekle / sil aksiyonları */
+.rma-secenek-sayfa .rma-secenek-tablo .rma-tekrar-sil {
+    align-items: center;
+    background: transparent;
+    border-radius: 6px;
+    color: var(--rma-a-muted, #8f8a82);
+    display: inline-flex;
+    font-size: 13px;
+    height: 28px;
+    justify-content: center;
+    text-decoration: none;
+    transition: background-color .15s, color .15s;
+    width: 28px;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo .rma-tekrar-sil:hover {
+    background: rgba(224, 82, 82, .12);
+    color: var(--rma-a-danger, #e05252);
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo .rma-tekrar-sil:focus-visible {
+    box-shadow: 0 0 0 2px rgba(224, 82, 82, .4);
+    outline: none;
+}
+
+.rma-secenek-sayfa .rma-secenek-tablo .rma-tekrar-sil:active {
+    background: rgba(224, 82, 82, .22);
+    color: var(--rma-a-danger, #e05252);
+}
+
+/* ---------------------------------------------------------------
+   ROZET SATIRLARI — her rozet kendi kartı
+
+   Grid alanları nth-child ile eşlenir; PHP çıktısında ve JS
+   şablonunda (render_rozet_sablonu / tekrarEkle) sütun sırası her
+   zaman sabittir: sira, ad, ikon, renk, onizleme, sil. Üç kademe
+   aynı altı alanı farklı dizilimde yerleştirir — DOM sırası hiçbir
+   kademede değişmez, yalnızca görsel yerleşim (grid-template-areas)
+   değişir. Kırılımlar mobil/tablet/masaüstü grubu spesifikasyonla
+   uyumlu seçildi (600 ve 1200), 768/820/1024 tablet grubunda,
+   1280+ masaüstü grubunda kalır.
+--------------------------------------------------------------- */
+.rma-secenek-sayfa .rma-rozet-tablo tr.rma-rozet-satir {
+    align-items: start;
+    background: var(--rma-a-surface-2, #1a1a1a);
+    border: 1px solid var(--rma-a-border, #2e2e2e);
+    border-radius: 9px;
+    column-gap: 12px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+        "sira     sil"
+        "ad       ikon"
+        "renk     renk"
+        "onizleme onizleme";
+    margin-bottom: 10px;
+    padding: 12px 14px;
+    row-gap: 12px;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo tbody tr.rma-rozet-satir:last-child {
+    margin-bottom: 0;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo td:nth-child(1) {
+    align-self: center;
+    grid-area: sira;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo td:nth-child(2) {
+    grid-area: ad;
+    min-width: 0;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo td:nth-child(2) .rma-kullanim-sayaci {
+    display: block;
+    margin-top: 4px;
+    white-space: normal;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo td:nth-child(3) {
+    align-self: start;
+    grid-area: ikon;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo td:nth-child(4) {
+    grid-area: renk;
+    min-width: 0;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo td:nth-child(5) {
+    border-top: 1px dashed var(--rma-a-border-soft, #242424);
+    grid-area: onizleme;
+    min-width: 0;
+    padding-top: 10px;
+}
+
+.rma-secenek-sayfa .rma-rozet-tablo td:nth-child(6) {
+    align-self: center;
+    grid-area: sil;
+    justify-self: end;
+}
+
+/* Tablet (768/820/1024): ad + ikon masaüstündeki gibi tek satırda
+   kalır, ama bu genişlikte hâlâ sıkışacak renk paleti ve önizleme
+   kendi tam genişlikteki satırlarına iner — masaüstünün küçültülmüş
+   hali değil, ara kademenin kendi akışı. */
+@media (min-width: 600px) {
+    .rma-secenek-sayfa .rma-rozet-tablo tr.rma-rozet-satir {
+        grid-template-columns: auto 1fr auto auto;
+        grid-template-areas:
+            "sira ad   ikon sil"
+            "renk renk renk renk"
+            "onizleme onizleme onizleme onizleme";
+    }
+}
+
+/* Masaüstü (1280+): orijinal tek satır dizilimi. */
+@media (min-width: 1200px) {
+    .rma-secenek-sayfa .rma-rozet-tablo tr.rma-rozet-satir {
+        grid-template-columns: auto 1fr auto auto auto auto;
+        grid-template-areas: "sira ad ikon renk onizleme sil";
+    }
+
+    .rma-secenek-sayfa .rma-rozet-tablo td:nth-child(2) {
+        min-width: 160px;
+    }
+
+    .rma-secenek-sayfa .rma-rozet-tablo td:nth-child(3) {
+        align-self: center;
+    }
+
+    .rma-secenek-sayfa .rma-rozet-tablo td:nth-child(4) {
+        min-width: 150px;
+    }
+
+    .rma-secenek-sayfa .rma-rozet-tablo td:nth-child(5) {
+        align-self: center;
+        border-top: 0;
+        padding-top: 0;
+    }
+}
+
+/* ---------------------------------------------------------------
+   İKON SEÇİCİ
+--------------------------------------------------------------- */
+.rma-ikon-secici {
+    position: relative;
+}
+
+.rma-ikon-tetik {
+    align-items: center;
+    background: var(--rma-a-raised, #202020);
+    border: 1px solid var(--rma-a-border, #2e2e2e);
+    border-radius: 7px;
+    color: var(--rma-a-text, #f5f0e8);
+    cursor: pointer;
+    display: inline-flex;
+    flex-shrink: 0;
+    font-size: 17px;
+    height: 38px;
+    justify-content: center;
+    min-width: 40px;
+    padding: 0 6px;
+    transition: border-color .15s, background-color .15s;
+}
+
+.rma-ikon-tetik:hover {
+    border-color: var(--rma-a-accent-dim, rgba(201, 168, 76, .32));
+}
+
+.rma-ikon-tetik:focus-visible {
+    outline: 2px solid var(--rma-a-accent, #c9a84c);
+    outline-offset: 1px;
+}
+
+.rma-ikon-tetik:active {
+    background: var(--rma-a-surface, #131313);
+}
+
+/* İkon paneli açılınca document.body'e eklenir (bkz. urun-secenekler.js
+   ikonPanelAc) — .rma-secenek-sayfa altında değildir, o yüzden bu
+   kurallar kasıtlı olarak sayfa sarmalayıcısına bağlı değildir. */
+.rma-ikon-panel {
+    background: var(--rma-a-surface, #131313);
+    border: 1px solid var(--rma-a-border, #2e2e2e);
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, .45);
+    max-width: min(280px, calc(100vw - 24px));
+    padding: 10px;
+    position: absolute;
+    z-index: 100100;
+}
+
+.rma-ikon-grup-baslik {
+    color: var(--rma-a-muted, #8f8a82);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    margin: 8px 0 4px;
+    text-transform: uppercase;
+}
+
+.rma-ikon-grup-baslik:first-child {
+    margin-top: 0;
+}
+
+.rma-ikon-sec {
+    background: var(--rma-a-raised, #202020);
+    border: 1px solid var(--rma-a-border, #2e2e2e);
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-block;
+    font-size: 20px;
+    height: 38px;
+    line-height: 36px;
+    margin: 2px;
+    text-align: center;
+    transition: border-color .15s, background-color .15s;
+    width: 38px;
+}
+
+.rma-ikon-sec:hover {
+    background: var(--rma-a-surface-2, #1a1a1a);
+    border-color: var(--rma-a-accent-dim, rgba(201, 168, 76, .32));
+}
+
+.rma-ikon-sec:focus-visible {
+    outline: 2px solid var(--rma-a-accent, #c9a84c);
+    outline-offset: 1px;
+}
+
+.rma-ikon-sec.rma-ikon-bos {
+    display: block;
+    font-size: 12px;
+    height: auto;
+    line-height: 1.4;
+    margin: 0 0 8px;
+    padding: 8px;
+    width: auto;
+}
+
+.rma-ikon-ozel {
+    border-top: 1px solid var(--rma-a-border, #2e2e2e);
+    margin-top: 8px;
+    padding-top: 8px;
+}
+
+.rma-ikon-ozel label {
+    color: var(--rma-a-muted, #8f8a82);
+    font-size: 12px;
+}
+
+.rma-ikon-ozel-girdi {
+    margin-left: 4px;
+    width: 80px;
+}
+
+/* ---------------------------------------------------------------
+   RENK SEÇİCİ — profesyonel küçük palet
+
+   wp-color-picker (WP çekirdeği) burada kompakt görünmeli: geniş
+   "Renk seç" düğmesi yerine küçük bir renk karesi, hazır palet ile
+   aynı satırda hizalı. .rma-admin'in genel mobil kuralı
+   (.wp-picker-container{width:100%}, admin-ui.css) bu üç kuralla
+   kasıtlı olarak ezilir — o kural bu sayfaya özel değildir ve geniş
+   tam-satır renk alanları için tasarlanmıştır, bu kompakt palette
+   uymaz. Metin etiketi ekrandan gizlenmez (screen-reader-only) ki
+   düğmenin erişilebilir adı kaybolmasın.
+--------------------------------------------------------------- */
+.rma-secenek-sayfa .rma-renk-alan {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    min-width: 0;
+}
+
+.rma-secenek-sayfa .rma-renk-alan .wp-picker-container {
+    align-items: center;
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    max-width: 100%;
+    width: auto;
+}
+
+.rma-secenek-sayfa .rma-renk-alan .wp-color-result.button {
+    border-radius: 6px;
+    height: 30px;
+    margin: 0;
+    min-height: 30px;
+    padding: 0;
+    width: 30px;
+}
+
+.rma-secenek-sayfa .rma-renk-alan .wp-color-result-text {
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    height: 1px;
+    overflow: hidden;
+    position: absolute;
+    white-space: nowrap;
+    width: 1px;
+}
+
+.rma-secenek-sayfa .rma-renk-alan .wp-picker-holder {
+    max-width: min(280px, calc(100vw - 24px));
+    position: absolute;
+    z-index: 100100;
+}
+
+.rma-secenek-sayfa .rma-renk-alan .iris-picker {
+    box-sizing: border-box;
+    max-width: 100%;
+}
+
+.rma-secenek-sayfa .rma-renk-alan .wp-picker-input-wrap {
+    align-items: center;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 4px;
+    max-width: 100%;
+    width: auto;
+}
+
+.rma-secenek-sayfa .rma-renk-alan .wp-picker-input-wrap input[type="text"] {
+    width: 90px;
+}
+
+.rma-secenek-sayfa .rma-renk-palet {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+}
+
+.rma-secenek-sayfa .rma-renk-ornek {
+    border: 2px solid transparent;
+    border-radius: 5px;
+    cursor: pointer;
+    flex: 0 0 auto;
+    height: 26px;
+    min-width: 26px;
+    padding: 0;
+    transition: border-color .15s, box-shadow .15s, transform .1s;
+    width: 26px;
+}
+
+.rma-secenek-sayfa .rma-renk-ornek:hover {
+    transform: translateY(-1px);
+}
+
+.rma-secenek-sayfa .rma-renk-ornek:focus-visible {
+    outline: none;
+}
+
+.rma-secenek-sayfa .rma-renk-ornek:focus-visible,
+.rma-secenek-sayfa .rma-renk-ornek.is-selected {
+    border-color: var(--rma-a-text, #f5f0e8);
+    box-shadow: 0 0 0 2px var(--rma-a-accent, #c9a84c);
+}
+
+/* ---------------------------------------------------------------
+   ROZET ÖNİZLEMESİ — okunabilir kontrast (bkz. rozetOnizlemeGuncelle,
+   metin rengi JS'te arka plan parlaklığına göre otomatik hesaplanır)
+--------------------------------------------------------------- */
+.rma-secenek-sayfa .rma-badge.rma-badge-ozel.rma-rozet-onizleme-kutu {
+    background: var(--rma-rozet-renk, #c9a84c);
+    border-radius: 6px;
+    color: var(--rma-rozet-metin, #15120a);
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: .01em;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    padding: 7px 12px;
+    position: static;
+    right: auto;
+    top: auto;
+    white-space: normal;
+}
+
+/* ---------------------------------------------------------------
+   BOŞ DURUM / AKSİYONLAR
+--------------------------------------------------------------- */
+.rma-bos-durum {
+    margin: 0 0 18px;
+    text-align: center;
+}
+
+.rma-secenek-aksiyonlar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.rma-secenek-aksiyonlar .button {
+    min-height: 44px;
+}
+
+/* Dar ekranlarda iki buton yan yana sığmıyorsa dengeli şekilde
+   tam genişlik alıp alt alta geçer; "Rozetleri Kaydet" birincil
+   aksiyon olduğu için sırada her zaman ikinci (altta) kalır. */
+@media (max-width: 480px) {
+    .rma-secenek-aksiyonlar .button {
+        flex: 1 1 100%;
+    }
+}
+
+/* ---------------------------------------------------------------
+   MOBİL (≤782px, WP standart kırılma noktası)
+--------------------------------------------------------------- */
+@media (max-width: 782px) {
+    .rma-secenek-sayfa .rma-liste-baslik {
+        padding-left: 0;
+        padding-top: calc(var(--rma-sira-btn) + 8px);
+    }
+
+    .rma-secenek-sayfa .rma-sira-arac {
+        left: 0;
+        top: 0;
+    }
+
+    .rma-ikon-tetik,
+    .rma-sira-tutamac,
+    .rma-sira-yukari,
+    .rma-sira-asagi,
+    .rma-secenek-sayfa .rma-secenek-tablo .rma-tekrar-sil,
+    .rma-liste-sil {
+        min-height: 40px;
+        min-width: 40px;
+    }
+
+    .rma-secenek-sekme {
+        font-size: 13px;
+        padding: 10px 8px;
+    }
+}
+
+/* Çok dar ekranlar (320px gibi): fiyat sütununu biraz daha sıkıştır. */
+@media (max-width: 380px) {
+    .rma-secenek-sayfa .rma-secenek-tablo:not(.rma-rozet-tablo) td:nth-child(2) {
+        flex-basis: 76px;
+    }
+
+    .rma-secenek-sayfa .rma-liste-baslik input[type="text"] {
+        max-width: none;
+    }
+}

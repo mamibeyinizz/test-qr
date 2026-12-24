@@ -1,0 +1,886 @@
+/**
+ * Header Footer Builder — yönetim ekranı.
+ *
+ * Sekmeler WordPress'in kendi `nav-tab` deseniyle basılır; burada yalnızca
+ * düğme olarak render edildikleri için gereken düzeltmeler ve iki sütunlu
+ * (form + sabit önizleme) yerleşim var.
+ */
+
+/*
+ * Ortak `.qrms-wrap` bilinçli olarak 640px'e sabitlenmiş tek sütundur.
+ * Bu ekranda önizlemenin formla birlikte görünmesi gerekiyor; kapsam
+ * yalnızca `.hfb-wrap` için genişletilir, diğer modül ekranları
+ * etkilenmez. Yerleşim mobil öncelikli: dar ekranda önizleme formun
+ * altına iner, yalnızca geniş ekranda yana geçer.
+ */
+.hfb-wrap.qrms-wrap {
+  max-width: 1400px;
+}
+
+.hfb-wrap .hfb-layout {
+  align-items: start;
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  margin-top: 1rem;
+}
+
+.hfb-wrap .hfb-layout__main,
+.hfb-wrap .hfb-layout__side {
+  min-width: 0;
+}
+
+/* Sekmeler --------------------------------------------------------------- */
+
+.hfb-wrap .hfb-tabs {
+  margin: 0 0 1rem;
+}
+
+/* `.nav-tab` çekirdekte <a> için yazılmış; <button> olarak basıldığında
+   yalnızca yazı tipi ve imleç normalizasyonu gerekir. */
+.hfb-wrap .hfb-tabs__link {
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.71428571;
+}
+
+.hfb-wrap .hfb-tabs__link:focus-visible {
+  box-shadow: 0 0 0 2px #2271b1;
+  outline: none;
+}
+
+.hfb-wrap .hfb-tab-panel[hidden] {
+  display: none;
+}
+
+.hfb-wrap .hfb-form .qrms-card + .qrms-card {
+  margin-top: 1rem;
+}
+
+.hfb-wrap .hfb-form__actions {
+  margin: 1.25rem 0 0;
+}
+
+/* Adım sihirbazı — vitrin rma-vitrin-steps deseninin hfb karşılığı.
+   Bölme SAF görsel: gizli adımların alanları DOM'dan kalkmaz. */
+
+.hfb-wrap .hfb-steps {
+  display: flex;
+  gap: 4px;
+  margin: 0 0 1.25rem;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  scrollbar-width: thin;
+}
+
+.hfb-wrap .hfb-step-btn {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-bottom: 2px solid #dcdcde;
+  color: #646970;
+  cursor: pointer;
+  display: flex;
+  flex: 1 1 auto;
+  gap: 8px;
+  padding: 0 12px 10px;
+  white-space: nowrap;
+}
+
+/* Footer 5 adımlıdır; şerit taşmasın diye biraz daha sıkı. */
+.hfb-wrap #hfb-steps-footer .hfb-step-btn {
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.hfb-wrap .hfb-step-btn:hover {
+  color: #1d2327;
+}
+
+.hfb-wrap .hfb-step-num {
+  align-items: center;
+  background: #f0f0f1;
+  border: 1px solid #dcdcde;
+  border-radius: 50%;
+  display: inline-flex;
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 600;
+  height: 22px;
+  justify-content: center;
+  width: 22px;
+}
+
+.hfb-wrap .hfb-step-label {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.hfb-wrap .hfb-step-btn.is-active {
+  border-bottom-color: #c9a84c;
+  color: #1d2327;
+}
+
+.hfb-wrap .hfb-step-btn.is-active .hfb-step-num {
+  background: #c9a84c;
+  border-color: #c9a84c;
+  color: #101010;
+}
+
+.hfb-wrap .hfb-step-btn.is-done .hfb-step-num {
+  background: #f7efd4;
+  border-color: #c9a84c;
+  color: #8a6d1f;
+}
+
+.hfb-wrap .hfb-step-btn.is-done .hfb-step-num::before {
+  content: '✓';
+}
+
+.hfb-wrap .hfb-step-compact {
+  color: #646970;
+  display: none;
+  font-size: 13px;
+  font-weight: 600;
+  margin: 0 0 1rem;
+}
+
+.hfb-wrap .hfb-step-nav {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 1.25rem;
+}
+
+.hfb-wrap .hfb-section-title {
+  border-top: 1px solid #dcdcde;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 1.5rem 0 0.75rem;
+  padding-top: 1rem;
+}
+
+.hfb-wrap .hfb-section-title:first-of-type {
+  border-top: 0;
+  margin-top: 1rem;
+  padding-top: 0;
+}
+
+.hfb-wrap .hfb-section-sub {
+  color: #646970;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  margin: 1rem 0 0.5rem;
+  text-transform: uppercase;
+}
+
+.hfb-wrap .hfb-subpanel {
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  margin: 0 0 1.25rem;
+  padding: 1rem 1.15rem;
+}
+
+.hfb-wrap .hfb-subpanel__title {
+  font-size: 15px;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.hfb-wrap .hfb-typo {
+  margin-top: 0.5rem;
+}
+
+.hfb-wrap .hfb-notice {
+  background: #f6f7f7;
+  border-left: 3px solid #c9a84c;
+  margin: 0 0 1rem;
+  padding: 0.75rem 1rem;
+}
+
+.hfb-wrap .hfb-notice p {
+  margin: 0;
+}
+
+.hfb-wrap .hfb-range-row {
+  align-items: center;
+  display: flex;
+  gap: 14px;
+}
+
+.hfb-wrap .hfb-range-row input[type="range"] {
+  flex: 1 1 auto;
+  width: 100%;
+}
+
+.hfb-wrap .hfb-range-val {
+  background: #f7efd4;
+  border-radius: 4px;
+  color: #8a6d1f;
+  font-size: 12px;
+  font-weight: 700;
+  min-width: 58px;
+  padding: 3px 8px;
+  text-align: center;
+}
+
+.hfb-wrap .hfb-logo-height-row.is-disabled,
+.hfb-wrap .hfb-content-width-row.is-disabled {
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+.hfb-wrap .hfb-check-row {
+  align-items: center;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+}
+
+.hfb-wrap .hfb-align-group {
+  display: flex;
+  gap: 8px;
+}
+
+.hfb-wrap .hfb-align-btn {
+  align-items: center;
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  color: #50575e;
+  cursor: pointer;
+  display: inline-flex;
+  font-size: 12px;
+  font-weight: 600;
+  gap: 7px;
+  padding: 8px 12px;
+}
+
+.hfb-wrap .hfb-align-btn:hover {
+  border-color: #c9a84c;
+}
+
+.hfb-wrap .hfb-align-btn.is-selected,
+.hfb-wrap .hfb-align-btn:has(.hfb-align-input:checked) {
+  background: #f7efd4;
+  border-color: #c9a84c;
+  color: #8a6d1f;
+}
+
+.hfb-wrap .hfb-align-input {
+  height: 1px;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+  position: absolute;
+  width: 1px;
+}
+
+.hfb-wrap .hfb-align-ic {
+  fill: currentColor;
+}
+
+.hfb-wrap .hfb-block-sortable {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.hfb-wrap .hfb-block-item {
+  align-items: flex-start;
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  display: flex;
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 12px;
+}
+
+.hfb-wrap .hfb-block-item.ui-sortable-helper {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.hfb-wrap .hfb-block-drag {
+  color: #8c8f94;
+  cursor: grab;
+  font-size: 16px;
+  letter-spacing: -2px;
+  line-height: 1.4;
+  padding: 4px 2px;
+  user-select: none;
+}
+
+.hfb-wrap .hfb-block-item__body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.hfb-wrap .hfb-block-item__head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.hfb-wrap .hfb-block-item__title {
+  flex: 1 1 auto;
+  margin: 0;
+  min-width: 120px;
+}
+
+.hfb-wrap .hfb-block-align {
+  display: flex;
+  gap: 4px;
+}
+
+.hfb-wrap .hfb-align-btn--compact {
+  min-width: 32px;
+  padding: 4px 6px;
+}
+
+.hfb-wrap .hfb-align-btn--compact span:not(.screen-reader-text) {
+  display: none;
+}
+
+.hfb-wrap .hfb-block-delete {
+  color: #b32d2e;
+  flex: 0 0 auto;
+  line-height: 1;
+  padding: 2px;
+}
+
+.hfb-wrap .hfb-block-delete:hover,
+.hfb-wrap .hfb-block-delete:focus {
+  color: #8a2424;
+}
+
+.hfb-wrap .hfb-block-delete .dashicons {
+  font-size: 18px;
+  height: 18px;
+  width: 18px;
+}
+
+/* "Yeni Blok Ekle" açılır listesi.
+
+   Liste, tetikleyen düğmeye GÖRE konumlanır: sarmalayıcı `position: relative`,
+   liste `position: absolute` + `top: 100%`. Ofset verilmezse mutlak konumlu
+   kutu statik konumunda kalır — yani düğmenin bulunduğu yerde — ve düğmenin
+   üzerine biner. Ofset sayfa akışını da itmez: liste açılıp kapanırken
+   altındaki "Geri Dön / Devam Et" şeridi yerinden oynamaz, sayfa kaymaz. */
+.hfb-wrap .hfb-block-add {
+  margin-top: 12px;
+  position: relative;
+}
+
+.hfb-wrap .hfb-block-add__menu {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  left: 0;
+  max-width: 100%;
+  min-width: 220px;
+  padding: 8px;
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 100;
+}
+
+/* `[hidden]` tek özgüllük birimidir; `.hfb-wrap .hfb-block-add__menu`
+   üzerindeki `display: flex` onu ezer ve liste KAPALIYKEN DE görünür kalırdı.
+   Gizleme kuralı bu yüzden aynı özgüllükte tekrarlanır. */
+.hfb-wrap .hfb-block-add__menu[hidden] {
+  display: none;
+}
+
+.hfb-wrap .hfb-block-add__menu .button {
+  justify-content: flex-start;
+  text-align: left;
+  width: 100%;
+}
+
+.hfb-wrap .hfb-button-block-fields {
+  display: grid;
+  gap: 0;
+}
+
+.hfb-wrap .hfb-color-field .wp-picker-container {
+  display: block;
+}
+
+/* Footer yerleşimi: satır → sütun → blok --------------------------------- */
+
+/*
+ * Dokunmatik hedefler her yerde en az 40px'tir (WCAG 2.5.5 AA yakını);
+ * sütunlar `flex: 1 1 220px` ile doğal olarak sarar — dar ekranda (tablet/
+ * telefon) ayrı bir medya sorgusu gerekmeden alt alta dizilirler.
+ */
+.hfb-wrap .hfb-fl-rows {
+  list-style: none;
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+.hfb-wrap .hfb-fl-row {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 10px;
+  margin: 0 0 14px;
+  padding: 12px;
+}
+
+.hfb-wrap .hfb-fl-row.ui-sortable-helper {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+}
+
+.hfb-wrap .hfb-fl-row--placeholder {
+  background: #f7efd4;
+  border: 1px dashed #c9a84c;
+  border-radius: 10px;
+  margin: 0 0 14px;
+}
+
+.hfb-wrap .hfb-fl-drag {
+  color: #8c8f94;
+  cursor: grab;
+  flex: 0 0 auto;
+  font-size: 18px;
+  letter-spacing: -2px;
+  line-height: 1;
+  padding: 10px 6px;
+  user-select: none;
+}
+
+.hfb-wrap .hfb-fl-row__head,
+.hfb-wrap .hfb-fl-col__head,
+.hfb-wrap .hfb-fl-block__head {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+}
+
+.hfb-wrap .hfb-fl-row__label,
+.hfb-wrap .hfb-fl-col__label,
+.hfb-wrap .hfb-fl-block__label {
+  font-weight: 600;
+}
+
+.hfb-wrap .hfb-fl-spacer {
+  flex: 1 1 auto;
+}
+
+.hfb-wrap .hfb-fl-row__head .button,
+.hfb-wrap .hfb-fl-col__head .button,
+.hfb-wrap .hfb-fl-block__head .button {
+  align-items: center;
+  display: inline-flex;
+  justify-content: center;
+  min-height: 40px;
+  min-width: 40px;
+  padding: 0 8px;
+}
+
+.hfb-wrap .hfb-fl-row__actions {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 10px;
+}
+
+.hfb-wrap .hfb-fl-cols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+  margin: 12px 0 0;
+  padding: 0;
+}
+
+.hfb-wrap .hfb-fl-col {
+  background: #f6f7f7;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  flex: 1 1 240px;
+  min-width: 240px;
+  padding: 10px;
+}
+
+.hfb-wrap .hfb-fl-col.ui-sortable-helper {
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.hfb-wrap .hfb-fl-col--placeholder {
+  background: #f7efd4;
+  border: 1px dashed #c9a84c;
+  border-radius: 8px;
+  flex: 1 1 240px;
+  min-width: 240px;
+}
+
+.hfb-wrap .hfb-fl-col__moves {
+  display: flex;
+  gap: 4px;
+}
+
+.hfb-wrap .hfb-fl-col .hfb-align-group {
+  flex-wrap: wrap;
+}
+
+.hfb-wrap .hfb-fl-blocks {
+  list-style: none;
+  margin: 10px 0 0;
+  min-height: 8px;
+  padding: 0;
+}
+
+.hfb-wrap .hfb-fl-blocks:not(:has(.hfb-fl-block)) {
+  border: 1px dashed #c3c4c7;
+  border-radius: 6px;
+  min-height: 40px;
+}
+
+.hfb-wrap .hfb-fl-block {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  margin: 0 0 8px;
+  padding: 8px 10px;
+}
+
+.hfb-wrap .hfb-fl-block:last-child {
+  margin-bottom: 0;
+}
+
+.hfb-wrap .hfb-fl-block.ui-sortable-helper {
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+}
+
+.hfb-wrap .hfb-fl-block--placeholder {
+  background: #f7efd4;
+  border: 1px dashed #c9a84c;
+  border-radius: 6px;
+  margin: 0 0 8px;
+}
+
+.hfb-wrap .hfb-fl-block__body {
+  margin-top: 8px;
+}
+
+.hfb-wrap .hfb-fl-block__body .qrms-field:last-child {
+  margin-bottom: 0;
+}
+
+.hfb-wrap .hfb-fl-block-add {
+  margin-top: 10px;
+  position: relative;
+}
+
+.hfb-wrap .hfb-fl-block-add__menu {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  left: 0;
+  min-width: 200px;
+  padding: 8px;
+  position: absolute;
+  top: calc(100% + 6px);
+  z-index: 100;
+}
+
+/* `[hidden]` tek özgüllük birimidir; üstteki `display: flex` onu ezer ve
+   menü kapalıyken de görünür kalırdı — kapatma kuralı bu yüzden aynı
+   özgüllükte tekrarlanır (bkz. hamburger `.hfb-block-add__menu[hidden]`). */
+.hfb-wrap .hfb-fl-block-add__menu[hidden] {
+  display: none;
+}
+
+.hfb-wrap .hfb-fl-block-add__menu .button {
+  justify-content: flex-start;
+  min-height: 40px;
+  text-align: left;
+  width: 100%;
+}
+
+/* Elemanlar adımı: her blok tipi kendi katlanır bölümünde. */
+.hfb-wrap .hfb-el-group {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  margin: 0 0 12px;
+}
+
+.hfb-wrap .hfb-el-group__summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  list-style: none;
+  padding: 14px 16px;
+}
+
+.hfb-wrap .hfb-el-group__summary::-webkit-details-marker {
+  display: none;
+}
+
+.hfb-wrap .hfb-el-group__summary::before {
+  content: '▸';
+  display: inline-block;
+  margin-right: 8px;
+  transition: transform 0.15s ease;
+}
+
+.hfb-wrap .hfb-el-group[open] > .hfb-el-group__summary::before {
+  transform: rotate(90deg);
+}
+
+.hfb-wrap .hfb-el-group__body {
+  border-top: 1px solid #dcdcde;
+  padding: 16px;
+}
+
+@media (max-width: 600px) {
+  .hfb-wrap .hfb-fl-col {
+    flex-basis: 100%;
+  }
+
+  .hfb-wrap .hfb-fl-block-add__menu {
+    left: auto;
+    right: 0;
+  }
+}
+
+/* Alanlar ---------------------------------------------------------------- */
+
+.hfb-wrap .hfb-media-field .hfb-media-preview {
+  margin: 0.5rem 0;
+  min-height: 48px;
+}
+
+.hfb-wrap .hfb-media-field .hfb-media-preview img {
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  display: block;
+  height: auto;
+  max-width: 120px;
+  object-fit: contain;
+  width: auto;
+}
+
+.hfb-wrap .hfb-central-logo-notice__preview {
+  margin: 0.5rem 0;
+}
+
+.hfb-wrap .hfb-central-logo-notice__preview img {
+  border: 1px solid #dcdcde;
+  border-radius: 6px;
+  height: auto;
+  max-width: 120px;
+}
+
+.hfb-wrap .hfb-social-row {
+  align-items: center;
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: 150px minmax(0, 1fr);
+}
+
+/* Önizleme --------------------------------------------------------------- */
+
+.hfb-wrap .hfb-preview__toolbar {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.hfb-wrap .hfb-preview__toggle {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hfb-wrap .hfb-preview__mode-btn.is-active {
+  background: #c9a84c;
+  border-color: #c9a84c;
+  color: #101010;
+}
+
+.hfb-wrap .hfb-preview__status {
+  color: #646970;
+  font-size: 0.8125rem;
+}
+
+.hfb-wrap .hfb-preview__stage {
+  background: #fff;
+  border: 1px solid #dcdcde;
+  border-radius: 8px;
+  margin: 0 auto;
+  max-height: 70vh;
+  min-height: 420px;
+  overflow: auto;
+  position: relative;
+  width: 100%;
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] {
+  max-width: 390px;
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="tablet"] {
+  max-width: 860px;
+}
+
+/* Hamburger paneli yalnızca mobilde açılır; yazı ölçüleri tek settir ve
+   `--hfb-panel-font-*` üzerinden zaten geçerlidir. Sahne kırılımına göre
+   ezen ayrı bir mobil kural YOKTUR — olsaydı kaldırılan `*-m` değişkenleri
+   bulunamayacağı için önizleme kullanıcının değerini değil sabit yedeği
+   gösterirdi. */
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-footer-wrap .hfb-brand__text,
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-footer-wrap .hfb-footer__desc {
+  font-size: var(--hfb-footer-brand-size-mobile, 14px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-footer-wrap .hfb-brand__img {
+  height: var(--hfb-footer-logo-h-mobile, auto);
+  width: var(--hfb-footer-logo-w-mobile, 120px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-fb--menu .hfb-footer__heading {
+  font-size: var(--hfb-footer-menu-title-size-m, 16px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-footer-wrap .hfb-footer__menu a {
+  font-size: var(--hfb-footer-menu-item-size-m, 14px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-fb--text-body {
+  font-size: var(--hfb-footer-text-body-size-m, 14px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-fb--text-small {
+  font-size: var(--hfb-footer-text-small-size-m, 12px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-fb__img {
+  max-width: var(--hfb-footer-image-max-w-m, 160px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-fb--hours .hfb-footer__heading {
+  font-size: var(--hfb-footer-hours-title-size-m, 16px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-footer__hours-row {
+  font-size: var(--hfb-footer-hours-item-size-m, 13px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-fb--contact .hfb-footer__heading {
+  font-size: var(--hfb-footer-contact-title-size-m, 16px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-footer__contact {
+  font-size: var(--hfb-footer-contact-item-size-m, 13px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-fb--copyright {
+  font-size: var(--hfb-footer-copyright-size-m, 12px);
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="mobile"] .hfb-footer__row {
+  grid-template-columns: 1fr;
+}
+
+.hfb-wrap .hfb-preview__canvas {
+  transform-origin: top left;
+  width: 100%;
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="desktop"] .hfb-preview__canvas {
+  width: 1100px;
+}
+
+.hfb-wrap .hfb-preview__stage[data-viewport="tablet"] .hfb-preview__canvas {
+  width: 860px;
+}
+
+.hfb-wrap .hfb-preview__placeholder {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f6f7f7,
+    #f6f7f7 10px,
+    #ececec 10px,
+    #ececec 20px
+  );
+  color: #646970;
+  padding: 3.5rem 1.5rem;
+  text-align: center;
+}
+
+/*
+ * Önizleme içindeki ön yüz bileşenleri yönetim ekranını ele geçirmemeli:
+ * sticky header ve fixed mobil panel sahnenin içine hapsedilir.
+ */
+.hfb-wrap .hfb-preview__stage .hfb-header--sticky {
+  position: relative;
+  top: auto;
+}
+
+.hfb-wrap .hfb-preview__stage .hfb-mobile-panel {
+  position: absolute;
+}
+
+.hfb-wrap .hfb-preview__stage .hfb-mobile-panel.is-open {
+  inset: 0;
+}
+
+.hfb-wrap .hfb-preview__stage.is-panel-open {
+  overflow: hidden;
+}
+
+@media (max-width: 782px) {
+  .hfb-wrap .hfb-social-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .hfb-wrap .hfb-steps {
+    display: none;
+  }
+
+  .hfb-wrap .hfb-step-compact {
+    display: block;
+  }
+}
+
+/* Geniş ekran: form solda, önizleme sağda ve kaydırırken sabit. */
+@media (min-width: 1200px) {
+  .hfb-wrap .hfb-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(360px, 560px);
+  }
+
+  .hfb-wrap .hfb-layout__side {
+    position: sticky;
+    top: 46px;
+  }
+}
+
+/* Önizlemeyi tetikleyen alanlar: yeterli tıklama/dokunma yüksekliği */
+.hfb-preview-trigger:not([type="checkbox"]):not([type="radio"]) { min-height: 36px; box-sizing: border-box; }
+.hfb-preview-trigger[type="range"] { min-height: 32px; }
+@media (pointer: coarse) { .hfb-preview-trigger:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; } }

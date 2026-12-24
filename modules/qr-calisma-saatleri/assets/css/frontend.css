@@ -1,0 +1,376 @@
+/**
+ * QR Çalışma Saatleri — kısa kod.
+ *
+ * Renkler ve yazı tipi CSS özel değişkeninden okunur; değerleri yönetim
+ * ekranındaki görünüm ayarları kapsayıcıya (.qrms-cs-card) satır içi olarak
+ * basar (bkz. includes/renkler.php). Her var() bu tasarımın kendi değerini
+ * geri düşüş olarak taşır: hiçbir ayar seçilmemişken kart aşağıdaki premium
+ * siyah/altın görünümde çıkar, ayar seçildiğinde o parça devralınır.
+ *
+ * Ayarların satır karşılıkları:
+ *   --qrms-cs-bg        kartın zemini
+ *   --qrms-cs-border     kartın çerçevesi
+ *   --qrms-cs-text       genel yazı
+ *   --qrms-cs-today      başlık, ikon, bugünün gün adı + saati + etiket
+ *   --qrms-cs-today-bg   bugünün satır zemini
+ *   --qrms-cs-day        gün adları
+ *   --qrms-cs-hours      saat aralıkları
+ *   --qrms-cs-closed     "Kapalı" metni
+ *   --qrms-cs-divider    satır alt çizgisi
+ */
+
+.qrms-cs {
+	box-sizing: border-box;
+	display: block;
+	margin: 0;
+	max-width: 100%;
+	/* Varsayılan dış boşluk: kart ekran kenarına yapışmasın. */
+	padding: 8px 16px 32px;
+	width: 100%;
+}
+@media (min-width: 961px) {
+	.qrms-cs { padding: 16px 24px 48px; }
+}
+
+.qrms-cs-card {
+	/* Tasarım belirteçleri. Yönetimdeki renk ayarları seçildiyse var() onları
+	   kullanır; seçilmemişse aşağıdaki premium siyah/altın değerler geçerlidir. */
+	--qrms-cs-gold: var(--qrms-cs-today, #D0AD57);
+	--qrms-cs-ink: var(--qrms-cs-text, #E8E6E0);
+	--qrms-cs-muted: #858585;
+	--qrms-cs-line: var(--qrms-cs-divider, #292929);
+	background: var(--qrms-cs-bg, #080909);
+	border: 1px solid var(--qrms-cs-border, #292929);
+	border-radius: 20px;
+	box-sizing: border-box;
+	color: var(--qrms-cs-ink);
+	font-family: var(--qrms-cs-font, inherit);
+	margin: 0;
+	padding: 24px;
+	width: 100%;
+}
+
+.qrms-cs-card *,
+.qrms-cs-card *::before,
+.qrms-cs-card *::after {
+	box-sizing: border-box;
+}
+
+/* İçerik tam genişlikteki kartın ORTASINDA kalır; yalnızca dış sarmalayıcı 100vw. */
+.qrms-cs-inner {
+	box-sizing: border-box;
+	margin-left: auto;
+	margin-right: auto;
+	max-width: 1100px;
+	width: 100%;
+}
+
+/* ---------------------------------------------------------------------------
+   Başlık + durum rozeti (aynı yatay hizada; dar ekranda rozet alta iner)
+   ------------------------------------------------------------------------ */
+
+.qrms-cs-head {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px 12px;
+	justify-content: space-between;
+	margin: 0 0 12px;
+}
+
+.qrms-cs-card .qrms-cs-title {
+	align-items: center;
+	color: var(--qrms-cs-gold);
+	display: inline-flex;
+	font-family: inherit;
+	font-size: 15px;
+	font-style: normal;
+	font-weight: 600;
+	gap: 10px;
+	letter-spacing: 0.8px;
+	line-height: 1.3;
+	margin: 0;
+	padding: 0;
+	text-transform: uppercase;
+}
+
+.qrms-cs-badge {
+	color: var(--qrms-cs-gold);
+	display: inline-flex;
+	flex: 0 0 auto;
+}
+
+.qrms-cs-badge svg {
+	display: block;
+	height: 21px;
+	width: 21px;
+}
+
+.qrms-cs-status {
+	align-items: center;
+	border: 1px solid #3a3a3a;
+	border-radius: 999px;
+	display: inline-flex;
+	flex: 0 0 auto;
+	font-size: 13px;
+	font-weight: 500;
+	gap: 7px;
+	line-height: 1;
+	min-height: 32px;
+	padding: 6px 12px;
+	white-space: nowrap;
+}
+
+.qrms-cs-status-dot {
+	border-radius: 50%;
+	display: inline-block;
+	flex: 0 0 auto;
+	height: 7px;
+	width: 7px;
+}
+
+.qrms-cs-status-clock {
+	display: none;
+	flex: 0 0 auto;
+}
+
+/* Açık */
+.qrms-cs-status.is-open {
+	background: #10271E;
+	border-color: #286B50;
+	color: #55C994;
+}
+.qrms-cs-status.is-open .qrms-cs-status-dot { background: #55C994; }
+
+/* Kapanmak üzere: amber + küçük saat ikonu (nokta yerine) */
+.qrms-cs-status.is-closing {
+	background: #251C0B;
+	border-color: #6B4F1A;
+	color: #E2A84A;
+}
+.qrms-cs-status.is-closing .qrms-cs-status-dot { display: none; }
+.qrms-cs-status.is-closing .qrms-cs-status-clock { display: block; }
+
+/* Kapalı: nötr gri */
+.qrms-cs-status.is-shut {
+	background: #141414;
+	border-color: #333333;
+	color: #A3A3A3;
+}
+.qrms-cs-status.is-shut .qrms-cs-status-dot { background: #6E6E6E; }
+
+/* Kapalıyken bir sonraki açılış */
+.qrms-cs-next {
+	color: var(--qrms-cs-muted);
+	font-size: 13px;
+	line-height: 1.4;
+	margin: 0 0 10px;
+}
+.qrms-cs-next[hidden] { display: none; }
+
+/* ---------------------------------------------------------------------------
+   Gün satırları
+   ------------------------------------------------------------------------ */
+
+.qrms-cs-list {
+	list-style: none;
+	margin: 0;
+	padding: 0;
+}
+
+.qrms-cs-item {
+	align-items: center;
+	border-bottom: 1px solid var(--qrms-cs-line);
+	display: flex;
+	flex-wrap: nowrap;
+	gap: 12px;
+	justify-content: space-between;
+	min-height: 64px;
+	min-width: 0;
+	padding: 0 14px;
+}
+
+.qrms-cs-item:last-child {
+	border-bottom: 0;
+}
+
+.qrms-cs-item-day {
+	align-items: center;
+	color: var(--qrms-cs-day, var(--qrms-cs-ink));
+	display: inline-flex;
+	flex: 0 1 auto;
+	flex-wrap: nowrap;
+	font-size: 15px;
+	font-weight: 500;
+	gap: 10px;
+	min-width: 0;
+}
+
+.qrms-cs-item-hours {
+	color: var(--qrms-cs-hours, var(--qrms-cs-ink));
+	flex: 0 0 auto;
+	font-size: 15px;
+	font-variant-numeric: tabular-nums;
+	font-weight: 400;
+	margin-left: auto;
+	text-align: right;
+	white-space: nowrap;
+}
+
+/* ---------------------------------------------------------------------------
+   Bugün: ince zemin, altın metin, konturlu etiket (sol şerit yok)
+   ------------------------------------------------------------------------ */
+
+.qrms-cs-item.is-today {
+	background: var(--qrms-cs-today-bg, #191712);
+	border-bottom-color: transparent;
+	border-radius: 12px;
+}
+
+/* Bugünün üstündeki ayraç da zemine karışmasın. */
+.qrms-cs-item:has(+ .qrms-cs-item.is-today) {
+	border-bottom-color: transparent;
+}
+
+.qrms-cs-item.is-today .qrms-cs-item-day,
+.qrms-cs-item.is-today .qrms-cs-item-hours {
+	color: var(--qrms-cs-gold);
+}
+
+.qrms-cs-today-tag {
+	background: rgba(208, 173, 87, 0.08);
+	border: 1px solid var(--qrms-cs-gold);
+	border-radius: 20px;
+	color: var(--qrms-cs-gold);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.5px;
+	line-height: 1;
+	padding: 4px 8px;
+	text-transform: uppercase;
+	white-space: nowrap;
+}
+.qrms-cs-today-tag[hidden] { display: none; }
+
+/* ---------------------------------------------------------------------------
+   Kapalı günler
+   ------------------------------------------------------------------------ */
+
+.qrms-cs-item.is-closed .qrms-cs-item-hours {
+	color: var(--qrms-cs-closed, var(--qrms-cs-muted));
+}
+
+/* ---------------------------------------------------------------------------
+   Dar ekran — gün adı ve saat AYNI satırda kalır, taşma olmaz.
+   ------------------------------------------------------------------------ */
+
+@media screen and (max-width: 600px) {
+	.qrms-cs-card {
+		padding: 20px;
+	}
+
+	.qrms-cs--full .qrms-cs-card {
+		padding-left: clamp(16px, 5vw, 20px);
+		padding-right: clamp(16px, 5vw, 20px);
+	}
+
+	.qrms-cs-item {
+		gap: 8px;
+		padding: 0 10px;
+	}
+}
+
+@media screen and (max-width: 360px) {
+	.qrms-cs-card {
+		padding: 18px 16px;
+	}
+
+	.qrms-cs-item-day,
+	.qrms-cs-item-hours {
+		font-size: 14px;
+	}
+
+	.qrms-cs-item {
+		padding: 0 8px;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Tam genişlik (Elementor boxed container / padding / max-width ezmesi)
+
+   Kısa kod çoğu sitede Elementor Shortcode widget'ı ile basılır. Boxed
+   section, Container max-width ve widget padding kenarlarda boşluk bırakır.
+   .qrms-cs--full, ebeveynin genişliğinden bağımsız olarak viewport'a
+   yayılır (klasik 100vw / calc(50% - 50vw) kırılımı).
+
+   Bu CSS eklentinin frontend.css dosyasındadır — Elementor Custom CSS,
+   Görünüm → Özelleştir → Additional CSS veya tema style.css'e kopyalamaya
+   GEREK YOKTUR. Dar sütunda [qr_calisma_saatleri fullwidth="0"] kullanın.
+
+   Yatay kaydırma: 100vw dikey scrollbar genişliğini de sayar. html'de
+   overflow-x: clip bunu keser; kartın kendisi de taşmayı yutmaz.
+   ------------------------------------------------------------------------ */
+
+.qrms-cs--full {
+	left: auto;
+	margin-left: calc(50% - 50vw);
+	margin-right: calc(50% - 50vw);
+	max-width: 100vw;
+	position: relative;
+	right: auto;
+	width: 100vw;
+}
+
+.qrms-cs--full .qrms-cs-card {
+	overflow-x: hidden;
+	padding-left: clamp(16px, 4.5vw, 48px);
+	padding-right: clamp(16px, 4.5vw, 48px);
+}
+
+html:has(.qrms-cs--full) {
+	overflow-x: hidden;
+}
+
+@supports (overflow: clip) {
+	html:has(.qrms-cs--full) {
+		overflow-x: clip;
+	}
+}
+
+/*
+ * Elementor'un widget kutusu, klasik section container'ı ve yeni
+ * Container (e-con) padding / max-width kuralları. Yalnızca bu kısa
+ * kodun immediate sarmalayıcıları; kardeş widget'ların padding'ine
+ * dokunulmaz. :has() ile üst ağaçtaki overflow:hidden kırılımı kesmesin.
+ */
+.elementor-widget:has(.qrms-cs--full) > .elementor-widget-container,
+.elementor-shortcode:has(.qrms-cs--full) {
+	margin-left: 0 !important;
+	margin-right: 0 !important;
+	max-width: none !important;
+	padding-left: 0 !important;
+	padding-right: 0 !important;
+	width: 100% !important;
+}
+
+.elementor-widget:has(.qrms-cs--full),
+.elementor-widget-wrap:has(.qrms-cs--full),
+.elementor-column:has(.qrms-cs--full),
+.elementor-column-wrap:has(.qrms-cs--full),
+.elementor-container:has(.qrms-cs--full),
+.elementor-section:has(.qrms-cs--full),
+.e-con:has(.qrms-cs--full),
+.e-con-inner:has(.qrms-cs--full) {
+	overflow: visible !important;
+}
+
+/* Yönetim canlı önizlemesi: kırılım yok, kart kutuya sığar. */
+.qrms-cs-preview .qrms-cs,
+.qrms-cs-preview .qrms-cs--full,
+.wp-admin .qrms-cs--full {
+	left: auto;
+	margin-left: 0;
+	margin-right: 0;
+	max-width: 100%;
+	width: 100%;
+}

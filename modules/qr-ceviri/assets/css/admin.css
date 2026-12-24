@@ -1,0 +1,373 @@
+/**
+ * QR Çeviri — yönetim ekranı.
+ *
+ * Modülün yönetim tarafında hiç stil dosyası yoktu; ölçüler doğrudan
+ * markup'a satır içi yazılmıştı (`repeat(3,1fr)` ızgaralar, `max-width:800px`
+ * kutular). Satır içi stilin kırılım noktası olamaz, bu yüzden ekran dar
+ * ekranda sıkışıyordu. Kurallar buraya taşındı; markup yalnızca sınıf taşır.
+ *
+ * Kırılım 782px'tir — WordPress admin'in kendi dokunmatik eşiği. Aynı eşiğin
+ * altında çekirdek de form-table satırlarını alt alta indirir.
+ */
+
+.qrc-wrap .qrc-limit {
+	max-width: 800px;
+}
+
+/* ---------------------------------------------------------------------------
+   Onay kutusu ızgaraları (diller, kaynak tipleri, taksonomiler)
+   ------------------------------------------------------------------------ */
+
+/* Sabit sütun sayısı YOK: sığdığı kadar sütun. 30 dile kadar çıkabilen bir
+   listede "3 sütun" kuralı geniş ekranda yeri boşa harcıyor, darda taşırıyordu. */
+.qrc-wrap .qrc-check-grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 8px;
+	max-width: 800px;
+}
+
+.qrc-wrap .qrc-check {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	/* Dokunma hedefi: parmakla açılıp kapanabilmesi için satırın tamamı
+	   tıklanabilir ve en az 48px yüksek. */
+	min-height: 48px;
+	padding: 6px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 6px;
+	background: #fff;
+	line-height: 1.3;
+	cursor: pointer;
+}
+
+.qrc-wrap .qrc-check:hover {
+	border-color: #2271b1;
+}
+
+.qrc-wrap .qrc-check:focus-within {
+	border-color: #2271b1;
+	box-shadow: 0 0 0 1px #2271b1;
+}
+
+/* Çekirdeğin 16px kutusu dokunmatikte küçük kalıyor. */
+.qrc-wrap .qrc-check input[type="checkbox"] {
+	flex: none;
+	width: 20px;
+	height: 20px;
+	margin: 0;
+}
+
+.qrc-wrap .qrc-check code {
+	font-size: 11px;
+}
+
+.qrc-wrap .qrc-flag {
+	font-size: 20px;
+	line-height: 1;
+	flex: none;
+}
+
+.qrc-wrap .qrc-lang-name {
+	font-weight: 500;
+}
+
+.qrc-wrap .qrc-muted {
+	color: #646970;
+}
+
+/* Kaydırmalı listelerde (bulunan metinler, Elementor sayfaları) satırlar
+   kutu değil düz satırdır; yine de 44px dokunma alanı korunur. */
+.qrc-wrap .qrc-check-block {
+	border: 0;
+	border-radius: 0;
+	background: none;
+	min-height: 44px;
+	padding: 4px 0;
+}
+
+.qrc-wrap .qrc-check-block:hover,
+.qrc-wrap .qrc-check-block:focus-within {
+	border-color: transparent;
+	box-shadow: none;
+	background: #f6f7f7;
+}
+
+.qrc-wrap .qrc-scrollbox {
+	max-height: 280px;
+	overflow: auto;
+	-webkit-overflow-scrolling: touch;
+	overscroll-behavior: contain;
+	border: 1px solid #ccd0d4;
+	border-radius: 4px;
+	padding: 6px 10px;
+	background: #fff;
+	max-width: 800px;
+}
+
+/* ---------------------------------------------------------------------------
+   Durum tablosu
+   ------------------------------------------------------------------------ */
+
+.qrc-wrap .qrc-stats,
+.qrc-wrap .qrc-cards,
+.qrc-wrap table.widefat {
+	max-width: 900px;
+	margin-bottom: 8px;
+}
+
+.qrc-wrap .qrc-stats .qrc-stats-num,
+.qrc-wrap .qrc-cards .qrc-stats-num {
+	text-align: center;
+}
+
+.qrc-wrap .qrc-stats .is-empty,
+.qrc-wrap .qrc-cards .is-empty,
+.qrc-wrap table.widefat .is-empty {
+	color: #a00;
+}
+
+.qrc-wrap .is-no-source {
+	color: #646970;
+}
+
+.qrc-wrap .qrc-stats-row-head {
+	text-align: left;
+}
+
+.qrc-wrap .qrc-heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.qrc-wrap .qrc-heading .dashicons {
+	font-size: 22px;
+	width: 22px;
+	height: 22px;
+	line-height: 1;
+}
+
+.qrc-wrap .qrc-attention {
+	margin: 12px 0 20px;
+	padding: 12px 16px;
+	border-left: 4px solid #dba617;
+	background: #fcf9e8;
+}
+
+.qrc-wrap .qrc-attention.is-critical {
+	border-left-color: #d63638;
+	background: #fcf0f1;
+}
+
+.qrc-wrap .qrc-attention-title {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	margin: 0;
+	font-weight: 600;
+}
+
+.qrc-wrap .qrc-attention-list {
+	margin: 8px 0 0;
+	padding-left: 22px;
+}
+
+.qrc-wrap .qrc-steps {
+	margin: 0 0 20px;
+}
+
+.qrc-wrap .qrc-steps-meta {
+	margin: 0 0 8px;
+	color: #50575e;
+}
+
+.qrc-wrap .qrc-steps-list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.qrc-wrap .qrc-steps-link {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 36px;
+	padding: 4px 10px;
+	border: 1px solid #dcdcde;
+	border-radius: 999px;
+	background: #fff;
+	text-decoration: none;
+	color: #1d2327;
+}
+
+.qrc-wrap .qrc-steps-list .is-current .qrc-steps-link {
+	border-color: #2271b1;
+	background: #f0f6fc;
+	font-weight: 600;
+}
+
+.qrc-wrap .qrc-steps-num {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border-radius: 50%;
+	background: #dcdcde;
+	font-size: 12px;
+}
+
+.qrc-wrap .qrc-steps-list .is-current .qrc-steps-num {
+	background: #2271b1;
+	color: #fff;
+}
+
+.qrc-wrap .qrc-stale {
+	display: inline-block;
+	margin-left: 6px;
+	padding: 1px 6px;
+	border-radius: 3px;
+	background: #fcf0f1;
+	color: #b32d2e;
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.qrc-wrap .qrc-yetim-form {
+	margin: 8px 0 16px;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 10px;
+}
+
+/* Dar ekran: tablo kart yığınına döner.
+
+   Sütun sayısı aktif hedef dile bağlıdır ve 30'a kadar çıkabilir; yatay
+   kaydırma o genişlikte okunmaz kalırdı. Her satır kendi kartı olur, her
+   hücre "Dil: adet" biçiminde kendi satırına iner — başlık hücrenin
+   data-label'ından gelir, bu yüzden thead gizlenebilir. */
+@media screen and (max-width: 782px) {
+
+	.qrc-wrap .qrc-stats,
+	.qrc-wrap .qrc-cards,
+	.qrc-wrap table.widefat,
+	.qrc-wrap .qrc-stats tbody,
+	.qrc-wrap .qrc-cards tbody,
+	.qrc-wrap table.widefat tbody,
+	.qrc-wrap .qrc-stats tr,
+	.qrc-wrap .qrc-cards tr,
+	.qrc-wrap table.widefat tr,
+	.qrc-wrap .qrc-stats td,
+	.qrc-wrap .qrc-cards td,
+	.qrc-wrap table.widefat td,
+	.qrc-wrap .qrc-stats th,
+	.qrc-wrap .qrc-cards th,
+	.qrc-wrap table.widefat th {
+		display: block;
+		width: auto;
+	}
+
+	.qrc-wrap .qrc-stats thead,
+	.qrc-wrap .qrc-cards thead,
+	.qrc-wrap table.widefat thead {
+		/* Ekran okuyucudan da gizlenir: aynı bilgi data-label ile her
+		   hücrenin yanında tekrar basılıyor, iki kez okunmamalı. */
+		display: none;
+	}
+
+	.qrc-wrap .qrc-stats tr,
+	.qrc-wrap .qrc-cards tr,
+	.qrc-wrap table.widefat tr {
+		margin-bottom: 12px;
+		border: 1px solid #dcdcde;
+		border-radius: 6px;
+		background: #fff;
+		overflow: hidden;
+	}
+
+	/* striped sınıfının satır bazlı zebrası kart görünümünde anlamsız. */
+	.qrc-wrap .qrc-stats.striped > tbody > :nth-child(odd),
+	.qrc-wrap .qrc-cards.striped > tbody > :nth-child(odd),
+	.qrc-wrap table.widefat.striped > tbody > :nth-child(odd) {
+		background: #fff;
+	}
+
+	.qrc-wrap .qrc-stats-row-head {
+		padding: 10px 12px;
+		border-bottom: 1px solid #dcdcde;
+		background: #f6f7f7;
+		font-size: 14px;
+		font-weight: 600;
+	}
+
+	.qrc-wrap .qrc-stats .qrc-stats-num,
+	.qrc-wrap .qrc-cards .qrc-stats-num,
+	.qrc-wrap table.widefat td[data-label] {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 12px;
+		min-height: 40px;
+		padding: 6px 12px;
+		text-align: right;
+		border-bottom: 1px solid #f0f0f1;
+	}
+
+	.qrc-wrap .qrc-stats tr td:last-child,
+	.qrc-wrap .qrc-cards tr td:last-child,
+	.qrc-wrap table.widefat tr td:last-child {
+		border-bottom: 0;
+	}
+
+	.qrc-wrap .qrc-stats .qrc-stats-num::before,
+	.qrc-wrap .qrc-cards .qrc-stats-num::before,
+	.qrc-wrap table.widefat td[data-label]::before {
+		content: attr(data-label);
+		font-weight: 600;
+		color: #50575e;
+		text-align: left;
+	}
+
+	/* ---- Dar ekranda ızgaralar tek sütun ---- */
+
+	.qrc-wrap .qrc-check-grid {
+		grid-template-columns: 1fr;
+	}
+
+	.qrc-wrap .qrc-limit,
+	.qrc-wrap .qrc-scrollbox,
+	.qrc-wrap .qrc-stats,
+	.qrc-wrap .qrc-cards,
+	.qrc-wrap table.widefat {
+		max-width: 100%;
+	}
+
+	.qrc-wrap .qrc-scrollbox {
+		max-height: 220px;
+	}
+
+	/* Açılır başlıklar da parmakla açılabilmeli. */
+	.qrc-wrap summary {
+		min-height: 44px;
+		display: flex;
+		align-items: center;
+	}
+
+	.qrc-wrap .button,
+	.qrc-wrap input[type="submit"] {
+		min-height: 44px;
+	}
+
+	.qrc-wrap textarea,
+	.qrc-wrap input[type="text"],
+	.qrc-wrap input[type="file"],
+	.qrc-wrap select {
+		max-width: 100%;
+	}
+}

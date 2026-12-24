@@ -1,0 +1,175 @@
+/**
+ * QR Menu Official — garson / hesap çağrı butonları.
+ */
+
+.qmo-cagri-bar {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	align-items: center;
+	font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+.qmo-cagri-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 8px;
+	min-height: 44px;
+	padding: 10px 18px;
+	border: 0;
+	border-radius: 999px;
+	cursor: pointer;
+	font-weight: 600;
+	font-size: 15px;
+	color: #fff;
+	box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+	transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.qmo-cagri-btn:disabled,
+.qmo-cagri-btn.is-disabled {
+	opacity: 0.65;
+	cursor: wait;
+}
+
+.qmo-cagri-btn.is-success {
+	background: #111;
+	color: #c9a84c;
+	box-shadow: inset 0 0 0 1px rgba(201, 168, 76, 0.55);
+	cursor: default;
+	opacity: 1;
+}
+
+.qmo-cagri-btn--garson {
+	background: #0f3d2e;
+}
+
+.qmo-cagri-btn--hesap {
+	background: #8a2be2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qmo-cagri-btn {
+		transition: none;
+	}
+}
+
+/* Durum yazısı artık toast ile gösterilir; ekran okuyucu için DOM'da kalır. */
+.qmo-cagri-durum {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	margin: -1px;
+	padding: 0;
+	overflow: hidden;
+	clip: rect(0, 0, 0, 0);
+	white-space: nowrap;
+	border: 0;
+}
+
+/* Başarı: ikon yerine çizilen tik + hafif "pop". */
+.qmo-cagri-btn.is-success,
+.hfb-footer__call-btn.is-success {
+	animation: qmo-cagri-pop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.qmo-cagri-btn.is-success .qmo-cagri-ikon,
+.hfb-footer__call-btn.is-success .hfb-icon--call {
+	display: none;
+}
+
+/* Yükleniyor: ikon yerine dönen halka. */
+.qmo-cagri-btn.is-loading .qmo-cagri-ikon,
+.hfb-footer__call-btn.is-loading .hfb-icon--call {
+	display: none;
+}
+
+.qmo-cagri-spin {
+	flex-shrink: 0;
+	width: 1.15em;
+	height: 1.15em;
+	animation: qmo-cagri-don 0.7s linear infinite;
+}
+
+/* Bekleme süresi çubuğu: başarı durumunda butonun altında boşalır. */
+.qmo-cagri-btn.is-success,
+.hfb-footer__call-btn.is-success {
+	position: relative;
+	overflow: hidden;
+}
+
+.qmo-cagri-btn.is-success::after,
+.hfb-footer__call-btn.is-success::after {
+	content: "";
+	position: absolute;
+	left: 14px;
+	right: 14px;
+	bottom: 0;
+	height: 2px;
+	border-radius: 2px;
+	background: currentColor;
+	opacity: 0.55;
+	transform-origin: left center;
+	animation: qmo-cagri-bekle var(--qmo-cd, 60s) linear forwards;
+}
+
+@keyframes qmo-cagri-don {
+	to { transform: rotate(360deg); }
+}
+
+@keyframes qmo-cagri-bekle {
+	from { transform: scaleX(1); }
+	to { transform: scaleX(0); }
+}
+
+.qmo-cagri-check {
+	flex-shrink: 0;
+	width: 1.2em;
+	height: 1.2em;
+}
+
+.qmo-cagri-check path {
+	stroke-dasharray: 24;
+	stroke-dashoffset: 24;
+	animation: qmo-cagri-tik 0.4s 0.12s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}
+
+@keyframes qmo-cagri-pop {
+	0% { transform: scale(0.96); }
+	60% { transform: scale(1.03); }
+	100% { transform: scale(1); }
+}
+
+@keyframes qmo-cagri-tik {
+	to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.qmo-cagri-btn.is-success,
+	.hfb-footer__call-btn.is-success {
+		animation: none;
+	}
+
+	.qmo-cagri-check path {
+		animation: none;
+		stroke-dashoffset: 0;
+	}
+
+	.qmo-cagri-spin {
+		animation-duration: 1.6s;
+	}
+}
+
+/* "✓ Çağrıldı · bekleniyor" gibi uzun durum yazıları dar (320px) alt çubukta
+   buton kutusundan taşmasın: tam metin aria-label'da kalır, görünen yazı
+   tek satırda kısaltılır. */
+.qmo-cagri-btn.is-success .qmo-cagri-etiket,
+.qmo-cagri-btn.is-hatirlat .qmo-cagri-etiket,
+.hfb-footer__call-btn.is-success .qmo-cagri-etiket,
+.hfb-footer__call-btn.is-hatirlat .qmo-cagri-etiket {
+	min-width: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}

@@ -1,0 +1,358 @@
+/* =====================================================================
+   QMO ÖNE ÇIKAN SLIDER — FRONTEND STİLLERİ
+   Dark gold tema · container query (cqi) · .qmo-slider- prefix
+===================================================================== */
+
+.qmo-slider-root {
+    --qmo-ink:        #0a0a0c;
+    --qmo-gold:       #c9a84c;
+    --qmo-gold-soft:  #e8c766;
+    --qmo-card:       #111114;
+    --qmo-border:     #2a2a30;
+    --qmo-text:       #f5f0e8;
+    --qmo-muted:      #8f8a82;
+    --qmo-font-display: 'Playfair Display', Georgia, serif;
+    --qmo-font-body:    'Manrope', system-ui, sans-serif;
+
+    /* Kart geometrisi tek yerden: ızgara peek hesabı da (aşağıda) bu iki
+       değişkenden türetilir, kart yarıçapı da. */
+    --qmo-card-gap:    3.2cqi;
+    --qmo-card-radius: 19px;
+
+    box-sizing: border-box;
+    container-type: inline-size;
+    container-name: qmo-slider;
+    background: var(--qmo-ink);
+    border: 1px solid var(--qmo-border);
+    border-radius: 1.2cqi;
+    color: var(--qmo-text);
+    font-family: var(--qmo-font-body);
+    overflow: visible;
+    padding: 2.4cqi;
+    position: relative;
+    width: 100%;
+}
+
+.qmo-slider-viewport {
+    overflow: hidden;
+    position: relative;
+    width: 100%;
+}
+
+.qmo-slider-track {
+    display: flex;
+    transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    width: 100%;
+}
+
+.qmo-slider-slide {
+    flex: 0 0 100%;
+    min-width: 100%;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.45s ease;
+}
+
+.qmo-slider-slide.is-active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.qmo-slider-title {
+    color: var(--qmo-slider-title-color, var(--qmo-gold-soft));
+    font-family: var(--qmo-slider-title-font, var(--qmo-font-display));
+    font-size: var(--qmo-slider-title-size, 28px);
+    font-weight: var(--qmo-slider-title-weight, 600);
+    letter-spacing: 0.02em;
+    line-height: 1.25;
+    margin: 0 0 1.6cqi;
+    text-align: var(--qmo-slider-title-align, center);
+}
+
+.qmo-slider-root.is-title-hidden .qmo-slider-title {
+    display: none;
+}
+
+.qmo-slider-grid {
+    display: grid;
+    gap: var(--qmo-card-gap);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    /* Gölge kartın kutusunun dışına taşar; alt/üst kırpılmasın diye ızgaraya
+       gölge payı bırakılır (overflow-x: auto y ekseninde de kırpar). */
+    padding-bottom: 1.2cqi;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+}
+
+/* Dar container: tek satırda 1.3 kart. Sonraki kartın kenarı görünür kalır,
+   şeridin kaydırılabilir olduğu ilk bakışta anlaşılır.
+   Kart genişliği: (görünür alan - bir gap) / 1.3 */
+@container qmo-slider (max-width: 720px) {
+    .qmo-slider-title {
+        font-size: var(--qmo-slider-title-size-mobile, 18px);
+    }
+
+    .qmo-slider-grid {
+        grid-auto-columns: calc((100cqi - var(--qmo-card-gap)) / 1.3);
+        grid-auto-flow: column;
+        grid-template-columns: none;
+        scrollbar-width: none;
+    }
+
+    .qmo-slider-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .qmo-slider-product {
+        scroll-snap-align: start;
+    }
+}
+
+/* Kart TEK yuvarlatılmış blok: görsel tüm yüzeyi kaplar, bilgi bandı
+   görselin üzerine gradient overlay olarak biner (bkz. -body). */
+.qmo-slider-product {
+    aspect-ratio: 4 / 5;
+    background: var(--qmo-card);
+    border: 1px solid var(--qmo-border);
+    border-radius: var(--qmo-card-radius);
+    box-shadow: 0 0.9cqi 2.2cqi rgba(0, 0, 0, 0.35);
+    /* Kartın kendisi de container: iç tipografi ve boşluklar kart
+       genişliğine göre ölçeklenir (4 sütunlu masaüstünde de, 1.3 kartlık
+       şeritte de aynı oranlar). */
+    container-type: inline-size;
+    container-name: qmo-card;
+    cursor: pointer;
+    display: block;
+    min-width: 0;
+    overflow: hidden;
+    position: relative;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+.qmo-slider-product:hover {
+    border-color: color-mix(in srgb, var(--qmo-gold) 45%, var(--qmo-border));
+    box-shadow: 0 1.4cqi 3cqi rgba(0, 0, 0, 0.45);
+    transform: translateY(-2px);
+}
+
+.qmo-slider-product:focus-visible {
+    outline: 2px solid var(--qmo-gold);
+    outline-offset: 2px;
+}
+
+.qmo-slider-product-img-wrap {
+    background: #0d0d10;
+    inset: 0;
+    overflow: hidden;
+    position: absolute;
+}
+
+.qmo-slider-product-img {
+    display: block;
+    height: 100%;
+    object-fit: cover;
+    width: 100%;
+}
+
+/* Bilgi bandı: sert kesik yok — şeffaftan #0a0a0c'ye giden gradient,
+   görselin alt kısmına biner. */
+.qmo-slider-product-body {
+    background: linear-gradient(
+        to top,
+        var(--qmo-ink) 0%,
+        rgba(10, 10, 12, 0.94) 38%,
+        rgba(10, 10, 12, 0.72) 68%,
+        rgba(10, 10, 12, 0) 100%
+    );
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1.6cqi;
+    left: 0;
+    padding: 14cqi 6cqi 6cqi;
+    position: absolute;
+    right: 0;
+    z-index: 1;
+}
+
+.qmo-slider-product-title {
+    color: var(--qmo-text);
+    font-family: var(--qmo-font-display);
+    font-size: clamp(0.85rem, 8.4cqi, 1.05rem);
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.qmo-slider-product-desc {
+    color: var(--qmo-muted);
+    display: -webkit-box;
+    font-size: clamp(0.72rem, 6.4cqi, 0.82rem);
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    line-height: 1.4;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Fiyat: eski + yeni tek satırda, bant içinde kompakt. */
+.qmo-slider-product-price {
+    align-items: baseline;
+    display: flex;
+    flex-wrap: nowrap;
+    font-size: clamp(0.82rem, 7.6cqi, 0.98rem);
+    font-weight: 700;
+    gap: 1.6cqi;
+    line-height: 1.2;
+    margin: 0;
+    min-width: 0;
+    white-space: nowrap;
+}
+
+.qmo-slider-product-price .qmo-kombin-old-price,
+.qmo-slider-product-price .rma-price-old {
+    color: var(--qmo-muted);
+    font-size: 0.8em;
+    font-weight: 500;
+    margin-right: 0;
+    text-decoration: line-through;
+}
+
+.qmo-slider-product-price .qmo-kombin-new-price,
+.qmo-slider-product-price .rma-price-new {
+    color: var(--qmo-gold);
+}
+
+.qmo-slider-nav {
+    inset: 0;
+    pointer-events: none;
+    position: absolute;
+    z-index: 3;
+}
+
+.qmo-slider-root.is-nav-hidden .qmo-slider-nav {
+    display: none;
+}
+
+.qmo-slider-nav-btn {
+    align-items: center;
+    appearance: none;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    background: rgba(10, 10, 12, 0.55);
+    border: 1px solid rgba(201, 168, 76, 0.45);
+    border-radius: 999px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.38);
+    color: var(--qmo-gold-soft);
+    cursor: pointer;
+    display: inline-flex;
+    font-size: 1.45rem;
+    height: 44px;
+    justify-content: center;
+    line-height: 1;
+    padding: 0;
+    pointer-events: auto;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    width: 44px;
+}
+
+.qmo-slider-nav-prev {
+    left: 10px;
+}
+
+.qmo-slider-nav-next {
+    right: 10px;
+}
+
+.qmo-slider-nav-btn:hover,
+.qmo-slider-nav-btn:focus-visible {
+    background: rgba(10, 10, 12, 0.88);
+    border-color: var(--qmo-gold);
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5);
+    color: var(--qmo-gold-soft);
+    outline: none;
+    transform: translateY(-50%) scale(1.06);
+}
+
+.qmo-slider-nav-btn:focus-visible {
+    box-shadow: 0 0 0 2px var(--qmo-ink), 0 0 0 4px var(--qmo-gold), 0 10px 28px rgba(0, 0, 0, 0.5);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .qmo-slider-track,
+    .qmo-slider-slide {
+        transition: none;
+    }
+
+    .qmo-slider-product:hover {
+        transform: none;
+    }
+
+    .qmo-slider-nav-btn:hover,
+    .qmo-slider-nav-btn:focus-visible {
+        transform: translateY(-50%);
+    }
+}
+
+/* Kombin fiyat stilleri — menü kartlarında da kullanılır */
+.qmo-kombin-old-price {
+    color: var(--rma-desc, #888888);
+    font-size: 0.88em;
+    font-weight: 500;
+    text-decoration: line-through;
+}
+
+.qmo-kombin-new-price {
+    color: #c9a84c;
+    font-weight: 700;
+}
+
+.rma-card-price-group .qmo-kombin-old-price + .qmo-kombin-new-price {
+    color: #c9a84c;
+}
+
+/* Fiyat kampanyası — üstü çizili eski fiyat + kampanyalı fiyat.
+   Kombin fiyat gösterimiyle aynı görsel dil. */
+.rma-price-old {
+    color: var(--rma-desc, #888888);
+    font-size: 0.88em;
+    font-weight: 500;
+    text-decoration: line-through;
+}
+
+.rma-price-new {
+    color: #c9a84c;
+    font-weight: 700;
+}
+
+.qmo-slider-product.is-tukendi {
+    opacity: .72;
+}
+.qmo-slider-product.is-tukendi .qmo-slider-product-img {
+    filter: grayscale(.45);
+}
+/* Rozet üstte: kartın altı artık bilgi bandına ait. */
+.qmo-slider-product .rma-tukendi-rozet {
+    background: #8b1e1e;
+    border-radius: 999px;
+    color: #fff;
+    font-size: clamp(0.62rem, 5.6cqi, 0.78rem);
+    font-weight: 800;
+    left: 5cqi;
+    letter-spacing: .08em;
+    line-height: 1.2;
+    padding: 0.4em 0.75em;
+    position: absolute;
+    text-transform: uppercase;
+    top: 5cqi;
+    z-index: 2;
+}

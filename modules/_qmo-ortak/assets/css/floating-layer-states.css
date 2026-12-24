@@ -1,0 +1,93 @@
+/**
+ * Sabit/floating ön yüz katmanları — tam ekran panel açıkken geçici gizleme.
+ *
+ * Durum mevcut JS sınıflarından okunur (.hfb-mobile-panel.is-open,
+ * .rma-panel-sheet.open, .rma-modal-overlay.open, .qrms-detail-overlay.open,
+ * .qmo-dr.qmo-on). DOM kaldırma veya JS state çoğaltması yok.
+ *
+ * Kök neden: chatbot FAB z-index 2147482800, sepet çekmecesi 2147482702,
+ * ürün modalı 999990. Üst katman gizlenmezse dar ekranda kapatma / sepete
+ * ekle / adet kontrollerinin üstüne biner.
+ */
+
+body:has(.hfb-mobile-panel.is-open) .gemini-teaser,
+body:has(.hfb-mobile-panel.is-open) .gemini-chat-toggle-btn,
+body:has(.hfb-mobile-panel.is-open) .gemini-chat-overlay.gemini-acik,
+body:has(.hfb-mobile-panel.is-open) .qmo-bar,
+body:has(.hfb-mobile-panel.is-open) .qmo-ov,
+body:has(.hfb-mobile-panel.is-open) .qmo-dr,
+body:has(.hfb-mobile-panel.is-open) .qmo-toast,
+body:has(.hfb-mobile-panel.is-open) .hfb-footer__call-wrap:has(.qmo-cagri-bar),
+body:has(.hfb-mobile-panel.is-open) .hfb-footer__call-wrap:has(.hfb-footer__call--warn),
+body:has(.hfb-mobile-panel.is-open) .qmo-cagri-bar,
+body:has(.hfb-mobile-panel.is-open) #qmo-sepet-root .qmo-dr .qmo-send {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+body:has(.rma-panel-sheet.open) .gemini-teaser,
+body:has(.rma-panel-sheet.open) .gemini-chat-toggle-btn,
+body:has(.rma-panel-sheet.open) .gemini-chat-overlay.gemini-acik,
+body:has(.rma-panel-sheet.open) .qmo-bar,
+body:has(.rma-panel-sheet.open) .qmo-ov,
+body:has(.rma-panel-sheet.open) .qmo-dr,
+body:has(.rma-panel-sheet.open) .qmo-toast,
+body:has(.rma-panel-sheet.open) .hfb-footer__call-wrap:has(.qmo-cagri-bar),
+body:has(.rma-panel-sheet.open) .hfb-footer__call-wrap:has(.hfb-footer__call--warn),
+body:has(.rma-panel-sheet.open) .qmo-cagri-bar,
+body:has(.rma-panel-sheet.open) #qmo-sepet-root .qmo-dr .qmo-send {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+/* Ürün modalı (999990) chatbot FAB (2147482800) ve sepet hapı (2147482700)
+   altında kalır — ikisi de gizlenir; hap modalın not alanını ve miktar satırını
+   kapatmasın. Modal kapanınca geri gelir. Toplam, modaldan "Sepete Ekle" sonrası
+   çekmeceden/hapta okunur. */
+body:has(.rma-modal-overlay.open) .gemini-teaser,
+body:has(.rma-modal-overlay.open) .gemini-chat-toggle-btn,
+body:has(.rma-modal-overlay.open) .gemini-chat-overlay.gemini-acik,
+body:has(.rma-modal-overlay.open) .qmo-bar,
+body:has(.rma-modal-overlay.open) .qmo-toast,
+body:has(.rma-modal-overlay.open) .hfb-footer__call-wrap:has(.qmo-cagri-bar),
+body:has(.rma-modal-overlay.open) .hfb-footer__call-wrap:has(.hfb-footer__call--warn),
+body:has(.rma-modal-overlay.open) .qmo-cagri-bar {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+body:has(.qrms-detail-overlay.open) .gemini-teaser,
+body:has(.qrms-detail-overlay.open) .gemini-chat-toggle-btn,
+body:has(.qrms-detail-overlay.open) .gemini-chat-overlay.gemini-acik,
+body:has(.qrms-detail-overlay.open) .qmo-bar,
+body:has(.qrms-detail-overlay.open) .qmo-toast,
+body:has(.qrms-detail-overlay.open) .hfb-footer__call-wrap:has(.qmo-cagri-bar),
+body:has(.qrms-detail-overlay.open) .hfb-footer__call-wrap:has(.hfb-footer__call--warn),
+body:has(.qrms-detail-overlay.open) .qmo-cagri-bar {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+/* Sepet çekmecesi chatbot'un altındadır; çekmece açıkken FAB'ı gizle.
+   Çekmece / overlay / call bar kendi yerinde kalır. */
+body:has(.qmo-dr.qmo-on) .gemini-teaser,
+body:has(.qmo-dr.qmo-on) .gemini-chat-toggle-btn,
+body:has(.qmo-dr.qmo-on) .gemini-chat-overlay.gemini-acik {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+/* Ödül / Google yorum penceresi (yorum-feedback, z-index 999999) açıkken
+   chatbot düğmesi ve sepet çubuğu pencerenin köşesine biniyordu. */
+body:has(#qrmRewardPopup:not([hidden])) .gemini-teaser,
+body:has(#qrmRewardPopup:not([hidden])) .gemini-chat-toggle-btn,
+body:has(#qrmRewardPopup:not([hidden])) .qmo-bar {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
+
+/* Dil listesi (999999) açıkken hap listenin köşesine binmesin. */
+body:has(.qrmenu-options-panel.open) .qmo-bar {
+	visibility: hidden !important;
+	pointer-events: none !important;
+}
