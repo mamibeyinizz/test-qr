@@ -156,3 +156,59 @@ qrms_test(
 		qrms_assert_contains( '505, 900', $d['uyarilar'][0], 'ikisi de raporda' );
 	}
 );
+
+qrms_test(
+	'iletişim bilgisi: pakete girer, içe aktarılırken ayar ekranının temizleme kurallarından geçer',
+	function () {
+		qrms_tasima_hazirla();
+		$ad = 'qrms_iletisim_options';
+		qrms_assert_true( QRMS_Tasima::secenek_izinli( $ad ), 'pakete girer' );
+
+		$d = qrms_tasima_calistir(
+			array(),
+			array(
+				$ad => array(
+					'phone'     => '+90 212 555 00 00',
+					'address'   => '<b>Moda Cad. No:1</b>',
+					'lat'       => '41,0082',
+					'lng'       => '999',
+					'map_url'   => 'javascript:alert(1)',
+					'intro'     => array( 'dizi' ),
+					'map_embed' => 0,
+					'yabanci'   => 'x',
+				),
+			)
+		);
+		$o = get_option( $ad );
+		qrms_assert_same( '+90 212 555 00 00', $o['phone'], 'telefon gelir' );
+		qrms_assert_same( 'Moda Cad. No:1', $o['address'], 'HTML temizlenir' );
+		qrms_assert_same( array( '41.0082', '' ), array( $o['lat'], $o['lng'] ), 'koordinat kuralları' );
+		qrms_assert_same( '', $o['map_url'], 'tehlikeli bağlantı reddedilir' );
+		qrms_assert_same( '', $o['intro'], 'metin yerine dizi hata vermez' );
+		qrms_assert_same( 0, $o['map_embed'], 'kapalı harita kapalı kalır' );
+		qrms_assert_false( isset( $o['yabanci'] ), 'tanınmayan alan yazılmaz' );
+		qrms_assert_same( 1, $d['sayac']['secenek'], 'sayaç' );
+
+		qrms_tasima_calistir( array(), array( $ad => array( 'phone' => '1' ) ) );
+		qrms_assert_same( 1, get_option( $ad )['map_embed'], 'kayıtta olmayan harita ayarı varsayılanla gelir (açık)' );
+	}
+);
+
+qrms_test(
+	'iletişim bilgisi: alanı içermeyen ya da bozuk paket mevcut değeri silmez',
+	function () {
+		qrms_tasima_hazirla();
+		$ad     = 'qrms_iletisim_options';
+		$mevcut = array( 'phone' => '0212 111 11 11', 'map_embed' => 0 );
+		update_option( $ad, $mevcut );
+
+		qrms_tasima_calistir( array(), array( 'blogname' => 'Yeni ad' ) );
+		qrms_assert_same( $mevcut, get_option( $ad ), 'eski paket' );
+		foreach ( array( 'metin', null, false ) as $bozuk ) {
+			$d = qrms_tasima_calistir( array(), array( $ad => $bozuk ) );
+			qrms_assert_same( $mevcut, get_option( $ad ), 'bozuk değer' );
+		}
+		qrms_assert_same( 0, $d['sayac']['secenek'], 'yazılmayan ayar sayılmaz' );
+		unset( $GLOBALS['qrms_test']['options'][ $ad ], $GLOBALS['qrms_test']['options']['blogname'] );
+	}
+);

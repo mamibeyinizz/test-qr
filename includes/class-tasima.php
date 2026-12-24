@@ -123,7 +123,7 @@ class QRMS_Tasima {
 	public static function secenek_izinli( $ad ) {
 		$ad = (string) $ad;
 
-		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_ana_sayfa$|qrms_marka_kimligi$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
+		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_ana_sayfa$|qrms_iletisim_options$|qrms_marka_kimligi$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
 		if ( ! preg_match( $izin, $ad ) ) {
 			return false;
 		}
@@ -1560,6 +1560,31 @@ class QRMS_Tasima {
 	}
 
 	/**
+	 * Paketteki iletişim bilgisini ayar ekranının temizleme kurallarından geçirir.
+	 *
+	 * @param mixed $deger Paketteki değer.
+	 * @return array<string,mixed>|null Bozuk değerde null.
+	 */
+	private static function iletisim_temizle( $deger ) {
+		if ( ! is_array( $deger ) ) {
+			return null;
+		}
+		if ( ! class_exists( 'QRMS_Iletisim_Sayfasi' ) ) {
+			// Header & Footer modülü kapalı olabilir; dosya yalnız sınıfı tanımlar, kanca bağlamaz.
+			require_once QRMS_PLUGIN_DIR . 'modules/header-footer-builder/includes/class-iletisim-sayfasi.php';
+		}
+
+		// Kayıtta olmayan alan kaynak sitede varsayılanla görünür; burada da öyle olsun.
+		$varsayilan = QRMS_Iletisim_Sayfasi::defaults();
+		$girdi      = array();
+		foreach ( array_merge( $varsayilan, array_intersect_key( $deger, $varsayilan ) ) as $k => $v ) {
+			$girdi[ 'qrms_il_' . $k ] = is_scalar( $v ) ? $v : '';
+		}
+
+		return QRMS_Iletisim_Sayfasi::sanitize( $girdi, $varsayilan );
+	}
+
+	/**
 	 * Öne çıkan slaytın ürünlerini bu sitedeki kimlikleriyle yazar; eşleşmeyeni çıkarıp raporlar.
 	 *
 	 * @param int   $slayt Bu sitedeki slayt kimliği.
@@ -1673,6 +1698,12 @@ class QRMS_Tasima {
 			$deger = self::gizli_ayikla( $deger );
 			$deger = self::kimlik_cevir( $deger, $harita );
 			$deger = self::dizgileri_dolas( $deger, $cevir );
+			if ( 'qrms_iletisim_options' === $ad ) {
+				$deger = self::iletisim_temizle( $deger );
+				if ( null === $deger ) {
+					continue; // Bozuk değer mevcut iletişim bilgisini silmesin.
+				}
+			}
 			if ( QRMS_Ana_Sayfa::OPTION === $ad ) {
 				$deger = QRMS_Ana_Sayfa::iceri_al( $deger, $onceki_on, $onceki_ana );
 			}

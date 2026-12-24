@@ -1688,6 +1688,8 @@ ayarlar yanlış kayda bağlı kalırdı; bu araç kimlikleri yeni siteye göre 
 - **Gruplar:** ayarlar · menü (ürün, kategori, alerjen) · galeri · sayfalar (+ gezinme
   menüleri, ön sayfa) · **QR masalar** (yalnız ad + slug; slug QR adresinde kullanılır,
   slug'a göre ekler/günceller, silmez) · diller ve çeviriler · bannerlar. Her biri ayrı seçilir.
+- **İletişim bilgileri** (`qrms_iletisim_options`) ayarlar grubundadır; içe aktarırken ayar ekranının temizleme
+  kurallarından geçer. Pakette yoksa sitedeki bilgi değişmez.
 - **Kimlik eşleme:** `_thumbnail_id`, `_qmo_banner_gorsel_id`, `_qrmgm_attachment_id`; ayarlarda
   `logo`, `bg_image`, `bg_image_wide`, `arkaplan_gorsel`, `gorsel_id` (görsel), `sayfa_id` (sayfa), `menu_id` (gezinme menüsü),
   `manual_ids` (ürün listesi); `page_on_front`; menü öğelerinin üst ve nesne
