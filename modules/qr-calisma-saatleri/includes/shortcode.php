@@ -206,8 +206,7 @@ function qrms_cs_istemci_betigi() {
 	}
 	$basildi = true;
 
-	return <<<'JS'
-<script>
+	$js = <<<'JS'
 (function(){
 	function dk(s){var p=String(s||'00:00').split(':');return (+p[0])*60+(+p[1]||0);}
 	function kapsar(d,n){if(!d||d.closed)return false;var o=dk(d.open),c=dk(d.close);if(o===c)return true;return c>o?(n>=o&&n<c):(n>=o);}
@@ -236,6 +235,7 @@ function qrms_cs_istemci_betigi() {
 		});
 	});
 })();
-</script>
 JS;
+
+	return qrms_betik_bas( $js, 'qrms-cs-durum' );
 }

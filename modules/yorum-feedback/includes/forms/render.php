@@ -322,7 +322,6 @@ function qrm_cf_render_form_script($form, $s) {
     // bile JS bloğundan çıkamaz.
     $json_flags = JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT;
     ?>
-    <script>
     (function(){
         <?php echo qrm_pro_steps_wizard_js(); ?>
         var form = document.getElementById(<?php echo wp_json_encode($prefix . '-form', $json_flags); ?>);
@@ -424,7 +423,6 @@ function qrm_cf_render_form_script($form, $s) {
                 });
         });
     })();
-    </script>
     <?php
-    return ob_get_clean();
+    return qrms_betik_bas(ob_get_clean(), $prefix . '-betik');
 }
