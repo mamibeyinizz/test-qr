@@ -2918,7 +2918,7 @@ function wp_count_terms( $args = array() ) {
  * @return int
  */
 function did_action( $tag ) {
-	return 0;
+	return isset( $GLOBALS['qrms_test']['did_action'][ $tag ] ) ? (int) $GLOBALS['qrms_test']['did_action'][ $tag ] : 0;
 }
 
 /**
@@ -3204,3 +3204,117 @@ require_once QRMS_PLUGIN_DIR . 'includes/class-query-monitor.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-qrms-hata-sayfalari.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-hizli-ayarlar.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-qrms-guncelleme.php';
+
+/**
+ * Sayfa mı? Testte $GLOBALS['qrms_test']['is_page'] belirler.
+ *
+ * @return bool
+ */
+function is_page() {
+	return ! empty( $GLOBALS['qrms_test']['is_page'] );
+}
+
+/**
+ * Gömme (oEmbed) isteği mi?
+ *
+ * @return bool
+ */
+function is_embed() {
+	return ! empty( $GLOBALS['qrms_test']['is_embed'] );
+}
+
+/**
+ * Sorgulanan nesnenin kimliği.
+ *
+ * @return int
+ */
+function get_queried_object_id() {
+	return isset( $GLOBALS['qrms_test']['queried_id'] ) ? (int) $GLOBALS['qrms_test']['queried_id'] : 0;
+}
+
+/**
+ * Sayfa şablonu ("default" boş döner).
+ *
+ * @param int $id Sayfa kimliği.
+ * @return string
+ */
+function get_page_template_slug( $id = 0 ) {
+	return (string) get_post_meta( $id, '_wp_page_template', true );
+}
+
+/**
+ * Yazı önbelleği temizliği (no-op).
+ *
+ * @param int $id Yazı kimliği.
+ * @return void
+ */
+function clean_post_cache( $id ) {}
+
+/**
+ * Üst tema adresi.
+ *
+ * @return string
+ */
+function get_template_directory_uri() {
+	return 'https://example.test/wp-content/themes/ust';
+}
+
+/**
+ * Etkin tema adresi.
+ *
+ * @return string
+ */
+function get_stylesheet_directory_uri() {
+	return 'https://example.test/wp-content/themes/cocuk';
+}
+
+/**
+ * Varlık kaydı taklidi (WP_Dependencies'in kullanılan kısmı).
+ */
+class QRMS_Test_Varliklar {
+	/**
+	 * @var array<string,object>
+	 */
+	public $registered = array();
+
+	/**
+	 * @var string[]
+	 */
+	public $queue = array();
+
+	/**
+	 * Kuyruktan çıkarır.
+	 *
+	 * @param string $handle Handle.
+	 * @return void
+	 */
+	public function dequeue( $handle ) {
+		$this->queue = array_values( array_diff( $this->queue, array( $handle ) ) );
+	}
+}
+
+/**
+ * Stil kaydı.
+ *
+ * @return QRMS_Test_Varliklar
+ */
+function wp_styles() {
+	if ( ! isset( $GLOBALS['qrms_test']['wp_styles'] ) ) {
+		$GLOBALS['qrms_test']['wp_styles'] = new QRMS_Test_Varliklar();
+	}
+
+	return $GLOBALS['qrms_test']['wp_styles'];
+}
+
+/**
+ * Betik kaydı.
+ *
+ * @return QRMS_Test_Varliklar
+ */
+function wp_scripts() {
+	if ( ! isset( $GLOBALS['qrms_test']['wp_scripts'] ) ) {
+		$GLOBALS['qrms_test']['wp_scripts'] = new QRMS_Test_Varliklar();
+	}
+
+	return $GLOBALS['qrms_test']['wp_scripts'];
+}

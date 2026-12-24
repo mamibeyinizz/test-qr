@@ -221,6 +221,7 @@ QR Menü
 │ ├ Karşılama Ekranı            → hub (5 kart + özet sayaçlar)
 │ └ Çalışma Saatleri            → doğrudan Saat tablosu
 ├ GÖRÜNÜM
+│ ├ Ana Sayfa                   → ana sayfanın bölümleri (çekirdek ekran)
 │ └ Header & Footer             → doğrudan HFB ekranı
 └ SİSTEM
   ├ Genel Bakış
@@ -1652,6 +1653,27 @@ bize özgü ondalıklı bir değerdir; ayrıca `admin_menu` zincirinin sonunda
 Menüyü bilerek kaldıran siteler `qrms_ensure_menu_registered` filtresini `false`
 döndürerek bu emniyet kemerini kapatabilir.
 
+## Ana Sayfa (`QRMS_Ana_Sayfa`)
+
+QR Menü › Görünüm › **Ana Sayfa**. Ön sayfanın tamamı bölüm listesinden üretilir; lisanslı bir modül değildir,
+`includes/` altındadır. Bölümler ilgili modülün **mevcut kısa kodunu** çağırır; modül kapalıysa panelde
+"Modül kapalı" yazar, ön yüzde hiç basılmaz. Boş dönen bölüm başlığıyla birlikte atlanır.
+
+- **Veri:** tek option, `qrms_ana_sayfa` (`surum`, `etkin`, `sayfa_id`, `onceki`, `genel`, `bolumler`). Okurken de
+  yazarken de `QRMS_Ana_Sayfa::temizle()` süzgecinden geçer; tanınmayan alan ve bölüm düşer.
+- **Yayına alma:** "Ana sayfa olarak kullan" boş bir sayfa oluşturur, `show_on_front` / `page_on_front` ayarını yazar
+  ve eskisini `onceki` alanında saklar. "Geri dön" bu ayarı geri yazar; hiçbir sayfa silinmez. Ayarlar › Okuma'dan
+  başka ön sayfa seçilirse özellik kendiliğinden devreden çıkar.
+- **Render sırası:** header, bölümler ve footer `wp_enqueue_scripts` kancasında (öncelik 100) **bir kez** üretilir,
+  `templates/ana-sayfa.php` hazır metni basar. Kısa kodların render anındaki `wp_enqueue_style` çağrıları böylece
+  `<head>` basılmadan çalışır: yalnız gereken stiller yüklenir, FOUC olmaz, satır içi stil ve JS verileri korunur.
+- **Varlıklar:** bu sayfada yalnız etkin temanın klasöründeki CSS/JS kuyruktan çıkar. Çekirdek, Ek CSS, temanın
+  `theme.json` stilleri ve diğer eklentiler kalır. Eklentinin Google Fonts istekleri tek adreste birleşir.
+- **Görseller:** ilk ekrandaki görsel hemen, kalanı `loading="lazy"` yüklenir.
+- **"QR Sayfa" şablonu:** sayfa düzenleme ekranında Şablon listesindedir (header + içerik + footer). İçerikte
+  `[hfb_header]` / `[hfb_footer]` varsa ikinci kez basılmaz. Bu şablonda tema stili yüklenmeye devam eder.
+- **Çeviri:** bölüm başlıkları, serbest metnin her satırı ve buton metni arayüz metinleri (`ui_string`) listesindedir.
+
 ## Taşıma (`QRMS_Tasima`)
 
 Sistem Ayarları › **Taşıma** sekmesi. Bir sitedeki ayarları, menüyü, galeriyi, sayfaları ve görselleri
@@ -1663,7 +1685,7 @@ ayarlar yanlış kayda bağlı kalırdı; bu araç kimlikleri yeni siteye göre 
   menüleri, ön sayfa) · **QR masalar** (yalnız ad + slug; slug QR adresinde kullanılır,
   slug'a göre ekler/günceller, silmez) · diller ve çeviriler · bannerlar. Her biri ayrı seçilir.
 - **Kimlik eşleme:** `_thumbnail_id`, `_qmo_banner_gorsel_id`, `_qrmgm_attachment_id`; ayarlarda
-  `logo`, `bg_image`, `bg_image_wide`, `arkaplan_gorsel` (görsel), `menu_id` (gezinme menüsü),
+  `logo`, `bg_image`, `bg_image_wide`, `arkaplan_gorsel`, `gorsel_id` (görsel), `sayfa_id` (sayfa), `menu_id` (gezinme menüsü),
   `manual_ids` (ürün listesi); `page_on_front`; menü öğelerinin üst ve nesne
   kimlikleri; galeri görselinin üst bölümü. İçerikteki ve JSON meta alanlarındaki görsel adresleri
   (boyutlu varyantlar ve `\/` kaçışlı biçim dahil) yeni siteye çevrilir. Eşleşmeyen görsel kimliği
@@ -1711,6 +1733,8 @@ includes/
   class-wizard.php           Tek ekranlı kurulum sihirbazı + lisans formu
   class-module-loader.php    modules/<slug>/module.php yükleyici
   class-admin.php            Menü çatısı, tek seviyeli menü, ortak hub bileşeni, Genel Bakış, Genel Ayarlar (sekmeli)
+  class-ana-sayfa.php        Ana Sayfa verisi, bölüm üretimi, "QR Sayfa" şablonu (şablonlar: templates/)
+  class-ana-sayfa-admin.php  Ana Sayfa yönetim ekranı
   class-shortcodes.php       Kısa kod kayıt defteri ve "Kısa Kodlar" rehber ekranı
   class-qrms-login.php       Özel giriş adresi (/qrm) + giriş ekranı görünümü
   login-ayar-sayfasi.php     Genel Ayarlar → Giriş Ekranı sekmesi (canlı önizlemeli)

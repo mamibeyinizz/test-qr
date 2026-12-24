@@ -35,6 +35,8 @@ require_once QRMS_PLUGIN_DIR . 'includes/class-qrms-login.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-query-monitor.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-qrms-hata-sayfalari.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-acil-durum.php';
+require_once QRMS_PLUGIN_DIR . 'includes/class-ana-sayfa.php';
+require_once QRMS_PLUGIN_DIR . 'includes/class-ana-sayfa-admin.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-tasima.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-smtp.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-ozellik-arama.php';
@@ -73,6 +75,10 @@ function qrms_bootstrap() {
 	// Acil durum: PIN korumalı modül anahtarları + bakım modu.
 	QRMS_Acil_Durum::init();
 	QRMS_Tasima::init();
+
+	// Ana Sayfa: bölüm listesinden üretilen ön sayfa, "QR Sayfa" şablonu ve yönetim ekranı.
+	QRMS_Ana_Sayfa::init();
+	QRMS_Ana_Sayfa_Admin::init();
 
 	// WP güncelleme ekranı: lisanstan bağımsız kaydedilir, teklif yalnız geçerli lisansla gelir.
 	QRMS_Guncelleme::init();

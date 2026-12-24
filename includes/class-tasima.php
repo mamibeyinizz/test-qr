@@ -82,10 +82,13 @@ class QRMS_Tasima {
 	const EK_META = array( '_thumbnail_id', '_qmo_banner_gorsel_id', '_qrmgm_attachment_id' );
 
 	/** Görsel kimliği taşıyan ayar alanları (iç içe dizilerde de aranır). */
-	const EK_ALAN = array( 'logo', 'bg_image', 'bg_image_wide', 'arkaplan_gorsel' );
+	const EK_ALAN = array( 'logo', 'bg_image', 'bg_image_wide', 'arkaplan_gorsel', 'gorsel_id' );
 
 	/** Gezinme menüsü (nav_menu) kimliği taşıyan ayar alanları. */
 	const MENU_ALAN = array( 'menu_id' );
+
+	/** Tek sayfa kimliği taşıyan ayar alanları. */
+	const SAYFA_ALAN = array( 'sayfa_id', 'page_on_front' );
 
 	/** Yazı kimliği listesi taşıyan ayar alanları. */
 	const YAZI_ALAN = array( 'manual_ids' );
@@ -117,7 +120,7 @@ class QRMS_Tasima {
 	public static function secenek_izinli( $ad ) {
 		$ad = (string) $ad;
 
-		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_marka_kimligi$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
+		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_ana_sayfa$|qrms_marka_kimligi$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
 		if ( ! preg_match( $izin, $ad ) ) {
 			return false;
 		}
@@ -449,11 +452,35 @@ class QRMS_Tasima {
 					$deger[ $anahtar ] = isset( $harita['ek'][ $id ] ) ? $harita['ek'][ $id ] : 0;
 				} elseif ( in_array( $anahtar, self::MENU_ALAN, true ) ) {
 					$deger[ $anahtar ] = isset( $harita['menu'][ $id ] ) ? $harita['menu'][ $id ] : 0;
+				} elseif ( in_array( $anahtar, self::SAYFA_ALAN, true ) ) {
+					$deger[ $anahtar ] = isset( $harita['yazi'][ $id ] ) ? $harita['yazi'][ $id ] : 0;
 				}
 			}
 		}
 
 		return $deger;
+	}
+
+	/**
+	 * Ana Sayfa ayarı pakete girmiyorsa ön sayfa olarak bir öncekini yazar.
+	 *
+	 * Ana Sayfa'nın kendi sayfası boştur; ayarı olmadan taşınırsa hedef sitenin
+	 * ön sayfası boş kalır.
+	 *
+	 * @param array $ozel Ön sayfa { show_on_front, page_on_front }.
+	 * @param mixed $ana  Ana Sayfa ayarı (yoksa null).
+	 * @return array
+	 */
+	public static function ozel_uyarla( array $ozel, $ana ) {
+		if ( ! is_array( $ana ) || empty( $ana['etkin'] ) || empty( $ana['sayfa_id'] ) || empty( $ozel['page_on_front'] )
+			|| (int) $ana['sayfa_id'] !== (int) $ozel['page_on_front'] ) {
+			return $ozel;
+		}
+
+		return array(
+			'show_on_front' => isset( $ana['onceki']['show_on_front'] ) ? $ana['onceki']['show_on_front'] : 'posts',
+			'page_on_front' => isset( $ana['onceki']['page_on_front'] ) ? (int) $ana['onceki']['page_on_front'] : 0,
+		);
 	}
 
 	/* ------------------------------------------------------------------
@@ -612,6 +639,9 @@ class QRMS_Tasima {
 				'show_on_front' => get_option( 'show_on_front' ),
 				'page_on_front' => (int) get_option( 'page_on_front' ),
 			);
+			if ( ! in_array( 'ayarlar', $secili, true ) ) {
+				$paket['ozel'] = self::ozel_uyarla( $paket['ozel'], get_option( QRMS_Ana_Sayfa::OPTION, null ) );
+			}
 		}
 
 		// QR masalar (yalnız ad ve slug; oturum anahtarları taşınmaz).
@@ -913,6 +943,10 @@ class QRMS_Tasima {
 			)
 		);
 		if ( ! in_array( 'ayarlar', $secili, true ) ) {
+			$paket['ozel']       = self::ozel_uyarla(
+				isset( $paket['ozel'] ) && is_array( $paket['ozel'] ) ? $paket['ozel'] : array(),
+				isset( $paket['secenekler'][ QRMS_Ana_Sayfa::OPTION ] ) ? $paket['secenekler'][ QRMS_Ana_Sayfa::OPTION ] : null
+			);
 			$paket['secenekler'] = array();
 		}
 		$paket['masalar']   = in_array( 'masalar', $secili, true ) && isset( $paket['masalar'] ) && is_array( $paket['masalar'] )
@@ -1538,6 +1572,12 @@ class QRMS_Tasima {
 		$cevir   = function ( $s ) use ( $kaynak, $hedef, $medya ) {
 			return QRMS_Tasima::url_cevir( $s, $kaynak['home'], $hedef, $medya );
 		};
+		// Ana Sayfa'nın "geri dön" seçeneği bu sitenin içe aktarmadan önceki ön sayfasıdır.
+		$onceki_ana = get_option( QRMS_Ana_Sayfa::OPTION, null );
+		$onceki_on  = array(
+			'show_on_front' => get_option( 'show_on_front' ),
+			'page_on_front' => (int) get_option( 'page_on_front' ),
+		);
 		foreach ( (array) $d['paket']['secenekler'] as $ad => $deger ) {
 			if ( ! self::secenek_izinli( $ad ) ) {
 				continue; // Paket elle değiştirilmiş olsa bile izin listesi dışı yazılmaz.
@@ -1545,6 +1585,9 @@ class QRMS_Tasima {
 			$deger = self::gizli_ayikla( $deger );
 			$deger = self::kimlik_cevir( $deger, $harita );
 			$deger = self::dizgileri_dolas( $deger, $cevir );
+			if ( QRMS_Ana_Sayfa::OPTION === $ad ) {
+				$deger = QRMS_Ana_Sayfa::iceri_al( $deger, $onceki_on, $onceki_ana );
+			}
 			update_option( $ad, $deger );
 			$yazilan++;
 		}

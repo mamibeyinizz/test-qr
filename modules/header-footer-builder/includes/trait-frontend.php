@@ -163,7 +163,14 @@ trait QRMS_HFB_Frontend {
 	private function page_has_hfb_shortcode( $tag ) {
 		$post = is_singular() ? get_post() : null;
 
-		return $post && has_shortcode( $post->post_content, $tag );
+		/**
+		 * Header/footer'ı sayfa içeriği yerine eklentinin şablonu basıyorsa
+		 * varlıklar ve çağrı çubuğu yine bu bilgiye göre hazırlanır.
+		 *
+		 * @param bool   $var Sayfa içeriğinde kısa kod var mı?
+		 * @param string $tag Kısa kod etiketi.
+		 */
+		return (bool) apply_filters( 'qrms_hfb_sayfada_var', $post && has_shortcode( $post->post_content, $tag ), $tag );
 	}
 
 	/**

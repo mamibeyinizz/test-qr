@@ -166,6 +166,10 @@ class QRMS_Ozellik_Arama {
 			);
 		}
 
+		if ( class_exists( 'QRMS_Ana_Sayfa_Admin' ) ) {
+			$ekle( __( 'Ana Sayfa', 'qrms' ), __( 'Görünüm', 'qrms' ), $sayfa( QRMS_Ana_Sayfa_Admin::SLUG ), __( 'Ana sayfanın bölümlerini seçin, sıralayın ve yayına alın.', 'qrms' ), 'anasayfa ana sayfa giriş sayfası bölüm düzen sırala banner hazır düzen kafe restoran fast food arka plan ön sayfa' );
+		}
+
 		if ( class_exists( 'QRMS_Acil_Durum' ) && defined( 'QRMS_Acil_Durum::SLUG' ) ) {
 			$ekle( __( 'Acil Durum', 'qrms' ), __( 'Sistem', 'qrms' ), $sayfa( QRMS_Acil_Durum::SLUG ), __( 'Modülleri tek tuşla kapatın ya da bakım moduna alın.', 'qrms' ), 'acil bakım modu kapat durdur pin menüyü kapat' );
 		}

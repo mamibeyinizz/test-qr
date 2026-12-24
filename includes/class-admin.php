@@ -651,6 +651,7 @@ class QRMS_Admin {
 			self::MENU_SLUG       => 'dashicons-dashboard',
 			self::SETTINGS_SLUG   => 'dashicons-admin-settings',
 			self::SHORTCODES_SLUG => 'dashicons-editor-code',
+			'qrms-ana-sayfa'      => 'dashicons-admin-home',
 		);
 
 		if ( isset( $core[ $slug ] ) ) {

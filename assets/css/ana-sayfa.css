@@ -1,0 +1,198 @@
+/**
+ * Ana Sayfa ve "QR Sayfa" şablonlarının düzeni.
+ *
+ * Bölümlerin kendi görünümü ilgili modülün stilindedir; burada yalnızca
+ * sayfa zemini, bölüm boşluğu, genişliği ve serbest bölüm vardır.
+ */
+
+/* Ana sayfada tema stili yüklenmez: gereken temel kurallar. */
+body.qrms-ana-sayfa {
+	background: var(--qas-sayfa, #0a0a0a);
+	color: var(--qas-yazi, #f5f0e8);
+	font-family: var(--rma-font-body, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+	font-size: 16px;
+	line-height: 1.6;
+	margin: 0;
+	min-height: 100vh;
+	padding: 0;
+	-webkit-text-size-adjust: 100%;
+}
+
+body.qrms-ana-sayfa img {
+	height: auto;
+	max-width: 100%;
+}
+
+/* Tam genişlik kısa kodlar 100vw kullanır; kaydırma çubuğu payı taşmasın. */
+.qas,
+.qas-sayfa {
+	outline: 0;
+	overflow-x: clip;
+}
+
+.qas-sayfa {
+	box-sizing: border-box;
+	margin: 0 auto;
+	max-width: 1200px;
+	padding: 24px 16px 40px;
+}
+
+.qas-gizli {
+	border: 0;
+	clip: rect(0 0 0 0);
+	clip-path: inset(50%);
+	height: 1px;
+	margin: -1px;
+	overflow: hidden;
+	padding: 0;
+	position: absolute;
+	white-space: nowrap;
+	width: 1px;
+}
+
+/* ---------------------------------------------------------------------------
+   Bölümler
+   ------------------------------------------------------------------------ */
+.qas-bolum {
+	--qas-kenar: 16px;
+	box-sizing: border-box;
+	color: var(--qas-yazi);
+}
+
+.qas-zeminli {
+	background: var(--qas-zemin);
+}
+
+/* Koyu/açık anahtarı kullanılınca palet sayfa genelinde geçerlidir. */
+html[data-qrms-tema] .qas-zeminli {
+	background: transparent;
+}
+html[data-qrms-tema] .qas-bolum {
+	color: var(--qrms-t-text);
+}
+
+.qas-ust-kucuk { padding-top: 8px; }
+.qas-ust-orta { padding-top: 24px; }
+.qas-ust-buyuk { padding-top: 56px; }
+.qas-alt-kucuk { padding-bottom: 8px; }
+.qas-alt-orta { padding-bottom: 24px; }
+.qas-alt-buyuk { padding-bottom: 56px; }
+
+.qas-ic,
+.qas-baslik {
+	box-sizing: border-box;
+	margin-left: auto;
+	margin-right: auto;
+	padding-left: var(--qas-kenar);
+	padding-right: var(--qas-kenar);
+}
+
+.qas-gen-dar > * { max-width: 720px; }
+.qas-gen-normal > * { max-width: 1200px; }
+.qas-gen-tam > .qas-ic { padding-left: 0; padding-right: 0; }
+
+/* Kendi kenar boşluğunu taşıyan bölümler. */
+.qas-bolum--menu > .qas-ic,
+.qas-bolum--yorumlar > .qas-ic,
+.qas-bolum--form > .qas-ic {
+	padding-left: 0;
+	padding-right: 0;
+}
+
+.qas-baslik {
+	color: inherit;
+	font-family: var(--rma-font-display, inherit);
+	font-size: clamp(22px, 3.2vw, 32px);
+	font-weight: 700;
+	line-height: 1.25;
+	margin-bottom: 16px;
+	margin-top: 0;
+	text-align: center;
+}
+
+/* Menü varsayılanda ekran genişliğine taşar; burada genişliği bölüm belirler. */
+.qas-ic .rma-wrap {
+	left: auto;
+	margin-left: 0;
+	margin-right: 0;
+	max-width: 100%;
+	right: auto;
+	width: 100%;
+}
+
+/* Galeri yazı tipi yüklü değilse tarayıcının tırnaklı yazısına düşmesin. */
+.qas-bolum--galeri .qrmgm-section-title,
+.qas-bolum--galeri .qrmgm-section-desc {
+	font-family: var(--qrmgm-title-font), var(--rma-font-body, sans-serif);
+}
+
+/* Yorum başlığı kendi zemini olan bölümde zemine göre okunur kalsın. */
+html:not([data-qrms-tema]) .qas-bolum--yorumlar.qas-zeminli,
+html:not([data-qrms-tema]) .qas-bolum--form.qas-zeminli {
+	--qrms-t-text: var(--qas-yazi);
+}
+html .qas-zeminli .qrms-il {
+	color: inherit;
+}
+
+/* ---------------------------------------------------------------------------
+   Serbest bölüm
+   ------------------------------------------------------------------------ */
+.qas-serbest {
+	text-align: center;
+}
+
+.qas-serbest p {
+	font-size: 17px;
+	line-height: 1.65;
+	margin: 0 0 16px;
+	overflow-wrap: anywhere;
+}
+
+.qas-serbest > :last-child {
+	margin-bottom: 0;
+}
+
+.qas-gorsel {
+	border-radius: 14px;
+	display: block;
+	height: auto;
+	margin: 0 auto 20px;
+	max-width: 100%;
+}
+
+.qas-gen-tam .qas-gorsel {
+	border-radius: 0;
+}
+.qas-gen-tam .qas-serbest p {
+	padding: 0 var(--qas-kenar);
+}
+
+.qas-dugme,
+.qas-dugme:visited {
+	align-items: center;
+	background: var(--qas-vurgu, #c9a84c);
+	border-radius: 999px;
+	color: var(--qas-vurgu-yazi, #1d1c19);
+	display: inline-flex;
+	font-size: 16px;
+	font-weight: 700;
+	justify-content: center;
+	min-height: 48px;
+	padding: 0 24px;
+	text-decoration: none;
+}
+
+.qas-dugme:focus-visible {
+	outline: 3px solid currentColor;
+	outline-offset: 3px;
+}
+
+.qas-uyari {
+	border: 2px dashed currentColor;
+	border-radius: 14px;
+	margin: 40px auto;
+	max-width: 560px;
+	padding: 24px 16px;
+	text-align: center;
+}
