@@ -328,6 +328,8 @@ function qrm_pro_input_css($v, $scope = '') {
 
         // --- Buton ---
         ['.qrm-btn', "background: $btn; color: $btn_tx; border: none; padding: 16px 32px; border-radius: $r; font-size: 16px; font-weight: 600; cursor: pointer; width: 100%; text-transform: uppercase; letter-spacing: 0.5px; transition: transform .15s ease, box-shadow .15s ease, opacity .2s ease; display:flex; align-items:center; justify-content:center; gap:10px;"],
+        // Tema `button:hover/:focus{background:#c36}` yazar; seçilen buton rengi korunur.
+        ['.qrm-btn:hover, .qrm-btn:focus', "background: $btn; color: $btn_tx;"],
         ['.qrm-btn:hover', "transform: translateY(-2px); box-shadow: 0 8px 20px {$btn}44;"],
         ['.qrm-btn:disabled', 'opacity: .75; cursor: not-allowed; transform:none;'],
         ['.qrm-spinner', 'width:18px; height:18px; border-radius:50%; border:2.5px solid rgba(255,255,255,.4); border-top-color:#fff; animation: qrmSpin .7s linear infinite; display:inline-block;'],
@@ -569,6 +571,7 @@ function qrm_pro_render_style_block($settings) {
         .qrm-media-lightbox[hidden] { display: none !important; }
         .qrm-media-lightbox-img { max-width: min(96vw, 1200px); max-height: 90vh; border-radius: 10px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
         .qrm-media-lightbox-close { position: absolute; top: 16px; right: 20px; border: none; background: transparent; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; padding: 4px 10px; }
+        button.qrm-media-lightbox-close:hover, button.qrm-media-lightbox-close:focus { background: rgba(255,255,255,.12); color: #fff; }
 
         .qrm-media-upload input[type="file"] { width: 100%; font-size: 14px; }
         .qrm-media-hint { margin: 6px 0 0; font-size: 12px; opacity: .75; }
@@ -669,7 +672,25 @@ function qrm_pro_render_review_form($settings, $active_fields, $message, $show_g
     $form_title = ($form_source === 'contact')
         ? qrm_ceviri_option('qrm_settings.contact_form_title', $settings['contact_form_title'])
         : qrm_ceviri_option('qrm_settings.form_title', $settings['form_title']);
-    $cap = qrm_pro_make_captcha();
+    // Masa QR'dan biliniyorsa müşteriye tekrar sorulmaz.
+    if (qrm_pro_oturum_masa_etiketi() !== '') {
+        $active_fields = array_values(array_filter((array) $active_fields, static function ($f) {
+            return $f->field_key !== 'table_no';
+        }));
+    }
+    // İletişim formu yorum formuyla aynı alanları kullanır; varsayılan etiket
+    // orada "Yorumunuz" kalırsa müşteri yanlış forma geldiğini sanıyor.
+    if ($form_source === 'contact') {
+        $active_fields = array_map(static function ($f) {
+            if ($f->field_type === 'textarea' && trim((string) $f->field_label) === 'Yorumunuz') {
+                $f = clone $f;
+                $f->field_label = 'Mesajınız';
+            }
+            return $f;
+        }, (array) $active_fields);
+    }
+    $captcha_var = qrm_pro_captcha_gerekli($form_source);
+    $cap = $captcha_var ? qrm_pro_make_captcha() : null;
     $ts  = qrm_pro_make_ts_token();
     $media_on = ($form_source === 'review') && qrm_pro_media_is_enabled($settings);
     $media_limits = $media_on ? qrm_pro_media_limits($settings) : null;
@@ -679,6 +700,13 @@ function qrm_pro_render_review_form($settings, $active_fields, $message, $show_g
         'form_source' => $form_source,
     ]);
     $steps        = $step_data['steps'];
+    if ($form_source === 'contact') {
+        foreach ($steps as $i => $adim) {
+            if (isset($adim['label']) && $adim['label'] === qrm_ceviri_review('Yorumunuz')) {
+                $steps[$i]['label'] = qrm_ceviri_review('Mesajınız');
+            }
+        }
+    }
     $use_stepper  = $step_data['use_stepper'];
     $steps_json   = wp_json_encode(qrm_pro_steps_js_config($steps), JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT);
 
@@ -745,7 +773,7 @@ function qrm_pro_render_review_form($settings, $active_fields, $message, $show_g
                         <?php if (!empty($step['consent'])) {
                             echo qrm_pro_render_consent_checkbox($settings);
                         } ?>
-                        <?php if (!empty($step['captcha'])): ?>
+                        <?php if ($captcha_var && !empty($step['captcha'])): ?>
                             <div class="qrm-captcha">
                                 <label for="qrm_captcha"><?php echo esc_html(qrm_ceviri_review(__('Güvenlik sorusu:', 'qrms'))); ?> <?php echo (int)$cap['a'] . ' + ' . (int)$cap['b']; ?> = ?</label>
                                 <input type="text" id="qrm_captcha" name="qrm_captcha" inputmode="numeric" autocomplete="off"
@@ -780,12 +808,14 @@ function qrm_pro_render_review_form($settings, $active_fields, $message, $show_g
 
                     <?php echo qrm_pro_render_consent_checkbox($settings); ?>
 
+                    <?php if ($captcha_var): ?>
                     <div class="qrm-captcha">
                         <label for="qrm_captcha"><?php echo esc_html(qrm_ceviri_review(__('Güvenlik sorusu:', 'qrms'))); ?> <?php echo (int)$cap['a'] . ' + ' . (int)$cap['b']; ?> = ?</label>
                         <input type="text" id="qrm_captcha" name="qrm_captcha" inputmode="numeric" autocomplete="off"
                                oninput="this.value=this.value.replace(/[^0-9]/g,'')" required>
                         <input type="hidden" name="qrm_captcha_hash" value="<?php echo esc_attr($cap['hash']); ?>">
                     </div>
+                    <?php endif; ?>
 
                     <button type="submit" name="qrm_review_submit" class="qrm-btn"><span class="qrm-btn-label"><?php echo esc_html(qrm_ceviri_review(__('Gönder', 'qrms'))); ?></span></button>
                 <?php endif; ?>

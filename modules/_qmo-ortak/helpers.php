@@ -91,6 +91,10 @@ if ( ! function_exists( 'qmo_ceviri_cart_anahtarlari' ) ) {
 			'ac'         => 'Sepeti aç',
 			'sil'        => 'Sil',
 			'kapat'      => 'Kapat',
+			'alindi'     => 'Siparişiniz alındı',
+			'alindiAlt'  => 'Garson onayladığında mutfakta hazırlanmaya başlar.',
+			'menuye'     => 'Menüye dön',
+			'siparislerim' => 'Siparişlerim',
 		);
 	}
 }
@@ -1053,6 +1057,21 @@ if ( ! function_exists( 'qmo_ip_hash' ) ) {
 		// içinde geri çözülmesi riski hâlâ küçük uzaydan kaynaklanır, ama en
 		// azından hash-flooding/uzatma sınıfı zayıflıklara açık kapı bırakılmaz.
 		return substr( hash_hmac( 'sha256', $ip, wp_salt( 'auth' ) ), 0, 16 );
+	}
+}
+
+/**
+ * IP başına dakikalık masa QR denemesi tavanı.
+ *
+ * Restoranda bütün müşteriler aynı Wi-Fi'den (tek IP) gelir ve her okutma iki
+ * sayım yapar (sayfa + anahtar tazeleme). Eski 20 sınırı, bir dakikada 10'dan
+ * fazla müşteri QR okutunca salonu kilit ekranında bırakıyordu.
+ *
+ * @return int
+ */
+if ( ! function_exists( 'qmo_masa_deneme_limiti' ) ) {
+	function qmo_masa_deneme_limiti() {
+		return max( 20, (int) apply_filters( 'qmo_masa_deneme_limiti', 200 ) );
 	}
 }
 

@@ -163,6 +163,51 @@ trait RMA_Ajax_Trait {
         $suggest_slug       = sanitize_text_field( $suggest_cfg['slug']       ?? '' );
         $suggest_manual_ids = array_map( 'intval', (array) ( $suggest_cfg['manual_ids'] ?? [] ) );
 
+        $payload = $this->menu_payload_al( $filters, $sort_by, $search, $suggest_mode, $suggest_slug, $suggest_manual_ids, $ranges );
+
+        // Analitik: filtresiz bir arama hiçbir ürün bulamadıysa bu, menüde olmayan
+        // bir şey arandığı anlamına gelir. Sunucu tarafında, sonuç sayısı bilindiği
+        // için tetiklenir (istemci beacon'ı sahtelenebilirdi); önbellekten gelse de çalışır.
+        // Dinleyici yoksa (Analiz modülü kapalı) hiçbir şey olmaz.
+        if ( '' !== $search && isset( $payload['bulunan'] ) && (int) $payload['bulunan'] > 0 && empty( $payload['filtreli'] ) && has_action( 'rma_arama_bulundu' ) ) {
+            /**
+             * Menüde sonuç bulan bir arama yapıldı ("En çok aranan kelimeler" raporu).
+             *
+             * @param string $search Aranan metin.
+             * @param string $lang   Menünün o anki dili.
+             * @param string $sid    İstemcinin arama oturumu kimliği ([a-z0-9], en çok 24; boş olabilir).
+             */
+            $arama_sid = substr( preg_replace( '/[^a-z0-9]/', '', strtolower( (string) ( $_POST['sid'] ?? '' ) ) ), 0, 24 );
+            do_action( 'rma_arama_bulundu', $search, $this->current_lang(), $arama_sid );
+        } elseif ( '' !== $search && isset( $payload['bulunan'] ) && 0 === (int) $payload['bulunan'] && empty( $payload['filtreli'] ) ) {
+            /**
+             * Menüde karşılığı olmayan bir arama yapıldı.
+             *
+             * @param string $search Aranan metin (en fazla 60 karakter, temizlenmiş).
+             * @param string $lang   Menünün o anki dili.
+             * @param string $sid    İstemcinin arama oturumu kimliği ([a-z0-9], en çok 24; boş olabilir).
+             */
+            $arama_sid = substr( preg_replace( '/[^a-z0-9]/', '', strtolower( (string) ( $_POST['sid'] ?? '' ) ) ), 0, 24 );
+            do_action( 'rma_arama_bulunamadi', $search, $this->current_lang(), $arama_sid );
+        }
+
+        $this->flush_stray_output();
+
+        // Sayfa HTML'inde gelen menü hâlâ güncelse aynı içerik ikinci kez indirilmez.
+        $ozet = sanitize_key( $_POST['ozet'] ?? '' );
+        if ( '' !== $ozet && hash_equals( $this->menu_ozeti( $payload ), $ozet ) ) {
+            wp_send_json_success( [ 'ayni' => true ] );
+        }
+
+        wp_send_json_success( $payload );
+    }
+
+    /**
+     * Menü yanıtını önbellekten okur; yoksa üretip saklar.
+     *
+     * @return array build_menu_payload() çıktısı.
+     */
+    private function menu_payload_al( array $filters, $sort_by, $search, $suggest_mode, $suggest_slug, array $suggest_manual_ids, array $ranges ) {
         // Anahtar kararlılığı: aynı filtre kümesi farklı sırada gelse bile
         // tek bir önbellek girdisine düşsün. temizle_anahtarlar() zaten
         // sıralı döner; sort() geriye dönük güvenlik ağı olarak kalıyor.
@@ -214,34 +259,43 @@ trait RMA_Ajax_Trait {
             }
         }
 
-        // Analitik: filtresiz bir arama hiçbir ürün bulamadıysa bu, menüde olmayan
-        // bir şey arandığı anlamına gelir. Sunucu tarafında, sonuç sayısı bilindiği
-        // için tetiklenir (istemci beacon'ı sahtelenebilirdi); önbellekten gelse de çalışır.
-        // Dinleyici yoksa (Analiz modülü kapalı) hiçbir şey olmaz.
-        if ( '' !== $search && isset( $payload['bulunan'] ) && (int) $payload['bulunan'] > 0 && empty( $payload['filtreli'] ) && has_action( 'rma_arama_bulundu' ) ) {
-            /**
-             * Menüde sonuç bulan bir arama yapıldı ("En çok aranan kelimeler" raporu).
-             *
-             * @param string $search Aranan metin.
-             * @param string $lang   Menünün o anki dili.
-             * @param string $sid    İstemcinin arama oturumu kimliği ([a-z0-9], en çok 24; boş olabilir).
-             */
-            $arama_sid = substr( preg_replace( '/[^a-z0-9]/', '', strtolower( (string) ( $_POST['sid'] ?? '' ) ) ), 0, 24 );
-            do_action( 'rma_arama_bulundu', $search, $this->current_lang(), $arama_sid );
-        } elseif ( '' !== $search && isset( $payload['bulunan'] ) && 0 === (int) $payload['bulunan'] && empty( $payload['filtreli'] ) ) {
-            /**
-             * Menüde karşılığı olmayan bir arama yapıldı.
-             *
-             * @param string $search Aranan metin (en fazla 60 karakter, temizlenmiş).
-             * @param string $lang   Menünün o anki dili.
-             * @param string $sid    İstemcinin arama oturumu kimliği ([a-z0-9], en çok 24; boş olabilir).
-             */
-            $arama_sid = substr( preg_replace( '/[^a-z0-9]/', '', strtolower( (string) ( $_POST['sid'] ?? '' ) ) ), 0, 24 );
-            do_action( 'rma_arama_bulunamadi', $search, $this->current_lang(), $arama_sid );
-        }
+        return $payload;
+    }
 
-        $this->flush_stray_output();
-        wp_send_json_success( $payload );
+    /**
+     * Sayfayla birlikte basılacak ilk (filtresiz) menü.
+     *
+     * Liste eskiden yalnız AJAX'la geliyordu: sayfa → betik → ikinci istek
+     * zincirinin bir halkası koptuğunda müşteri boş menü görüyordu. AJAX ile aynı
+     * önbellek anahtarını kullanır, ek sorgu doğmaz.
+     *
+     * @return array Menü yanıtı.
+     */
+    private function ilk_menu_payload() {
+        $cfg = (array) $this->get_suggestion_config();
+
+        return $this->menu_payload_al(
+            [],
+            '',
+            '',
+            sanitize_text_field( $cfg['mode'] ?? 'system' ),
+            sanitize_text_field( $cfg['slug'] ?? '' ),
+            array_map( 'intval', (array) ( $cfg['manual_ids'] ?? [] ) ),
+            [
+                'cal'   => RMA_Filtre::temizle_aralik( '', '', RMA_Filtre::KALORI_TAVAN ),
+                'price' => RMA_Filtre::temizle_aralik( '', '', RMA_Filtre::FIYAT_TAVAN ),
+            ]
+        );
+    }
+
+    /**
+     * Menü içeriğinin özeti (sayfadaki kopya hâlâ güncel mi?).
+     *
+     * @param array $payload Menü yanıtı.
+     * @return string
+     */
+    private function menu_ozeti( array $payload ) {
+        return md5( wp_json_encode( [ $payload['html'] ?? '', $payload['categories'] ?? [], ! empty( $payload['has_suggestions'] ) ] ) );
     }
 
     /**
@@ -735,9 +789,9 @@ trait RMA_Ajax_Trait {
      *
      * PERF: Üretilen HTML, `the_content` filtre zincirini (kısa kod, oEmbed,
      * tema filtreleri) çalıştırdığı için pahalıdır. Sonuç ürün + dil bazında
-     * önbelleklenir. Görüntülenme sayacı önbellekten bağımsız işler ve
-     * yalnızca gerçek açılışlarda artar — komşu kartların sessiz ön yüklemesi
-     * (prefetch) artık sayacı şişirmez ve gereksiz yazma sorgusu üretmez.
+     * önbelleklenir. Tıklama sayımı QR Analiz modülündedir; eski rma_views
+     * sayacı hiçbir ekranda okunmadığı hâlde her açılışta 3 yazma sorgusu
+     * üretiyordu, kaldırıldı.
      */
     public function ajax_get_product_details() {
         @ini_set( 'display_errors', '0' );
@@ -763,23 +817,6 @@ trait RMA_Ajax_Trait {
         if ( ! $this->urun_menude_gorunur( $id ) ) {
             wp_send_json_error();
             die();
-        }
-
-        $is_prefetch = ! empty( $_POST['prefetch'] );
-        if ( ! $is_prefetch ) {
-            // GÜVENLİK: uç kimliksizdir (nonce yumuşak kontrol edilir); sayaç
-            // öncesinde hiçbir sınır yoktu, scriptle tekrarlanan istek her
-            // seferinde ayrı bir postmeta UPDATE'i üretiyordu. IP+ürün başına
-            // dakikada bir yazımla sınırlamak gerçek ziyaretçiyi etkilemez
-            // (aynı ürünü dakikada bir kereden fazla "açmaz") ama script'li
-            // tekrarların DB'ye yazma yükünü keser.
-            $ip     = isset( $_SERVER['REMOTE_ADDR'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REMOTE_ADDR'] ) ) : '';
-            $kilit  = 'rma_view_' . $id . '_' . md5( $ip );
-
-            if ( false === get_transient( $kilit ) ) {
-                set_transient( $kilit, 1, MINUTE_IN_SECONDS );
-                update_post_meta( $id, 'rma_views', (int) get_post_meta( $id, 'rma_views', true ) + 1 );
-            }
         }
 
         $cache_key = $this->cache_key( 'item', [ 'id' => $id ] );
