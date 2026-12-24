@@ -18,6 +18,8 @@
 defined( 'ABSPATH' ) || exit;
 
 define( 'QRMS_VERSION', '1.4.0' );
+// Test sürümü resmi sürümle aynı klasör adını kullanır; true iken resmi güncelleme bunun üzerine yazamaz.
+define( 'QRMS_TEST_SURUMU', true );
 define( 'QRMS_PLUGIN_FILE', __FILE__ );
 define( 'QRMS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'QRMS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );

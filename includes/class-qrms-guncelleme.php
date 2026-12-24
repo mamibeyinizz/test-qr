@@ -47,12 +47,23 @@ class QRMS_Guncelleme {
 	public static $test_surum = null;
 
 	/**
+	 * Yalnız testler: QRMS_TEST_SURUMU yerine.
+	 *
+	 * @var bool|null
+	 */
+	public static $test_surumu = null;
+
+	/**
 	 * Kancaları kaydeder (lisanstan bağımsız).
 	 *
 	 * @return void
 	 */
 	public static function init() {
 		add_filter( 'pre_set_site_transient_update_plugins', array( __CLASS__, 'transient_ekle' ) );
+		if ( self::test_surumu_mu() ) {
+			// Önbellekte kalmış (ya da başka kaynaktan gelen) teklif de gösterilmesin.
+			add_filter( 'site_transient_update_plugins', array( __CLASS__, 'teklifi_gizle' ) );
+		}
 		add_filter( 'plugins_api', array( __CLASS__, 'plugins_api' ), 10, 3 );
 		add_filter( 'upgrader_pre_download', array( __CLASS__, 'on_indirme' ), 10, 4 );
 		add_action( 'upgrader_process_complete', array( __CLASS__, 'guncelleme_bitti' ), 10, 2 );
@@ -75,6 +86,33 @@ class QRMS_Guncelleme {
 		}
 
 		return defined( 'QRMS_VERSION' ) ? (string) QRMS_VERSION : '';
+	}
+
+	/**
+	 * Test sürümü mü? (güncelleme teklifi, denetimi ve indirmesi kapalı)
+	 *
+	 * @return bool
+	 */
+	public static function test_surumu_mu() {
+		if ( null !== self::$test_surumu ) {
+			return (bool) self::$test_surumu;
+		}
+
+		return defined( 'QRMS_TEST_SURUMU' ) && true === QRMS_TEST_SURUMU;
+	}
+
+	/**
+	 * Güncelleme listesinden bu eklentiyi çıkarır.
+	 *
+	 * @param mixed $transient update_plugins değeri.
+	 * @return mixed
+	 */
+	public static function teklifi_gizle( $transient ) {
+		if ( is_object( $transient ) && isset( $transient->response ) && is_array( $transient->response ) ) {
+			unset( $transient->response[ self::BASENAME ] );
+		}
+
+		return $transient;
 	}
 
 	/**
@@ -231,6 +269,10 @@ class QRMS_Guncelleme {
 	 * @return array
 	 */
 	public static function denetle( $zorla = false ) {
+		if ( self::test_surumu_mu() ) {
+			return array( 'durum' => 'test', 'teklif' => null );
+		}
+
 		$kayit = get_site_transient( self::ONBELLEK );
 		if ( ! $zorla && is_array( $kayit ) && isset( $kayit['sonraki'], $kayit['sonuc'] ) && (int) $kayit['sonraki'] > self::simdi()
 			&& isset( $kayit['surum'] ) && self::mevcut_surum() === $kayit['surum'] ) {
@@ -318,6 +360,9 @@ class QRMS_Guncelleme {
 		$t = $d['teklif'];
 		if ( null === $t ) {
 			$notlar = 'lisans' === $d['durum'] ? __( 'Güncellemeler için lisans gerekli.', 'qrms' ) : __( 'Eklenti güncel.', 'qrms' );
+			if ( self::test_surumu_mu() ) {
+				$notlar = __( 'Bu bir test sürümüdür; güncelleme kapalıdır.', 'qrms' );
+			}
 			if ( isset( $d['neden'] ) && 'php_yetersiz' === $d['neden'] ) {
 				/* translators: %s: gereken PHP sürümü. */
 				$notlar = sprintf( __( 'Yeni sürüm PHP %s gerektiriyor; sunucunuzun PHP sürümünü yükseltin.', 'qrms' ), $d['requires_php'] );
@@ -355,6 +400,10 @@ class QRMS_Guncelleme {
 			return $cevap;
 		}
 		$on_ek = QRMS_License_Client::normalize_server_url( QRMS_License_Client::get_server_url() ) . self::INDIRME_YOLU;
+		$bizim = is_array( $hook_extra ) && isset( $hook_extra['plugin'] ) && self::BASENAME === $hook_extra['plugin'];
+		if ( self::test_surumu_mu() && ( $bizim || 0 === strpos( $paket, $on_ek ) ) ) {
+			return new WP_Error( 'qrms_test_surumu', __( 'Bu bir test sürümüdür; güncelleme kapalıdır.', 'qrms' ) );
+		}
 		if ( 0 !== strpos( $paket, $on_ek ) ) {
 			return $cevap;
 		}
@@ -419,7 +468,9 @@ class QRMS_Guncelleme {
 	 * @return array
 	 */
 	public static function satir_bilgisi( $meta, $dosya ) {
-		if ( self::BASENAME === $dosya && ! self::lisans_var() ) {
+		if ( self::BASENAME === $dosya && self::test_surumu_mu() ) {
+			$meta[] = esc_html__( 'Test sürümü: güncelleme kapalı', 'qrms' );
+		} elseif ( self::BASENAME === $dosya && ! self::lisans_var() ) {
 			$meta[] = esc_html__( 'Güncellemeler için lisans gerekli', 'qrms' );
 		}
 

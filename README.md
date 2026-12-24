@@ -83,6 +83,10 @@ bölümünde, davranışları değişmedi.
    (hemen görmek için WP'de Güncellemeler → "Tekrar kontrol et").
 4. Sorun çıkarsa **Geri çek**; düzeltip daha yüksek sürüm yayınlayın.
 
+**Test sürümü (`QRMS_TEST_SURUMU`):** `qr-menu-suite.php` içindeki sabit `true` iken güncelleme sunucusuna sorulmaz,
+önbellekte kalmış teklif gizlenir ve bu eklentinin paketi indirilmez; resmi sürüm test sürümünün üzerine yazamaz.
+Lisans doğrulaması aynen çalışır. **Resmi yayından önce `false` yapın**, yoksa o sürümü kuran siteler bir daha güncelleme görmez.
+
 Test: `php tests/guncelleme-test.php` (sahte HTTP).
 
 ## Sürüm notları

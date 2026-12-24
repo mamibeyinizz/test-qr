@@ -341,3 +341,42 @@ qrms_test(
 		QRMS_Guncelleme::$test_surum = null;
 	}
 );
+
+qrms_test(
+	'test sürümü: sunucuya sorulmaz, önbellekteki teklif gizlenir, paket indirilmez; lisans durumu etkilenmez',
+	function () {
+		qrms_gn_hazirla();
+		qrms_gn_cevap( qrms_gn_teklif() );
+		QRMS_Guncelleme::denetle();
+		qrms_assert_true( QRMS_Guncelleme::lisans_var(), 'lisans var' );
+
+		QRMS_Guncelleme::$test_surumu = true;
+		$GLOBALS['qrms_test']['http_calls'] = array();
+		$GLOBALS['qrms_test']['downloads']  = array();
+		$ad = 'qr-menu-suite/qr-menu-suite.php';
+
+		$t                         = qrms_gn_bos_transient();
+		$t->response               = array( $ad => (object) array( 'new_version' => '9.9.9' ), 'baska/baska.php' => (object) array() );
+		$yazilan                   = QRMS_Guncelleme::transient_ekle( clone $t );
+		$okunan                    = QRMS_Guncelleme::teklifi_gizle( clone $t );
+		qrms_assert_same( array( 'baska/baska.php' ), array_keys( $yazilan->response ), 'yazarken teklif yok, başka eklenti kalır' );
+		qrms_assert_same( array( 'baska/baska.php' ), array_keys( $okunan->response ), 'okurken eski teklif gizli' );
+		qrms_assert_same( false, QRMS_Guncelleme::teklifi_gizle( false ), 'boş değer bozulmaz' );
+		qrms_assert_same( null, QRMS_Guncelleme::denetle( true )['teklif'], 'zorla denetim de teklif vermez' );
+
+		$paket = 'https://qrmenuofficial.com/v1/download?t=AAA.BBB';
+		qrms_assert_true( is_wp_error( QRMS_Guncelleme::on_indirme( false, $paket, null, array() ) ), 'resmi paket reddedilir' );
+		qrms_assert_true( is_wp_error( QRMS_Guncelleme::on_indirme( false, 'https://baska.test/x.zip', null, array( 'plugin' => $ad ) ) ), 'başka kaynaktan güncelleme de reddedilir' );
+		qrms_assert_same( false, QRMS_Guncelleme::on_indirme( false, 'https://baska.test/x.zip', null, array( 'plugin' => 'baska/baska.php' ) ), 'başka eklenti etkilenmez' );
+		qrms_assert_same( array(), $GLOBALS['qrms_test']['http_calls'], 'güncelleme sunucusuna istek yok' );
+		qrms_assert_same( array(), $GLOBALS['qrms_test']['downloads'], 'indirme yok' );
+		qrms_assert_true( QRMS_Guncelleme::lisans_var(), 'lisans durumu aynı' );
+
+		QRMS_Guncelleme::init();
+		qrms_assert_false( empty( $GLOBALS['qrms_test']['actions']['site_transient_update_plugins'] ), 'okuma süzgeci bağlı' );
+		QRMS_Guncelleme::$test_surumu = null;
+		qrms_assert_contains( "define( 'QRMS_TEST_SURUMU', true );", file_get_contents( QRMS_PLUGIN_DIR . 'qr-menu-suite.php' ), 'bu repoda açık' );
+		QRMS_Guncelleme::$test_saat  = null;
+		QRMS_Guncelleme::$test_surum = null;
+	}
+);
