@@ -256,3 +256,49 @@ qrms_test(
 		qrms_assert_same( array(), $d['uyarilar'], 'uyarı yok' );
 	}
 );
+
+qrms_test(
+	'Paket Sipariş ayarı modülün kuralından geçer; rapor numarayı kontrol ettirir',
+	function () {
+		qrms_tasima_hazirla();
+		$ad = 'qrms_paket_siparis';
+		unset( $GLOBALS['qrms_test']['options'][ $ad ] );
+		qrms_assert_true( QRMS_Tasima::secenek_izinli( $ad ), 'pakete girer' );
+
+		$d = qrms_tasima_calistir(
+			array(),
+			array( $ad => array( 'enabled' => true, 'wa_numara' => '0532 123 45 67', 'min_tutar' => '-5', 'kapali_davranis' => 'x', 'buton_metni' => '<b>Sipariş</b>', 'bilinmeyen' => 'x' ) )
+		);
+		$y = get_option( $ad );
+		qrms_assert_same( array( '905321234567', true, 0.0, 'gizle', 'Sipariş' ), array( $y['wa_numara'], $y['enabled'], $y['min_tutar'], $y['kapali_davranis'], $y['buton_metni'] ), 'temizlenir' );
+		qrms_assert_false( isset( $y['bilinmeyen'] ), 'tanınmayan alan düşer' );
+		qrms_assert_same( array( 'nakit' => true, 'kart' => true, 'yemek_karti' => false ), $y['odeme'], 'eksik alan varsayılanla gelir' );
+		qrms_assert_same( 1, count( $d['uyarilar'] ), 'tek hatırlatma' );
+		qrms_assert_contains( 'WhatsApp numarasını kontrol edin', $d['uyarilar'][0], 'hatırlatma' );
+		qrms_assert_contains( '905321234567', $d['uyarilar'][0], 'numara gösterilir' );
+		unset( $GLOBALS['qrms_test']['options'][ $ad ] );
+	}
+);
+
+qrms_test(
+	'Paket Sipariş: eski, bozuk veya numarasız paket hedefteki numarayı silmez',
+	function () {
+		qrms_tasima_hazirla();
+		$ad     = 'qrms_paket_siparis';
+		$mevcut = array_merge( qrms_paket_siparis_varsayilan(), array( 'enabled' => true, 'wa_numara' => '905550000000' ) );
+		update_option( $ad, $mevcut );
+
+		$d = qrms_tasima_calistir( array(), array( 'blogname' => 'Yeni ad' ) );
+		qrms_assert_same( $mevcut, get_option( $ad ), 'eski paket' );
+		qrms_assert_same( array(), $d['uyarilar'], 'ayar gelmediyse hatırlatma yok' );
+		qrms_tasima_calistir( array(), array( $ad => 'bozuk' ) );
+		qrms_assert_same( $mevcut, get_option( $ad ), 'bozuk değer' );
+
+		foreach ( array( '', 'abc' ) as $numara ) {
+			qrms_tasima_calistir( array(), array( $ad => array( 'enabled' => false, 'wa_numara' => $numara, 'teslimat_notu' => 'Yeni not' ) ) );
+			$y = get_option( $ad );
+			qrms_assert_same( array( '905550000000', 'Yeni not' ), array( $y['wa_numara'], $y['teslimat_notu'] ), "numara korunur: '$numara'" );
+		}
+		unset( $GLOBALS['qrms_test']['options'][ $ad ], $GLOBALS['qrms_test']['options']['blogname'] );
+	}
+);

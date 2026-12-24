@@ -1724,6 +1724,8 @@ ayarlar yanlış kayda bağlı kalırdı; bu araç kimlikleri yeni siteye göre 
 - **Gruplar:** ayarlar · menü (ürün, kategori, alerjen) · galeri · sayfalar (+ gezinme
   menüleri, ön sayfa) · **QR masalar** (yalnız ad + slug; slug QR adresinde kullanılır,
   slug'a göre ekler/günceller, silmez) · diller ve çeviriler · bannerlar. Her biri ayrı seçilir.
+- **Paket Sipariş** (`qrms_paket_siparis`) ayarlar grubundadır; içe aktarırken modülün temizleme kuralından geçer,
+  rapor WhatsApp numarasının kontrol edilmesini hatırlatır. Paketteki numara boşsa hedefteki numara korunur.
 - **İletişim bilgileri** (`qrms_iletisim_options`) ayarlar grubundadır; içe aktarırken ayar ekranının temizleme
   kurallarından geçer. Pakette yoksa sitedeki bilgi değişmez.
 - **Kimlik eşleme:** `_thumbnail_id`, `_qmo_banner_gorsel_id`, `_qrmgm_attachment_id`; ayarlarda

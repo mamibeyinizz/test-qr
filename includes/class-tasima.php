@@ -126,7 +126,7 @@ class QRMS_Tasima {
 	public static function secenek_izinli( $ad ) {
 		$ad = (string) $ad;
 
-		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_ana_sayfa$|qrms_iletisim_options$|qrms_marka_kimligi$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
+		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_ana_sayfa$|qrms_iletisim_options$|qrms_marka_kimligi$|qrms_paket_siparis$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
 		if ( ! preg_match( $izin, $ad ) ) {
 			return false;
 		}
@@ -1589,6 +1589,33 @@ class QRMS_Tasima {
 	}
 
 	/**
+	 * Paketteki Paket Sipariş ayarını modülün temizleme kuralından geçirir.
+	 *
+	 * Paketteki numara boşsa bu sitenin numarası ve açık/kapalı durumu korunur.
+	 *
+	 * @param mixed $deger Paketteki değer.
+	 * @return array<string,mixed>|null Bozuk değerde null.
+	 */
+	private static function paket_siparis_temizle( $deger ) {
+		if ( ! is_array( $deger ) ) {
+			return null;
+		}
+		// Modül kapalı olabilir; dosya yalnız fonksiyon tanımlar, kanca kaydetmez.
+		require_once QRMS_PLUGIN_DIR . 'modules/qr-paket-siparis/includes/ayarlar.php';
+
+		$onceki = qrms_paket_siparis_ayarlar();
+		$girdi  = array_merge( qrms_paket_siparis_varsayilan(), $deger );
+		$temiz  = qrms_paket_siparis_sanitize( $girdi, $onceki );
+
+		if ( '' === $temiz['wa_numara'] && '' !== $onceki['wa_numara'] ) {
+			$temiz['wa_numara'] = $onceki['wa_numara'];
+			$temiz['enabled']   = ! empty( $onceki['enabled'] );
+		}
+
+		return $temiz;
+	}
+
+	/**
 	 * Slaytın veya kombinin ürünlerini bu sitedeki kimlikleriyle yazar; eşleşmeyeni çıkarıp raporlar.
 	 *
 	 * @param int   $yeni_id Bu sitedeki yazı kimliği.
@@ -1711,6 +1738,19 @@ class QRMS_Tasima {
 				if ( null === $deger ) {
 					continue; // Bozuk değer mevcut iletişim bilgisini silmesin.
 				}
+			}
+			if ( 'qrms_paket_siparis' === $ad ) {
+				$deger = self::paket_siparis_temizle( $deger );
+				if ( null === $deger ) {
+					continue; // Bozuk değer mevcut ayarı silmesin.
+				}
+				$d['uyarilar'][] = '' === $deger['wa_numara']
+					? __( 'Paket Sipariş ayarları aktarıldı. WhatsApp numarası boş: Paket Sipariş ekranından girip kontrol edin.', 'qrms' )
+					: sprintf(
+						/* translators: %s: WhatsApp number */
+						__( 'Paket Sipariş ayarları aktarıldı. WhatsApp numarasını kontrol edin: siparişler %s numarasına gider.', 'qrms' ),
+						$deger['wa_numara']
+					);
 			}
 			if ( QRMS_Ana_Sayfa::OPTION === $ad ) {
 				$deger = QRMS_Ana_Sayfa::iceri_al( $deger, $onceki_on, $onceki_ana );
