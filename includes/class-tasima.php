@@ -1591,12 +1591,15 @@ class QRMS_Tasima {
 	/**
 	 * Paketteki Paket Sipariş ayarını modülün temizleme kuralından geçirir.
 	 *
-	 * Paketteki numara boşsa bu sitenin numarası ve açık/kapalı durumu korunur.
+	 * Paket başka bir siteden geliyorsa modül kapalı aktarılır ve paketteki numara
+	 * alınmaz (siparişler başka işletmeye gitmesin); bu sitede kayıtlı numara korunur.
+	 * Aynı siteye geri yüklemede numara boşsa bu sitenin numarası ve durumu korunur.
 	 *
-	 * @param mixed $deger Paketteki değer.
+	 * @param mixed $deger     Paketteki değer.
+	 * @param bool  $ayni_site Paket bu siteden mi alındı?
 	 * @return array<string,mixed>|null Bozuk değerde null.
 	 */
-	private static function paket_siparis_temizle( $deger ) {
+	private static function paket_siparis_temizle( $deger, $ayni_site ) {
 		if ( ! is_array( $deger ) ) {
 			return null;
 		}
@@ -1607,12 +1610,40 @@ class QRMS_Tasima {
 		$girdi  = array_merge( qrms_paket_siparis_varsayilan(), $deger );
 		$temiz  = qrms_paket_siparis_sanitize( $girdi, $onceki );
 
-		if ( '' === $temiz['wa_numara'] && '' !== $onceki['wa_numara'] ) {
+		if ( ! $ayni_site ) {
+			$temiz['wa_numara'] = $onceki['wa_numara'];
+			$temiz['enabled']   = false;
+		} elseif ( '' === $temiz['wa_numara'] && '' !== $onceki['wa_numara'] ) {
 			$temiz['wa_numara'] = $onceki['wa_numara'];
 			$temiz['enabled']   = ! empty( $onceki['enabled'] );
 		}
 
 		return $temiz;
+	}
+
+	/**
+	 * Paket Sipariş ayarı için rapor satırı.
+	 *
+	 * @param string $numara      Aktarımdan sonra kayıtlı numara.
+	 * @param bool   $ayni_site   Paket bu siteden mi alındı?
+	 * @param string $kaynak_home Paketin alındığı site.
+	 * @return string
+	 */
+	private static function paket_siparis_raporu( $numara, $ayni_site, $kaynak_home ) {
+		if ( $ayni_site ) {
+			return '' === $numara
+				? __( 'Paket Sipariş ayarları aktarıldı. WhatsApp numarası boş: Paket Sipariş ekranından girip kontrol edin.', 'qrms' )
+				/* translators: %s: WhatsApp number */
+				: sprintf( __( 'Paket Sipariş ayarları aktarıldı. WhatsApp numarasını kontrol edin: siparişler %s numarasına gider.', 'qrms' ), $numara );
+		}
+
+		/* translators: %s: source site address */
+		$neden = sprintf( __( 'Paket başka bir siteden (%s) alındığı için Paket Sipariş kapalı aktarıldı ve paketteki WhatsApp numarası alınmadı.', 'qrms' ), $kaynak_home );
+
+		return $neden . ' ' . ( '' === $numara
+			? __( 'Paket Sipariş ekranından kendi numaranızı girip açın.', 'qrms' )
+			/* translators: %s: WhatsApp number */
+			: sprintf( __( 'Bu sitede kayıtlı numara korundu: %s. Kontrol edip açın.', 'qrms' ), $numara ) );
 	}
 
 	/**
@@ -1740,17 +1771,12 @@ class QRMS_Tasima {
 				}
 			}
 			if ( 'qrms_paket_siparis' === $ad ) {
-				$deger = self::paket_siparis_temizle( $deger );
+				$ayni_site = untrailingslashit( $kaynak['home'] ) === $hedef;
+				$deger     = self::paket_siparis_temizle( $deger, $ayni_site );
 				if ( null === $deger ) {
 					continue; // Bozuk değer mevcut ayarı silmesin.
 				}
-				$d['uyarilar'][] = '' === $deger['wa_numara']
-					? __( 'Paket Sipariş ayarları aktarıldı. WhatsApp numarası boş: Paket Sipariş ekranından girip kontrol edin.', 'qrms' )
-					: sprintf(
-						/* translators: %s: WhatsApp number */
-						__( 'Paket Sipariş ayarları aktarıldı. WhatsApp numarasını kontrol edin: siparişler %s numarasına gider.', 'qrms' ),
-						$deger['wa_numara']
-					);
+				$d['uyarilar'][] = self::paket_siparis_raporu( $deger['wa_numara'], $ayni_site, $kaynak['home'] );
 			}
 			if ( QRMS_Ana_Sayfa::OPTION === $ad ) {
 				$deger = QRMS_Ana_Sayfa::iceri_al( $deger, $onceki_on, $onceki_ana );

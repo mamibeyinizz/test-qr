@@ -267,7 +267,8 @@ qrms_test(
 
 		$d = qrms_tasima_calistir(
 			array(),
-			array( $ad => array( 'enabled' => true, 'wa_numara' => '0532 123 45 67', 'min_tutar' => '-5', 'kapali_davranis' => 'x', 'buton_metni' => '<b>Sipariş</b>', 'bilinmeyen' => 'x' ) )
+			array( $ad => array( 'enabled' => true, 'wa_numara' => '0532 123 45 67', 'min_tutar' => '-5', 'kapali_davranis' => 'x', 'buton_metni' => '<b>Sipariş</b>', 'bilinmeyen' => 'x' ) ),
+			untrailingslashit( home_url() )
 		);
 		$y = get_option( $ad );
 		qrms_assert_same( array( '905321234567', true, 0.0, 'gizle', 'Sipariş' ), array( $y['wa_numara'], $y['enabled'], $y['min_tutar'], $y['kapali_davranis'], $y['buton_metni'] ), 'temizlenir' );
@@ -295,10 +296,40 @@ qrms_test(
 		qrms_assert_same( $mevcut, get_option( $ad ), 'bozuk değer' );
 
 		foreach ( array( '', 'abc' ) as $numara ) {
-			qrms_tasima_calistir( array(), array( $ad => array( 'enabled' => false, 'wa_numara' => $numara, 'teslimat_notu' => 'Yeni not' ) ) );
+			qrms_tasima_calistir( array(), array( $ad => array( 'enabled' => false, 'wa_numara' => $numara, 'teslimat_notu' => 'Yeni not' ) ), untrailingslashit( home_url() ) );
 			$y = get_option( $ad );
 			qrms_assert_same( array( '905550000000', 'Yeni not' ), array( $y['wa_numara'], $y['teslimat_notu'] ), "numara korunur: '$numara'" );
 		}
 		unset( $GLOBALS['qrms_test']['options'][ $ad ], $GLOBALS['qrms_test']['options']['blogname'] );
+	}
+);
+
+qrms_test(
+	'Paket Sipariş: başka siteden gelen paket kapalı aktarılır, numarası alınmaz, rapor nedenini söyler',
+	function () {
+		$ad    = 'qrms_paket_siparis';
+		$paket = array( $ad => array( 'enabled' => true, 'wa_numara' => '905321111111', 'teslimat_notu' => 'Kaynak notu' ) );
+
+		qrms_tasima_hazirla();
+		unset( $GLOBALS['qrms_test']['options'][ $ad ] );
+		$d = qrms_tasima_calistir( array(), $paket );
+		$y = get_option( $ad );
+		qrms_assert_same( array( '', false, 'Kaynak notu' ), array( $y['wa_numara'], $y['enabled'], $y['teslimat_notu'] ), 'boş hedef' );
+		qrms_assert_contains( 'başka bir siteden (https://kaynak.test)', $d['uyarilar'][0], 'neden' );
+		qrms_assert_contains( 'kendi numaranızı girip açın', $d['uyarilar'][0], 'ne yapılacağı' );
+		qrms_assert_false( false !== strpos( $d['uyarilar'][0], '905321111111' ), 'kaynak numarası raporda yok' );
+
+		qrms_tasima_hazirla();
+		update_option( $ad, array_merge( qrms_paket_siparis_varsayilan(), array( 'enabled' => true, 'wa_numara' => '905550000000' ) ) );
+		$d = qrms_tasima_calistir( array(), $paket );
+		$y = get_option( $ad );
+		qrms_assert_same( array( '905550000000', false ), array( $y['wa_numara'], $y['enabled'] ), 'hedef numara korunur, kapalı' );
+		qrms_assert_contains( 'numara korundu: 905550000000', $d['uyarilar'][0], 'rapor' );
+
+		qrms_tasima_hazirla();
+		qrms_tasima_calistir( array(), $paket, untrailingslashit( home_url() ) . '/' );
+		$y = get_option( $ad );
+		qrms_assert_same( array( '905321111111', true ), array( $y['wa_numara'], $y['enabled'] ), 'aynı site: paketteki değer' );
+		unset( $GLOBALS['qrms_test']['options'][ $ad ] );
 	}
 );
