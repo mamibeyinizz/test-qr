@@ -865,6 +865,8 @@ function loadAll(ilkYukleme) {
     // Titreme yok: liste zaten doluysa eski sonuçlar yerinde kalır (soluklaşır) ve
     // yanıt gelince TEK seferde değiştirilir. Boş ekran yalnız ilk yüklemede görünür.
     var yenile = !!content.firstElementChild && !ilkYukleme;
+    // Sayfa HTML'iyle gelen menü: silinmez, devralınır; istek yalnız güncelliğini sorar.
+    var hazir = ilkYukleme ? (content.getAttribute('data-ozet') || '') : '';
     var params = {
         filters     : state.activeFilters,
         sort_by     : state.sortBy,
@@ -884,7 +886,9 @@ function loadAll(ilkYukleme) {
         return;
     }
 
-    if (yenile) {
+    if (hazir) {
+        menuyuDevral();
+    } else if (yenile) {
         content.classList.add('rma-content--yenileniyor');
         content.setAttribute('aria-busy', 'true');
     } else {
@@ -925,10 +929,14 @@ function loadAll(ilkYukleme) {
         lang        : rmaLang(),
         masa        : rmaMasa(),
         sid         : rmaSid,
-        ilk_yukleme : ilkYukleme ? '1' : ''
+        ilk_yukleme : ilkYukleme ? '1' : '',
+        ozet        : hazir
     }, function (res, status) {
         if (seq !== loadSeq) return;
         bitir();
+
+        // Menü zaten ekranda: aynıysa ya da istek başarısızsa olduğu gibi kalır.
+        if (hazir && (!res || !res.success || !res.data || res.data.ayni)) return;
 
         if (res && res.success && res.data) {
             try { sessionStorage.removeItem('rmaReloadGuard'); } catch (e) {}
@@ -968,6 +976,19 @@ function loadAll(ilkYukleme) {
             showEmpty(rmaText('loadError', 'Yükleme hatası oluştu. Lütfen sayfayı yenileyin.'));
         }
     });
+}
+
+/** Sunucudan hazır gelen listeyi (içerik + kategori düğmeleri) betiğe bağlar. */
+function menuyuDevral() {
+    var ilk = nav.querySelector('.rma-nav-btn');
+    loader.style.display = 'none';
+    state.activeSection = ilk ? ilk.getAttribute('data-slug') : '';
+    updateNavHeightVar();
+    recalcNavOffset();
+    measureSections();
+    onScroll();
+    restoreSearchValue();
+    watchContentSize();
 }
 
 function showEmpty(text) {
@@ -1228,10 +1249,12 @@ function rmaPrepImage(idx) {
     img.addEventListener('error', done, { once: true });
 }
 
-function rmaAnalitikDetay(id) {
+// onbellekten=true: detay önceden yüklendiği için sunucuya detay isteği gitmedi,
+// yani tıklama orada sayılmadı. tik=1 ile aynı istekte sayılması istenir.
+function rmaAnalitikDetay(id, onbellekten) {
     var an = window.qrmsAnalitikOnyuz;
     if (!an || typeof an.yaz !== 'function' || !id) return;
-    an.yaz('item_detail_open', { item_id: String(id) });
+    an.yaz('item_detail_open', { item_id: String(id), tik: onbellekten ? 1 : 0 });
 }
 
 // Açık kartın komşularını (önceki + sonraki) sessizce önceden yükle —
@@ -1249,6 +1272,7 @@ function rmaPrefetch(idx) {
 function rmaShow(idx) {
     var id = rmaIds[idx];
     if (id == null) return;
+    var onbellekten = !!rmaCache[id];
     rmaFetch(id, false, function (html) {
         if (html == null) return;
         var inner = qs('.rma-modal-inner', modal);
@@ -1257,7 +1281,7 @@ function rmaShow(idx) {
         rmaIdx = idx;
         rmaPrepImage(idx);
         rmaPrefetch(idx);
-        rmaAnalitikDetay(id);
+        rmaAnalitikDetay(id, onbellekten);
     });
 }
 
@@ -1283,6 +1307,7 @@ function rmaSwipe(step) {
 
     rmaBusy = true;
     var id = rmaIds[ni];
+    var onbellekten = !!rmaCache[id];
 
     // 1) mevcut kartı kayma yönünde savur + solup git
     modalBox.style.transition = 'transform .20s ' + RMA_EASE_OUT + ', opacity .20s ease-out';
@@ -1299,7 +1324,7 @@ function rmaSwipe(step) {
             if (inner) inner.innerHTML = html;
             modalBox.scrollTop = 0;
             rmaPrepImage(ni);
-            rmaAnalitikDetay(id);
+            rmaAnalitikDetay(id, onbellekten);
         }
         // 2) yeni kartı karşı tarafa ışınla (animasyonsuz)
         modalBox.style.transition = 'none';

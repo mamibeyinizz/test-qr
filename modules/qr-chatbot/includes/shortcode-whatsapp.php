@@ -84,6 +84,13 @@ if ( ! function_exists( 'qmo_wa_footer_bas' ) ) {
 			return;
 		}
 
+		// Paket Sipariş açıkken ve ziyaretçinin masa oturumu YOKKEN yüzen düğme
+		// basılmaz; masadaki müşteri düğmeyi her zaman görür. Kapalıyken aynı.
+		if ( function_exists( 'qrms_paket_siparis_aktif_mi' ) && qrms_paket_siparis_aktif_mi()
+			&& qrms_paket_siparis_ziyaretci_uygun_mu() ) {
+			return;
+		}
+
 		$numara = qmo_wa_numara_temizle( qmo_chatbot_ayar( 'qmo_wa_numara' ) );
 		if ( '' === $numara ) {
 			return;
@@ -137,6 +144,7 @@ if ( ! function_exists( 'qmo_wa_footer_bas' ) ) {
 			.qmo-wa-fab:hover,.qmo-wa-fab:focus-visible{transform:scale(1.08);box-shadow:0 6px 18px rgba(0,0,0,.45);color:#fff}
 			.qmo-wa-fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
 			@media (prefers-reduced-motion:reduce){.qmo-wa-fab{transition:none}}
+			body:has(#rma-modal.open) .qmo-wa-fab,body:has(#rma-panel-sheet.open) .qmo-wa-fab{display:none}
 		</style>
 		<a class="qmo-wa-fab <?php echo $sag ? 'is-right' : 'is-left'; ?>" href="<?php echo esc_url( $href ); ?>" target="_blank" rel="noopener noreferrer" aria-label="<?php echo esc_attr( $etiket ); ?>" title="<?php echo esc_attr( $etiket ); ?>" style="--qmo-wa-size:<?php echo (int) $boyut; ?>px;--qmo-wa-bottom:<?php echo (int) $alt; ?>px">
 			<?php echo qmo_wa_ikon_svg(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- sabit SVG. ?>

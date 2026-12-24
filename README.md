@@ -91,6 +91,13 @@ Test: `php tests/guncelleme-test.php` (sahte HTTP).
 
 ## Sürüm notları
 
+- **1.5.1** — Menü listesi artık sayfa HTML'iyle birlikte gelir (betik ya da ikinci istek kopsa da menü görünür; değişmediyse
+  tekrar indirilmez). Google Fonts ilk çizimi bekletmez. WhatsApp düğmesi ürün penceresinin üstüne binmez.
+- **1.5.0** — Yeni modül **Paket Sipariş** (masada olmayan müşteri, porsiyon/ekstra dahil, WhatsApp'tan sipariş; lisansta
+  `qr-paket-siparis` gerekir). Yorum: Google koşulsuz ödül ayarı, düşük puan e-posta uyarısı, ortak Wi-Fi'de masa bazlı
+  sınırlar, çalışan CSV dışa aktarma. Analiz: panel açılışlarının ve iptal edilen siparişlerin sayımı düzeltildi. Menü
+  Performansı: ciro sipariş anındaki fiyattan; birim fiyatı eksik reçete matrise girmez (reçeteler bir kez arka planda
+  yeniden hesaplanır). Sepet: kalıcı sipariş onayı ve "Siparişlerim". Header & Footer: duyuru çubuğu, tema rengi sızıntıları.
 - **1.4.0** — Faz C2b: WP güncelleme ekranından tek tıkla güncelleme (imzalı update-check, SHA-256/boyut doğrulamalı
   indirme, 12 sa önbellek / 1 sa geri çekilme, lisanssız teklif yok). `build/build-zip.sh` sürüm/kök denetimi + `.sha256`.
 
@@ -1437,6 +1444,34 @@ fiyatı → **adet**. Fire yüzdesi hesabın sonuna eklenir. Kullanıcının yaz
 sayı `QRMS_MM_Maliyet::sayi()` ile okunur — Türkçe klavyede ondalık ayracı
 virgüldür, "12,50" yazan kullanıcının maliyeti 12 TL'ye yuvarlanmamalı.
 
+#### Sürüm notu — doğruluk düzeltmeleri (S1, S3)
+
+**S1 — İptal edilen siparişler artık satış sayılmaz.** Rapor, aynı `order_id`
+için `order_cancelled` olayı bulunan siparişlerin `order_sent` satırlarını
+dışarıda bırakır (Öneri Raporu attribution sorgusuyla aynı tanım). İptal olayı
+sipariş bazlıdır; satır bazlı kısmi iptal yazılmadığı için desteklenmez.
+
+**S3 — Fiyatı girilmemiş malzeme artık 0 TL sayılmaz.** Reçetesinde fiyatsız
+malzeme olan ürünün maliyeti hesaplanamaz: maliyet kaydı silinir, ürün matrise
+alınmaz ve "Reçetede fiyatı eksik malzeme var" uyarısıyla listelenir. Malzeme
+fiyat formunda boş bırakılan alan "girilmemiş", bilinçli yazılan `0` / `0,00`
+"ücretsiz" demektir ve saklanır.
+
+**Bilinmesi gerekenler**
+
+- Bu düzeltme **eski 0 fiyatlı malzemeleri eksik gösterecek.** Eski sürüm `0`
+  yazılan fiyatı kaydetmiyordu; bu malzemeleri içeren reçeteli ürünler,
+  malzeme fiyatı Malzeme Fiyatları ekranında `0` olarak yeniden girilene kadar
+  matristen çıkar ve uyarı alır.
+- **`order_id`'siz eski satırlar iptalden etkilenmez.** İptal olayı siparişe
+  `order_id` ile bağlanır; bu alanı taşımayan eski `order_sent` satırları
+  iptal edilmiş olsa bile satış sayılmaya devam eder.
+- Yükseltmede reçeteli ürünlerin maliyeti **bir kez** yeniden hesaplanır
+  (`qrms_mm_recete_surum` option'ı). İş istekte değil, cron'da ve
+  `qrms_mm_toplu_sinir` (varsayılan 500) boyutunda parçalar hâlinde çalışır;
+  tamamen bitince option yazılır. `DISABLE_WP_CRON` açıksa Malzeme Fiyatları
+  ekranında "Fiyatları Kaydet" aynı yenilemeyi çalıştırır.
+
 #### Ekranlar
 
 Hub (4 kart) + Rapor + Ürün Maliyetleri + Malzeme Fiyatları + Ayarlar.
@@ -1672,7 +1707,8 @@ QR Menü › Görünüm › **Ana Sayfa**. Ön sayfanın tamamı bölüm listesi
   `templates/ana-sayfa.php` hazır metni basar. Kısa kodların render anındaki `wp_enqueue_style` çağrıları böylece
   `<head>` basılmadan çalışır: yalnız gereken stiller yüklenir, FOUC olmaz, satır içi stil ve JS verileri korunur.
 - **Varlıklar:** bu sayfada yalnız etkin temanın klasöründeki CSS/JS kuyruktan çıkar. Çekirdek, Ek CSS, temanın
-  `theme.json` stilleri ve diğer eklentiler kalır. Eklentinin Google Fonts istekleri tek adreste birleşir.
+  `theme.json` stilleri ve diğer eklentiler kalır. Eklentinin Google Fonts istekleri tek adreste birleşir. Tek adres de
+  ortak ertelemeden (`qmo_yazi_tipi_ertele`) geçer, ilk çizimi bekletmez.
 - **Görseller:** ilk ekrandaki görsel hemen, kalanı `loading="lazy"` yüklenir.
 - **"QR Sayfa" şablonu:** sayfa düzenleme ekranında Şablon listesindedir (header + içerik + footer). İçerikte
   `[hfb_header]` / `[hfb_footer]` varsa ikinci kez basılmaz. Bu şablonda tema stili yüklenmeye devam eder.

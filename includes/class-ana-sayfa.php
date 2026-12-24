@@ -107,6 +107,7 @@ final class QRMS_Ana_Sayfa {
 				'kod'      => 'restaurant_menu',
 				'ayar'     => 'qrms-rm-gorunum',
 				'genislik' => 'tam',
+				'gorsel'   => 3, // Menü HTML'iyle gelen ilk kartlar (bkz. trait-frontend.php, $ilk_html).
 			),
 			'galeri'          => array(
 				'ad'       => __( 'Galeri', 'qrms' ),

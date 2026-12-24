@@ -3463,12 +3463,12 @@ qrm_pro_reviews_table_exists();
 echo "\nYardımcılar\n";
 
 qrms_test(
-	'on üç modül slug\'ı ve Türkçe isimleri tanımlı',
+	'on dört modül slug\'ı ve Türkçe isimleri tanımlı',
 	function () {
 		$modules = QRMS_Helpers::get_modules();
 
-		qrms_assert_same( 13, count( QRMS_Helpers::MODULE_SLUGS ), 'slug sayısı' );
-		qrms_assert_same( 13, count( $modules ), 'isim sayısı' );
+		qrms_assert_same( 14, count( QRMS_Helpers::MODULE_SLUGS ), 'slug sayısı' );
+		qrms_assert_same( 14, count( $modules ), 'isim sayısı' );
 		qrms_assert_same( 'Servis Paneli', QRMS_Helpers::get_module_name( 'qr-servis-paneli' ), 'servis paneli adı' );
 		qrms_assert_same( 'Menü Performansı', QRMS_Helpers::get_module_name( 'qr-menu-muhendisligi' ), 'menü mühendisliği adı' );
 		qrms_assert_same( array_values( QRMS_Helpers::MODULE_SLUGS ), array_keys( $modules ), 'slug listesi' );
@@ -3645,6 +3645,25 @@ qrms_test(
 
 		qrms_assert_same( 'qr_aktif_masa', $kod['tag'], 'tag' );
 		qrms_assert_same( '[qr_aktif_masa]', $kod['usage'], 'usage' );
+	}
+);
+
+qrms_test(
+	'yan yana kısa kodların paragrafı açılır, düz metin olduğu gibi kalır',
+	function () {
+		qrms_assert_same(
+			'[hfb_header][restaurant_menu]',
+			QRMS_Shortcodes::paragraf_ac( '<p>[hfb_header][restaurant_menu]</p>' ),
+			'bitişik'
+		);
+		qrms_assert_same(
+			"[hfb_header]<br />\n[qr_menu_form key=\"r\"] [hfb_footer]",
+			QRMS_Shortcodes::paragraf_ac( "<p>[hfb_header]<br />\n[qr_menu_form key=\"r\"] [hfb_footer]</p>" ),
+			'satır sonlu ve parametreli'
+		);
+		foreach ( array( '<p>[gallery] metin [hfb_footer]</p>', '<p>[hfb_header] merhaba</p>', '<p>metin</p>' ) as $ham ) {
+			qrms_assert_same( $ham, QRMS_Shortcodes::paragraf_ac( $ham ), $ham );
+		}
 	}
 );
 
@@ -4149,5 +4168,31 @@ qrms_test(
 		qrms_assert_same( 'fıstık', RMA_Filtre::arama_olumsuz_kok( 'fıstıksız' ), 'fıstıksız' );
 		qrms_assert_same( 'gluten', RMA_Filtre::arama_olumsuz_kok( 'gluten-free' ), 'gluten-free' );
 		qrms_assert_same( '', RMA_Filtre::arama_olumsuz_kok( 'kebap' ), 'ek yok' );
+	}
+);
+
+qrms_test(
+	'ön yüz: Google Fonts ilk çizimi bekletmez, diğer stiller değişmez',
+	function () {
+		require_once QRMS_PLUGIN_DIR . 'modules/_qmo-ortak/ortak.php';
+		$g = "<link rel='stylesheet' id='x-css' href='https://fonts.googleapis.com/css2?family=Inter' media='all' />\n";
+		$y = qmo_yazi_tipi_ertele( $g, 'x', 'https://fonts.googleapis.com/css2?family=Inter', 'all' );
+		qrms_assert_contains( 'media="print" onload="this.onload=null;this.media=\'all\'"', $y, 'ertelendi' );
+		qrms_assert_contains( '<noscript><link', $y, 'betiksiz yedek' );
+		$d = "<link rel='stylesheet' id='y-css' href='https://site.test/a.css' media='all' />";
+		qrms_assert_same( $d, qmo_yazi_tipi_ertele( $d, 'y', 'https://site.test/a.css', 'all' ), 'yerel stil aynı' );
+	}
+);
+
+qrms_test(
+	'menü: ilk liste sayfa HTML\'iyle gelir, betik onu silmeden devralır',
+	function () {
+		$fe = file_get_contents( QRMS_PLUGIN_DIR . 'modules/restoran-menu/includes/trait-frontend.php' );
+		$aj = file_get_contents( QRMS_PLUGIN_DIR . 'modules/restoran-menu/includes/trait-ajax.php' );
+		$js = file_get_contents( QRMS_PLUGIN_DIR . 'modules/restoran-menu/assets/js/rma-frontend.js' );
+		qrms_assert_contains( '$this->ilk_menu_payload()', $fe, 'kısa kod ilk menüyü basar' );
+		qrms_assert_contains( 'data-ozet=', $fe, 'özet işareti' );
+		qrms_assert_contains( "'ayni' => true", $aj, 'değişmeyen menü ikinci kez indirilmez' );
+		qrms_assert_contains( 'if (hazir && (!res || !res.success || !res.data || res.data.ayni)) return;', $js, 'istek düşse de menü kalır' );
 	}
 );

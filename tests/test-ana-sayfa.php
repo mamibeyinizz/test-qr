@@ -426,6 +426,29 @@ qrms_test(
 		qrms_assert_contains( 'family=Playfair+Display:ital,wght@0,600;0,700;1,400', $url, 'italik birleşir' );
 		qrms_assert_contains( 'family=Lora:wght@400', $url, 'kalınlıksız aile' );
 		qrms_assert_contains( 'family=Roboto:wght@100..900', $url, 'aralık olduğu gibi kalır' );
+
+		// Tek adres de ortak ertelemeden geçer: ilk çizimi bekletmez.
+		require_once QRMS_PLUGIN_DIR . 'modules/_qmo-ortak/ortak.php';
+		$etiket = qmo_yazi_tipi_ertele( "<link rel='stylesheet' id='rma-fonts-css' href='" . $url . "' media='all' />", 'rma-fonts', $url, 'all' );
+		qrms_assert_contains( 'media="print" onload=', $etiket, 'birleşik adres ertelenir' );
+	}
+);
+
+qrms_test(
+	'menü bölümü: HTML ile gelen ilk üç kart görseli hemen yüklenir; menü aşağıdaysa tembel',
+	function () {
+		qrms_ana_sayfa_kod( 'restaurant_menu', str_repeat( '<img src="k" loading="lazy">', 5 ) );
+		qrms_ana_sayfa_kod( 'qmo_banner_slider', '<img src="b">' );
+		qrms_ana_sayfa_istegi( null );
+		$menu   = QRMS_Ana_Sayfa::yeni_bolum( 'menu' );
+		$banner = QRMS_Ana_Sayfa::yeni_bolum( 'banner' );
+
+		$tek = implode( '', QRMS_Ana_Sayfa::bolumleri_uret( array( $menu ) ) );
+		qrms_assert_same( array( 3, 2, 1 ), array( substr_count( $tek, 'loading="eager"' ), substr_count( $tek, 'loading="lazy"' ), substr_count( $tek, 'fetchpriority="high"' ) ), 'menü ilk bölüm' );
+
+		$iki = QRMS_Ana_Sayfa::bolumleri_uret( array( $banner, $menu ) );
+		qrms_assert_same( array( 1, 0 ), array( substr_count( $iki[0], 'loading="eager"' ), substr_count( $iki[1], 'loading="eager"' ) ), 'banner üstteyse öncelik onda' );
+		qrms_ana_sayfa_bitir();
 	}
 );
 
