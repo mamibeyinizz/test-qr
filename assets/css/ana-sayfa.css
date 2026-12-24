@@ -37,6 +37,19 @@ body.qrms-ana-sayfa img {
 	padding: 24px 16px 40px;
 }
 
+/* 1200px'lik kapsayıcı, menünün 100vw tam genişliğini kırpıyordu. Daha geniş ekranda
+   menü kapsayıcısını doldurur (blok grubundaki yöntemle aynı); telefonda tam genişlik kalır. */
+@media (min-width: 1201px) {
+	.qas-sayfa .rma-wrap {
+		width: 100%;
+		max-width: 100%;
+		left: auto;
+		right: auto;
+		margin-left: 0;
+		margin-right: 0;
+	}
+}
+
 .qas-gizli {
 	border: 0;
 	clip: rect(0 0 0 0);
