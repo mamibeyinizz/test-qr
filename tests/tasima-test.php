@@ -181,6 +181,15 @@ foreach ( array(
 	esit( false, QRMS_Tasima::ceviri_satiri_gecerli( $bozuk ), "geçersiz satır #$i" );
 }
 
+// 10b) Öne çıkan slaytın ürünleri.
+$bul = function ( $id ) {
+	return 7 === $id ? 70 : 0;
+};
+$meta = array( '_qmo_slide_urun_1' => array( '7' ), '_qmo_slide_urun_2' => array( '8' ), '_qmo_slide_urun_3' => array( '' ), '_qmo_slide_urun_5' => array( '7' ), 'rma_price' => array( '7' ) );
+esit( array( 'alanlar' => array( '_qmo_slide_urun_1' => 70, '_qmo_slide_urun_2' => 0, '_qmo_slide_urun_3' => 0 ), 'eslesmeyen' => array( 8 ) ), QRMS_Tasima::slayt_urunleri( $meta, $bul ), 'slayt ürünleri eşlenir, eşleşmeyen ayrılır' );
+esit( array( 'alanlar' => array(), 'eslesmeyen' => array() ), QRMS_Tasima::slayt_urunleri( array( 'rma_price' => array( '7' ) ), $bul ), 'alan yoksa dokunulmaz' );
+esit( array( 'alanlar' => array( '_qmo_slide_urun_1' => 0 ), 'eslesmeyen' => array() ), QRMS_Tasima::slayt_urunleri( array( '_qmo_slide_urun_1' => array( array( 'x' ) ) ), $bul ), 'bozuk değer hata vermez' );
+
 // 11) Masa satırı.
 foreach ( array( array( 'ad' => 'Masa 1', 'slug' => 'masa-1' ), array( 'ad' => 'VIP Salon', 'slug' => 'vip-salon' ), array( 'ad' => 'Ak\u0131ll\u0131', 'slug' => 'ak%c4%b1ll%c4%b1' ), array( 'ad' => '1', 'slug' => '1' ) ) as $m ) {
 	esit( true, QRMS_Tasima::masa_satiri_gecerli( $m ), 'masa geçerli: ' . $m['slug'] );

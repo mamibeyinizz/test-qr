@@ -1,0 +1,158 @@
+<?php
+/**
+ * Taşıma: içe aktarma adımlarının (yazılar + son) kimlik ve ayar testleri.
+ *
+ * Yükleyen: tests/test-suite.php — doğrudan çalıştırmayın.
+ *
+ * @package QR_Menu_Suite
+ */
+
+require_once QRMS_PLUGIN_DIR . 'includes/class-ana-sayfa.php';
+require_once QRMS_PLUGIN_DIR . 'includes/class-tasima.php';
+
+if ( ! function_exists( 'flush_rewrite_rules' ) ) {
+	function flush_rewrite_rules() {}
+}
+
+echo "\nTaşıma (içe aktarma adımları)\n";
+
+/**
+ * Paketteki tek yazı kaydı.
+ *
+ * @param int    $id    Kaynak kimliği.
+ * @param string $tip   Yazı tipi.
+ * @param string $ad    Başlık.
+ * @param array  $meta  Meta (anahtar => değer listesi).
+ * @return array
+ */
+function qrms_tasima_yazi( $id, $tip, $ad, array $meta = array() ) {
+	return array(
+		'id'       => $id,
+		'tip'      => $tip,
+		'durum'    => 'publish',
+		'baslik'   => $ad,
+		'slug'     => 'yazi-' . $id,
+		'icerik'   => '',
+		'ozet'     => '',
+		'ust'      => 0,
+		'sira'     => 0,
+		'tarih'    => '2026-01-01 00:00:00',
+		'meta'     => $meta,
+		'terimler' => array(),
+	);
+}
+
+/**
+ * Yazı ve son adımlarını gerçek kodla çalıştırır.
+ *
+ * @param array  $yazilar    Paketteki yazılar.
+ * @param array  $secenekler Paketteki ayarlar.
+ * @param string $home       Kaynak site adresi.
+ * @return array Son durum.
+ */
+function qrms_tasima_calistir( array $yazilar, array $secenekler = array(), $home = 'https://kaynak.test' ) {
+	global $wpdb;
+	$eski_wpdb = $wpdb;
+	$wpdb      = new class() {
+		public $posts = 'wp_posts';
+		public function update() {
+			return 1;
+		}
+	};
+
+	$d = array(
+		'paket'    => array(
+			'kaynak'     => array( 'home' => $home, 'uploads' => $home . '/wp-content/uploads' ),
+			'yazilar'    => $yazilar,
+			'secenekler' => $secenekler,
+			'ozel'       => array(),
+			'masalar'    => array(),
+		),
+		'faz'      => 'yazilar',
+		'imlec'    => 0,
+		'harita'   => array( 'terim' => array(), 'yazi' => array(), 'ek' => array(), 'medya' => array() ),
+		'uyarilar' => array(),
+		'sayac'    => array( 'yeni' => 0, 'guncel' => 0, 'masa' => 0 ),
+	);
+	foreach ( array( 'faz_yazilar', 'faz_son' ) as $faz ) {
+		$m = new ReflectionMethod( 'QRMS_Tasima', $faz );
+		$m->setAccessible( true );
+		$m->invokeArgs( null, array( &$d ) );
+	}
+	$wpdb = $eski_wpdb;
+
+	return $d;
+}
+
+/**
+ * Test sitesini boşaltır.
+ *
+ * @return void
+ */
+function qrms_tasima_hazirla() {
+	$GLOBALS['qrms_test']['posts']        = array();
+	$GLOBALS['qrms_test']['post_meta']    = array();
+	$GLOBALS['qrms_test']['post_types']   = array();
+	$GLOBALS['qrms_test']['next_post_id'] = 500;
+	for ( $i = 500; $i < 510; $i++ ) {
+		$GLOBALS['qrms_test']['post_types'][ $i ] = 'rma_menu_item';
+	}
+}
+
+qrms_test(
+	'slider: ürün kimlikleri eşlenir (ürün slayttan sonra gelse de), eşleşmeyen çıkar ve raporlanır',
+	function () {
+		qrms_tasima_hazirla();
+		// Slayt (12) üründen (20, 21) önce işlenir: 500 = slayt, 501/502 = ürünler.
+		$d = qrms_tasima_calistir(
+			array(
+				qrms_tasima_yazi( 12, 'qmo_slide', 'Şefin önerisi', array( '_qmo_slide_urun_1' => array( '21' ), '_qmo_slide_urun_2' => array( '99' ), '_qmo_slide_urun_4' => array( '20' ) ) ),
+				qrms_tasima_yazi( 20, 'rma_menu_item', 'Çorba' ),
+				qrms_tasima_yazi( 21, 'rma_menu_item', 'Pilav' ),
+			)
+		);
+		$meta = $GLOBALS['qrms_test']['post_meta'][500];
+
+		qrms_assert_same( array( 502, 501 ), array( $meta['_qmo_slide_urun_1'], $meta['_qmo_slide_urun_4'] ), 'yeni kimlikler, kutu sırası korunur' );
+		qrms_assert_false( isset( $meta['_qmo_slide_urun_2'] ), 'eşleşmeyen ürün listede yok' );
+		qrms_assert_same( 1, count( $d['uyarilar'] ), 'slayt başına tek uyarı' );
+		qrms_assert_contains( '"Şefin önerisi" slaydından 1 ürün çıkarıldı', $d['uyarilar'][0], 'rapor: slayt ve sayı' );
+		qrms_assert_contains( '99', $d['uyarilar'][0], 'rapor: kaynak ürün no' );
+	}
+);
+
+qrms_test(
+	'slider: ürün alanı olmayan eski paket hedefteki seçimi silmez',
+	function () {
+		qrms_tasima_hazirla();
+		$GLOBALS['qrms_test']['posts']            = array( 77 ); // Hedefte aynı slayt var.
+		$GLOBALS['qrms_test']['post_types'][77]   = 'qmo_slide';
+		$GLOBALS['qrms_test']['post_meta'][77]    = array( '_qmo_slide_urun_1' => 505 );
+		$d = qrms_tasima_calistir( array( qrms_tasima_yazi( 12, 'qmo_slide', 'Şefin önerisi' ) ) );
+		qrms_assert_same( 505, $GLOBALS['qrms_test']['post_meta'][77]['_qmo_slide_urun_1'], 'seçim duruyor' );
+		qrms_assert_same( array(), $d['uyarilar'], 'uyarı yok' );
+
+		// `meta` alanı hiç yoksa da hata vermez.
+		$y = qrms_tasima_yazi( 12, 'qmo_slide', 'Şefin önerisi' );
+		unset( $y['meta'] );
+		$d = qrms_tasima_calistir( array( $y ) );
+		qrms_assert_same( 505, $GLOBALS['qrms_test']['post_meta'][77]['_qmo_slide_urun_1'], 'meta alanı olmayan paket' );
+	}
+);
+
+qrms_test(
+	'slider: menüsüz paket — aynı siteye geri yüklemede kimlik korunur, başka sitede ve ürün olmayan kayda bağlanmaz',
+	function () {
+		qrms_tasima_hazirla();
+		$slayt = array( qrms_tasima_yazi( 12, 'qmo_slide', 'Slayt', array( '_qmo_slide_urun_1' => array( 505 ), '_qmo_slide_urun_2' => array( 900 ) ) ) );
+
+		$d = qrms_tasima_calistir( $slayt, array(), untrailingslashit( home_url() ) );
+		qrms_assert_same( 505, $GLOBALS['qrms_test']['post_meta'][500]['_qmo_slide_urun_1'], 'aynı site: ürün duruyor' );
+		qrms_assert_false( isset( $GLOBALS['qrms_test']['post_meta'][500]['_qmo_slide_urun_2'] ), 'ürün olmayan kayıt çıkar' );
+
+		qrms_tasima_hazirla();
+		$d = qrms_tasima_calistir( $slayt );
+		qrms_assert_false( isset( $GLOBALS['qrms_test']['post_meta'][500]['_qmo_slide_urun_1'] ), 'başka site: aynı numaralı ürüne bağlanmaz' );
+		qrms_assert_contains( '505, 900', $d['uyarilar'][0], 'ikisi de raporda' );
+	}
+);

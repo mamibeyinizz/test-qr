@@ -1691,7 +1691,8 @@ ayarlar yanlış kayda bağlı kalırdı; bu araç kimlikleri yeni siteye göre 
 - **Kimlik eşleme:** `_thumbnail_id`, `_qmo_banner_gorsel_id`, `_qrmgm_attachment_id`; ayarlarda
   `logo`, `bg_image`, `bg_image_wide`, `arkaplan_gorsel`, `gorsel_id` (görsel), `sayfa_id` (sayfa), `menu_id` (gezinme menüsü),
   `manual_ids` (ürün listesi); `page_on_front`; menü öğelerinin üst ve nesne
-  kimlikleri; galeri görselinin üst bölümü. İçerikteki ve JSON meta alanlarındaki görsel adresleri
+  kimlikleri; galeri görselinin üst bölümü; öne çıkan slaytın ürünleri (`_qmo_slide_urun_1..4`; eşleşmeyen ürün
+  slayttan çıkar ve uyarı listesine düşer). İçerikteki ve JSON meta alanlarındaki görsel adresleri
   (boyutlu varyantlar ve `\/` kaçışlı biçim dahil) yeni siteye çevrilir. Eşleşmeyen görsel kimliği
   `0` olur (yanlış görsele bağlanmaz) ve uyarı listesine düşer.
 - **Aynı paket tekrar yüklenirse** kayıtlar çoğalmaz: yazılar `_qrms_kaynak_id` + `_qrms_kaynak_home`,

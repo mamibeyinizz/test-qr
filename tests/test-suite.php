@@ -65,6 +65,7 @@ require_once __DIR__ . '/test-hfb-onbellek.php';
 require_once __DIR__ . '/test-varlik-yedegi.php';
 require_once __DIR__ . '/test-iletisim.php';
 require_once __DIR__ . '/test-ana-sayfa.php';
+require_once __DIR__ . '/test-tasima-eslesme.php';
 require_once __DIR__ . '/test-yorum-form-builder.php';
 require_once __DIR__ . '/test-reward-capability.php';
 require_once __DIR__ . '/test-ajax-403-status.php';
