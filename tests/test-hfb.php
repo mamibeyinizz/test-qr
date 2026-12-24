@@ -354,7 +354,7 @@ qrms_test(
 );
 
 qrms_test(
-	'aynı istekte ikinci kez render edilmez (Elementor çift çıktı freni)',
+	'aynı istekte ikinci kez render edilmez (çift çıktı freni)',
 	function () {
 		$hfb = qrms_hfb();
 
@@ -362,11 +362,6 @@ qrms_test(
 		$hfb->mark_rendered( 'header' );
 		qrms_assert_true( ! $hfb->should_render( 'header' ), 'ikinci çağrı engellenir' );
 		qrms_assert_true( $hfb->should_render( 'footer' ), 'footer ayrı sayılır' );
-
-		// Elementor yüklü değilken uyumluluk kontrolleri sessizce false döner.
-		qrms_assert_true( ! $hfb->elementor_loaded(), 'Elementor yok' );
-		qrms_assert_true( ! $hfb->elementor_is_edit_mode(), 'editör modu değil' );
-		qrms_assert_true( ! $hfb->theme_location_has_template( 'header' ), 'Theme Builder şablonu yok' );
 	}
 );
 

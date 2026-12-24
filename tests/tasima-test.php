@@ -27,10 +27,10 @@ foreach ( array( 'qrms_api_key', 'qrms_server_url', 'qrms_active_modules', 'qrms
 }
 
 // 2) Meta anahtarı.
-foreach ( array( '_thumbnail_id', 'rma_price', '_elementor_data', '_menu_item_type', '_wp_page_template', '_qmo_banner_gorsel_id' ) as $k ) {
+foreach ( array( '_thumbnail_id', 'rma_price', '_kurucu_data', '_menu_item_type', '_wp_page_template', '_qmo_banner_gorsel_id' ) as $k ) {
 	esit( true, QRMS_Tasima::meta_izinli( $k ), "meta izinli: $k" );
 }
-foreach ( array( '_edit_lock', '_wp_attached_file', '_wp_attachment_metadata', '_qrmgm_webp_path', '_qrmgm_webp_url', '_elementor_css', 'rma_views', '_qrms_kaynak_id', 'bad key', "x\ny", '' ) as $k ) {
+foreach ( array( '_edit_lock', '_wp_attached_file', '_wp_attachment_metadata', '_qrmgm_webp_path', '_qrmgm_webp_url', '_kurucu_css', '_kurucu_element_cache', '_kurucu_page_assets', '_kurucu_inline_svg', 'rma_views', '_qrms_kaynak_id', 'bad key', "x\ny", '' ) as $k ) {
 	esit( false, QRMS_Tasima::meta_izinli( $k ), "meta yasak: $k" );
 }
 
@@ -152,7 +152,13 @@ foreach ( array(
 $h = array( 'yazi' => array( 40 => 900, 313 => 901, 17 => 902 ), 'terim' => array( 1 => 50, 17 => 51 ) );
 esit( 900, QRMS_Tasima::ceviri_kimlik_cevir( 'product', 40, $h ), 'ürün kimliği eşlenir' );
 esit( 901, QRMS_Tasima::ceviri_kimlik_cevir( 'nav_menu', 313, $h ), 'menü öğesi kimliği eşlenir' );
-esit( 902, QRMS_Tasima::ceviri_kimlik_cevir( 'elementor', 17, $h ), 'sayfa kimliği eşlenir' );
+esit( 902, QRMS_Tasima::ceviri_kimlik_cevir( 'page', 17, $h ), 'sayfa kimliği eşlenir' );
+// Eski paket: sayfa başlığı başka tip adıyla gelir, sayfa tipine alınır; tanınmayan tipin öteki alanları atlanır.
+esit( 'page', QRMS_Tasima::ceviri_tipi( 'eski_tip', 'post_title' ), 'eski tipteki sayfa başlığı sayfa tipine alınır' );
+esit( 'eski_tip', QRMS_Tasima::ceviri_tipi( 'eski_tip', 'a1b2c3.title' ), 'eski tipin öteki alanları dokunulmaz' );
+esit( 'product', QRMS_Tasima::ceviri_tipi( 'product', 'title' ), 'ürün tipi dokunulmaz' );
+esit( 902, QRMS_Tasima::ceviri_kimlik_cevir( QRMS_Tasima::ceviri_tipi( 'eski_tip', 'post_title' ), 17, $h ), 'eski paketteki sayfa başlığı kimliği eşlenir' );
+esit( null, QRMS_Tasima::ceviri_kimlik_cevir( 'eski_tip', 17, $h ), 'tanınmayan tip atlanır' );
 esit( 51, QRMS_Tasima::ceviri_kimlik_cevir( 'category', 17, $h ), 'kategori terim kimliği eşlenir' );
 esit( 0, QRMS_Tasima::ceviri_kimlik_cevir( 'ui_string', 0, $h ), 'sabit metin 0 kalır' );
 esit( null, QRMS_Tasima::ceviri_kimlik_cevir( 'product', 99999, $h ), 'eşlenmeyen ürün atlanır (yanlış ürüne yazılmaz)' );

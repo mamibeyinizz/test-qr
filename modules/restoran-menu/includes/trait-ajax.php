@@ -325,8 +325,8 @@ trait RMA_Ajax_Trait {
 
             // Filtre YALNIZCA kendi sorgumuza uygulanır: aşağıdaki
             // 'rma_search' sorgu değişkeni imza görevi görür. Böylece bu
-            // arada çalışabilecek başka bir WP_Query (tema, eklenti,
-            // Elementor) yanlışlıkla etkilenmez.
+            // arada çalışabilecek başka bir WP_Query (tema, eklenti)
+            // yanlışlıkla etkilenmez.
             $base['rma_search'] = 1;
 
             // "glutensiz", "sütsüz": kökü bir alerjen/malzeme adıyla eşleşiyorsa o alerjeni

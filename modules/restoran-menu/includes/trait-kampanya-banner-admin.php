@@ -315,7 +315,6 @@ trait RMA_Kampanya_Banner_Admin_Trait {
             <div class="rma-kb-kisa-kod-govde">
                 <p class="description rma-desc">Banner'ın görünmesini istediğiniz sayfaya aşağıdaki kodu yapıştırın.</p>
                 <ul class="rma-kb-kisa-kod-nerede">
-                    <li><strong>Elementor:</strong> “Shortcode” widget'ına yapıştırın.</li>
                     <li><strong>WordPress editörü:</strong> “Kısa Kod” bloğuna yapıştırın.</li>
                 </ul>
                 <div class="rma-shortcode-row">

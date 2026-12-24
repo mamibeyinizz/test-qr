@@ -648,7 +648,7 @@ function qrm_pro_steps_css($v) {
         ['.qrm-summary-edit', 'background:none; border:none; color:' . $btn . '; font-size:13px; font-weight:600; cursor:pointer; text-decoration:underline; padding:0; margin-top:6px;'],
         ['.qrm-summary-edit:focus-visible', 'outline:2px solid ' . $btn . '; outline-offset:2px;'],
         ['.sr-only', 'position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;'],
-        // !important: bazı temalar/Elementor global stilleri `button` öğelerine
+        // !important: bazı temaların global stilleri `button` öğelerine
         // display değeri basıyor (ör. "tüm butonlar inline-flex görünsün");
         // bu, aşağıdaki gizleme/gösterme kurallarını !important olmadan ezip
         // "Geri" ve "Gönder" butonlarının aktif adımdan bağımsız her zaman

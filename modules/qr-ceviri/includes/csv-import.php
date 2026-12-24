@@ -276,6 +276,9 @@ if ( ! function_exists( 'rma_ceviri_satirlari_isle' ) ) {
 			$field     = isset( $satir[ $sabit['field'] ] ) ? trim( (string) $satir[ $sabit['field'] ] ) : '';
 			$item_id   = isset( $sabit['item_id'], $satir[ $sabit['item_id'] ] ) ? (int) $satir[ $sabit['item_id'] ] : 0;
 
+			// Eski dışa aktarımların sayfa başlıkları sayfa tipine alınır.
+			$item_type = rma_ceviri_satir_tipi( $item_type, $field );
+
 			$orijinal_csv = isset( $sabit['original_text'], $satir[ $sabit['original_text'] ] )
 				? (string) $satir[ $sabit['original_text'] ]
 				: '';

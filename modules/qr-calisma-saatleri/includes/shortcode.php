@@ -69,7 +69,7 @@ function qrms_cs_shortcode( $atts ) {
 	$only   = ( '1' === (string) $atts['today'] || 'true' === (string) $atts['today'] );
 
 	/*
-	 * Tam genişlik (100vw) Elementor boxed container / padding / max-width
+	 * Tam genişlik (100vw) kutulu düzenin container / padding / max-width
 	 * kısıtını ezer. Yönetim önizlemesi aynı kısa kodu dar bir kutuda
 	 * basar: orada kırılım uygulanmaz, kart kutuya sığar.
 	 */

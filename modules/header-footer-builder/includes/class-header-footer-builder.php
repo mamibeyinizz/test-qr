@@ -8,7 +8,6 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/trait-settings-page.php';
-require_once __DIR__ . '/trait-elementor.php';
 require_once __DIR__ . '/trait-admin.php';
 require_once __DIR__ . '/trait-frontend.php';
 require_once __DIR__ . '/trait-live-preview.php';
@@ -23,7 +22,6 @@ require_once __DIR__ . '/trait-live-preview.php';
 class QRMS_Header_Footer_Builder {
 
 	use QRMS_HFB_Settings_Page;
-	use QRMS_HFB_Elementor;
 	use QRMS_HFB_Admin;
 	use QRMS_HFB_Frontend;
 	use QRMS_HFB_Live_Preview;
@@ -145,8 +143,8 @@ class QRMS_Header_Footer_Builder {
 	/**
 	 * Bu istekte hangi bölümler render edildi.
 	 *
-	 * Aynı sayfada kısa kod iki kez bulunursa (ör. hem Elementor şablonunda
-	 * hem içerikte) ikinci çıktı basılmaz: mobil panel `id` çakışması ve
+	 * Aynı sayfada kısa kod iki kez bulunursa (ör. hem sayfa
+	 * şablonunda hem içerikte) ikinci çıktı basılmaz: mobil panel `id` çakışması ve
 	 * çift sticky header oluşmasın.
 	 *
 	 * @var array<string,bool>
@@ -459,12 +457,12 @@ class QRMS_Header_Footer_Builder {
 					array(
 						'tag'   => 'hfb_header',
 						'title' => __( 'Header', 'qrms' ),
-						'desc'  => __( 'Yapılandırılmış header bileşenini sayfaya yerleştirir. Elementor Shortcode widget\'ında kullanın.', 'qrms' ),
+						'desc'  => __( 'Yapılandırılmış header bileşenini sayfaya yerleştirir.', 'qrms' ),
 					),
 					array(
 						'tag'   => 'hfb_footer',
 						'title' => __( 'Footer', 'qrms' ),
-						'desc'  => __( 'Yapılandırılmış footer bileşenini sayfaya yerleştirir. Elementor Shortcode widget\'ında kullanın.', 'qrms' ),
+						'desc'  => __( 'Yapılandırılmış footer bileşenini sayfaya yerleştirir.', 'qrms' ),
 					),
 					array(
 						'tag'   => 'qrms_iletisim',

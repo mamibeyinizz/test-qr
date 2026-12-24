@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name: QR MENÜ
- * Description: Premium Elementor uyumlu, AJAX destekli restoran menü sistemi.
+ * Description: Premium, AJAX destekli restoran menü sistemi.
 
  * Version: 1.0
  * Author: QRmenuofficial
@@ -306,8 +306,3 @@ Restaurant_Menu_Automation::get_instance();
 RMA_Ingredient_Taxonomy::init();
 RMA_Urunum_Yok_Cron::init();
 RMA_Urunum_Yok_Badge::init();
-
-/* =====================================================================
-   ELEMENTOR WIDGET
-===================================================================== */
-require_once __DIR__ . '/includes/class-elementor-widget.php';

@@ -152,8 +152,8 @@ if ( ! function_exists( 'qrms_module_qr_ceviri_hub_durumlari' ) ) {
 		$urun  = function_exists( 'rma_ceviri_urun_tipleri' ) ? count( rma_ceviri_urun_tipleri() ) : 0;
 		$kat   = function_exists( 'rma_ceviri_taksonomiler' ) ? count( rma_ceviri_taksonomiler( 'category' ) ) : 0;
 		$aler  = function_exists( 'rma_ceviri_taksonomiler' ) ? count( rma_ceviri_taksonomiler( 'allergen' ) ) : 0;
-		$sayfa = function_exists( 'rma_ceviri_secili_elementor_sayfalari' )
-			? count( rma_ceviri_secili_elementor_sayfalari() )
+		$sayfa = function_exists( 'rma_ceviri_secili_sayfalar' )
+			? count( rma_ceviri_secili_sayfalar() )
 			: 0;
 		$kapsam_n = $urun + $kat + $aler + $sayfa;
 

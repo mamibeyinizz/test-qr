@@ -2,7 +2,7 @@
 /**
  * Modül: Header Footer Builder (header-footer-builder)
  *
- * Elementor kısa kod uyumlu header/footer oluşturucu. Ayarlar
+ * Kısa kodla basılan header/footer oluşturucu. Ayarlar
  * `hfb_header_options`, `hfb_footer_options` ve `hfb_hamburger_options`
  * option'larında tutulur. Kısa kodlar: [hfb_header], [hfb_footer].
  *

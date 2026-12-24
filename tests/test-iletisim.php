@@ -96,17 +96,17 @@ qrms_test(
 );
 
 qrms_test(
-	'Elementor max-width CSS ile ezilir, yatay kaydırma clip ile kesilir',
+	'kapsayıcı max-width CSS ile ezilir, yatay kaydırma clip ile kesilir',
 	function () {
 		$css = file_get_contents( QRMS_PLUGIN_DIR . 'modules/yorum-feedback/assets/css/frontend-form.css' );
 
 		qrms_assert_contains( 'width: 100vw', $css, '100vw' );
 		qrms_assert_contains( 'overflow-x: clip', $css, 'yatay kaydırma yok' );
-		qrms_assert_contains( 'max-width: 100% !important', $css, 'Elementor max-width ezilir' );
-		qrms_assert_contains( 'padding-left: 0 !important', $css, 'Elementor yatay padding ezilir' );
+		qrms_assert_contains( 'max-width: 100% !important', $css, 'max-width ezilir' );
+		qrms_assert_contains( 'padding-left: 0 !important', $css, 'yatay padding ezilir' );
 		qrms_assert_contains( '@media (max-width: 767px)', $css, 'mobil kırılım' );
 		qrms_assert_contains( '.qrm-form-fullbleed .qrm-input-group.half', $css, 'ikili alan class\'ı' );
-		qrms_assert_contains( 'qrms-contact-fullwidth', $css, 'native Elementor Form section class' );
+		qrms_assert_contains( 'qrms-contact-fullwidth', $css, 'kapsayıcı class' );
 		qrms_assert_contains( '.qrm-form-fullbleed .qrm-form-box', $css, 'kart kapsayıcıyı doldurur' );
 		qrms_assert_false( false !== strpos( $css, 'border-radius: 0' ), 'kart köşesi ezilmez' );
 	}

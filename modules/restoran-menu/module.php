@@ -3,7 +3,7 @@
  * Modül: Restoran Menü (restoran-menu)
  *
  * AJAX destekli restoran menüsü (`rma_menu_item` CPT, kategoriler, alerjenler,
- * filtreleme/arama, içe-dışa aktarma, öneriler, Elementor widget'ı) ve öne
+ * filtreleme/arama, içe-dışa aktarma, öneriler) ve öne
  * çıkan ürünler slider'ı + kombin ürün meta kutusu. Dosyalar 12-menu
  * deposundaki QR MENÜ eklentisinden aynen taşındı; burada yalnızca yükleme
  * bağlantısı ve suite menüsündeki sayfanın varlık kuyruğu var.
@@ -31,7 +31,7 @@ defined( 'ABSPATH' ) || exit;
  * QRMS_Module_Loader tarafından `plugins_loaded` (öncelik 20) sırasında
  * argümansız çağrılır. Taşınan dosyalar hook'larını dosya kapsamında
  * kaydettiği için require bilinçli olarak bu fonksiyonun içindedir: qr-menu.php
- * on trait'i, slider bootstrap'ını ve Elementor widget'ını yükler, sonunda
+ * on trait'i ve slider bootstrap'ını yükler, sonunda
  * `Restaurant_Menu_Automation::get_instance()` çağrısıyla tüm hook'lar kaydolur.
  * Bağlanılan kancaların hepsi (`init`, `admin_menu`, `admin_init`,
  * `wp_enqueue_scripts`, `wp_ajax_*`, kısa kodlar) plugins_loaded'dan sonra

@@ -505,7 +505,7 @@ bir kısa kod rehbere eklenmezse düşer.
 
 | Slug | İçerik | Yönetim sayfası |
 | --- | --- | --- |
-| `restoran-menu` | `rma_menu_item` CPT, `[restaurant_menu]` (gelişmiş filtreleme paneli), `[qmo_one_cikan_slider]`, `[qmo_banner_slider]` (`qmo_banner_slide` CPT + Kampanya Banner sihirbazı), toplu fiyat kampanyası, Elementor widget'ı | ✔ Hub + on ekran |
+| `restoran-menu` | `rma_menu_item` CPT, `[restaurant_menu]` (gelişmiş filtreleme paneli), `[qmo_one_cikan_slider]`, `[qmo_banner_slider]` (`qmo_banner_slide` CPT + Kampanya Banner sihirbazı), toplu fiyat kampanyası | ✔ Hub + on ekran |
 | `yorum-feedback` | Çoklu kriter yorumlar, Google yönlendirme + ödül kodları, dinamik form oluşturucu, `[qr_menu_reviews]`, `[qr_menu_contact]`, `[qr_menu_form]` | ✔ Hub + altı ayrı sayfa |
 | `qr-masa` | Masa kayıtları (CRUD + toplu oluşturma), masa QR adresleri, `[qr_aktif_masa]` | ✔ Masalar ekranı |
 | `qr-masa-oturum-guvenligi` | Sahte QR reddi, kilit ekranı, sayfa kilidi; uygulamanın REST uçlarının Firebase/şube yapılandırması | ✔ Hub + Oturum Limitleri / Firebase & Şube Ayarları |
@@ -1110,8 +1110,8 @@ dar ekranda sıkışıyordu — üç sorunun ortak kökü buydu.
 | Onay kutuları çekirdek 16px, satır tıklanamaz | Satırın tamamı tıklanabilir kutu, **min 48px**, checkbox 20px, `:focus-within` halkası |
 
 Aynı düzeltme kaynak/taksonomi seçim kutularına da uygulandı (aynı satır içi
-ızgaranın ikinci kopyasıydı); kaydırmalı listeler (bulunan metinler, Elementor
-sayfaları) dar ekranda tam genişliğe iner ve satırları 44px'e çıkar.
+ızgaranın ikinci kopyasıydı); kaydırmalı listeler (bulunan metinler,
+sayfalar) dar ekranda tam genişliğe iner ve satırları 44px'e çıkar.
 
 Sütun başlığı dar kalsın diye tabloda dil **kodu** yazar; kart görünümündeki
 etiket ise bayrak + dil adıdır — orada yer vardır ve "en" yerine "English"
@@ -1311,8 +1311,8 @@ seçimi bir yıl saklanır (`qrms_splash_lang`), dil seçmek splash'ı kapatmaz 
 
 #### Bilinmesi gerekenler
 
-- Ekran yalnızca **ana sayfada** basılır; Elementor editöründe ve Customizer
-  önizlemesinde basılmaz.
+- Ekran yalnızca **ana sayfada** basılır; Customizer önizlemesinde
+  basılmaz.
 - `button_padding` ve `button_font_size` option'ları v3.6'dan beri ön yüzü
   etkilemiyor (CTA'nın ölçüsü stylesheet'te sabit). Anahtarlar ve admin
   alanları veri kaybı olmasın diye korundu.
@@ -1659,13 +1659,13 @@ tek JSON dosyasıyla başka siteye aktarır. WordPress'in kendi dışa aktarmas�
 (option) taşımaz ve içerik taşısa bile görsel/menü/sayfa kimlikleri yeni sitede değiştiği için
 ayarlar yanlış kayda bağlı kalırdı; bu araç kimlikleri yeni siteye göre yeniden eşler.
 
-- **Gruplar:** ayarlar · menü (ürün, kategori, alerjen) · galeri · sayfalar (+ header/footer şablonu,
-  Elementor kiti, gezinme menüleri, ön sayfa) · **QR masalar** (yalnız ad + slug; slug QR adresinde kullanılır,
+- **Gruplar:** ayarlar · menü (ürün, kategori, alerjen) · galeri · sayfalar (+ gezinme
+  menüleri, ön sayfa) · **QR masalar** (yalnız ad + slug; slug QR adresinde kullanılır,
   slug'a göre ekler/günceller, silmez) · diller ve çeviriler · bannerlar. Her biri ayrı seçilir.
 - **Kimlik eşleme:** `_thumbnail_id`, `_qmo_banner_gorsel_id`, `_qrmgm_attachment_id`; ayarlarda
   `logo`, `bg_image`, `bg_image_wide`, `arkaplan_gorsel` (görsel), `menu_id` (gezinme menüsü),
-  `manual_ids` (ürün listesi); `page_on_front`, `elementor_active_kit`; menü öğelerinin üst ve nesne
-  kimlikleri; galeri görselinin üst bölümü. Elementor JSON'daki ve içerikteki görsel adresleri
+  `manual_ids` (ürün listesi); `page_on_front`; menü öğelerinin üst ve nesne
+  kimlikleri; galeri görselinin üst bölümü. İçerikteki ve JSON meta alanlarındaki görsel adresleri
   (boyutlu varyantlar ve `\/` kaçışlı biçim dahil) yeni siteye çevrilir. Eşleşmeyen görsel kimliği
   `0` olur (yanlış görsele bağlanmaz) ve uyarı listesine düşer.
 - **Aynı paket tekrar yüklenirse** kayıtlar çoğalmaz: yazılar `_qrms_kaynak_id` + `_qrms_kaynak_home`,

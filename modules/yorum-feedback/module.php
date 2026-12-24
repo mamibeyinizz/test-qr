@@ -194,9 +194,8 @@ function qrms_module_yorum_feedback_menu_label( $label, $slug ) {
 /**
  * İletişim / özel formların tam genişlik ve sütun CSS'i.
  *
- * Kısa kod stilleri satır içi basılır; bu dosya Elementor kapsayıcı
- * max-width/padding'ini ezer ve native Elementor Form section class'ını
- * (`qrms-contact-fullwidth`) destekler. Küçük bir dosya olduğu için
+ * Kısa kod stilleri satır içi basılır; bu dosya tam genişlik düzenini ve
+ * `qrms-contact-fullwidth` kapsayıcı class'ını taşır. Küçük bir dosya olduğu için
  * ön yüzde her zaman yüklenir — form olmayan sayfalarda maliyeti yok denecek kadar az.
  *
  * @return void

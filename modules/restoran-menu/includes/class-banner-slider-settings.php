@@ -43,7 +43,7 @@ class QMO_Banner_Slider_Settings {
      * dosyanın indirileceği (<picture><source media>). `<source media>`
      * yalnızca VIEWPORT sorgusu kabul eder; kapsayıcı sorgusu (@container)
      * yazılamaz. İkisi farklı referansa bakarsa çelişirler: dar bir
-     * Elementor kolonunda (kapsayıcı 500px, viewport 1200px) CSS mobil
+     * sütunda (kapsayıcı 500px, viewport 1200px) CSS mobil
      * oranı uygular ama tarayıcı masaüstü dosyasını indirir; masaüstü
      * kırpması mobil oranlı kutuya girer ve object-fit onu yanlardan keser.
      *

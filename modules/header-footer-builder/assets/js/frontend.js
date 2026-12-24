@@ -1,10 +1,10 @@
 /**
  * Header Footer Builder — ön yüz davranışı.
  *
- * Elementor notu: editör/önizleme çerçevesinde widget'lar AJAX ile yeniden
- * basılır ve DOMContentLoaded bir daha çalışmaz. Bu yüzden init idempotent
- * (data-hfb-ready) ve Elementor'un frontend kancalarına da bağlı. Editörde
- * gövde kaydırma kilidi kurulmaz — tuvalin kendi kaydırması bozulmasın.
+ * Paneldeki canlı önizleme HTML'i AJAX ile yeniden basar ve DOMContentLoaded
+ * bir daha çalışmaz. Bu yüzden init idempotent (data-hfb-ready) ve
+ * window.qrmsHfbBoot ile yeniden çağrılabilir. Önizleme sahnesinde gövde
+ * kaydırma kilidi kurulmaz — yönetim ekranının kaydırması bozulmasın.
  */
 (function () {
   'use strict';
@@ -15,21 +15,7 @@
   var hfbScrollLockCount = 0;
 
   function isEditor(wrap) {
-    if (wrap.querySelector('.hfb-header--editor')) {
-      return true;
-    }
-
-    if (wrap.closest && wrap.closest('#hfb-preview-stage')) {
-      return true;
-    }
-
-    try {
-      return !!(window.elementorFrontend &&
-        typeof window.elementorFrontend.isEditMode === 'function' &&
-        window.elementorFrontend.isEditMode());
-    } catch (e) {
-      return false;
-    }
+    return !!(wrap.closest && wrap.closest('#hfb-preview-stage'));
   }
 
   function getScrollbarWidth() {
@@ -460,21 +446,6 @@
   } else {
     boot(document);
   }
-
-  // Elementor editörü / önizlemesi: widget yeniden basıldığında tekrar bağla.
-  window.addEventListener('elementor/frontend/init', function () {
-    try {
-      if (window.elementorFrontend && window.elementorFrontend.hooks) {
-        window.elementorFrontend.hooks.addAction('frontend/element_ready/global', function ($scope) {
-          boot($scope && $scope[0] ? $scope[0] : document);
-        });
-      }
-    } catch (e) {
-      /* Elementor API'si beklenenden farklıysa sessizce standart init'e düş. */
-    }
-
-    boot(document);
-  });
 
   window.qrmsHfbBoot = boot;
 })();

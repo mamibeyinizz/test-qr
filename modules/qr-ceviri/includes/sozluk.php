@@ -91,6 +91,33 @@ if ( ! function_exists( 'rma_ceviri_sozluge_ekle' ) ) {
 }
 
 /**
+ * Satırları metin indeksi önceliğine göre sırala.
+ *
+ * Metin indeksinde aynı metnin SON okunan çevirisi kazanır; sorguda sıralama
+ * olmadığı için sonuç veritabanına kalıyordu. Artık tanınmayan (eski) tipler
+ * önce, sayfa satırları en son işlenir: aynı metinde sayfa çevirisi kazanır.
+ *
+ * @param object[] $satirlar Tablo satırları.
+ * @return object[]
+ */
+if ( ! function_exists( 'rma_ceviri_satirlari_sirala' ) ) {
+	function rma_ceviri_satirlari_sirala( $satirlar ) {
+		$tipler = array_flip( rma_ceviri_gecerli_tipler() );
+		$gruplar = array( array(), array(), array() );
+
+		foreach ( $satirlar as $satir ) {
+			if ( 'page' === $satir->item_type ) {
+				$gruplar[2][] = $satir;
+			} else {
+				$gruplar[ isset( $tipler[ $satir->item_type ] ) ? 1 : 0 ][] = $satir;
+			}
+		}
+
+		return array_merge( $gruplar[0], $gruplar[1], $gruplar[2] );
+	}
+}
+
+/**
  * Aktif dilin sözlüğü.
  *
  * @param string|null $lang Dil kodu; null ise geçerli dil.
@@ -130,7 +157,7 @@ if ( ! function_exists( 'rma_ceviri_sozluk' ) ) {
 
 		$sozluk = $bos;
 
-		foreach ( RMA_Ceviri_Tablo::dil_satirlari( $lang ) as $satir ) {
+		foreach ( rma_ceviri_satirlari_sirala( RMA_Ceviri_Tablo::dil_satirlari( $lang ) ) as $satir ) {
 			$anahtar = rma_ceviri_anahtar( $satir->item_type, $satir->item_id, $satir->field );
 
 			$sozluk['anahtar'][ $anahtar ] = $satir->translated_text;
@@ -146,6 +173,15 @@ if ( ! function_exists( 'rma_ceviri_sozluk' ) ) {
 				(string) $satir->original_text,
 				(string) $satir->translated_text
 			);
+
+			// Sayfa metinleri the_content/the_title'dan wptexturize'lı çıkar ("Şef'in" → "Şef&#8217;in").
+			if ( 'page' === $satir->item_type && function_exists( 'wptexturize' ) ) {
+				rma_ceviri_metin_indeksine_ekle(
+					$sozluk['metin'],
+					wptexturize( (string) $satir->original_text ),
+					(string) $satir->translated_text
+				);
+			}
 		}
 
 		set_transient( $transient, $sozluk, DAY_IN_SECONDS );
@@ -158,7 +194,7 @@ if ( ! function_exists( 'rma_ceviri_sozluk' ) ) {
 /**
  * Bir satırı metin indeksine işle.
  *
- * Orijinal HTML içeriyorsa (Elementor "editor" alanı, uzun açıklamalar) bütün
+ * Orijinal HTML içeriyorsa (zengin metin alanları, uzun açıklamalar) bütün
  * hâliyle tek bir metin düğümüne asla denk gelmez. Bu yüzden orijinal ve
  * çeviri aynı yöntemle metin düğümlerine ayrılıp sırayla eşlenir; düğüm
  * sayıları tutmuyorsa etiketsiz hâlleri eşlenir.

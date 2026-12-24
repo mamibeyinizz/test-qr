@@ -25,7 +25,7 @@ class QRMS_Admin_Shell {
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 		add_filter( 'admin_body_class', array( __CLASS__, 'body_class' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'render_open' ), -99999 );
-		// Panel ekranlarında başka eklentilerin reklam/anket bildirimleri (Elementor, UAE…) basılmaz.
+		// Panel ekranlarında başka eklentilerin reklam/anket bildirimleri basılmaz.
 		add_action( 'in_admin_header', array( __CLASS__, 'yabanci_bildirimleri_kaldir' ), PHP_INT_MAX );
 		add_action( 'admin_notices', array( __CLASS__, 'render_native_hybrid_back_link' ), 0 );
 		add_action( 'admin_footer', array( __CLASS__, 'render_close' ), 99999 );
@@ -829,7 +829,7 @@ class QRMS_Admin_Shell {
 	/**
 	 * Panel (kabuk) ekranlarında, bu eklentinin dışındaki kodun bildirimlerini kaldırır.
 	 *
-	 * Elementor'un "Web tasarımının geleceği", Ultimate Addons'un "Help shape the future" gibi
+	 * Sayfa kurucu ve eklenti paketlerinin "Help shape the future" gibi
 	 * reklam/anket kutuları restoran sahibinin panelini dolduruyordu. Bir geri çağrının
 	 * tanımlandığı dosya bu eklentinin klasöründe değilse kaldırılır (kendi lisans ve
 	 * kaydetme bildirimlerimiz kalır). Yalnız panel ekranlarını etkiler; WordPress

@@ -1,12 +1,10 @@
 /**
- * İletişim / özel formlar — tam genişlik (Elementor boxed layout ezer)
- * ve alan bazında sütun kontrolü.
+ * İletişim / özel formlar — tam genişlik ve alan bazında sütun kontrolü.
  *
- * Elementor Form widget'ının Column Width özelliği kısa kod formlarına
- * uygulanmaz. Sütun: `.qrm-input-group.half` (ikili) veya class'sız (tekli).
+ * Sütun: `.qrm-input-group.half` (ikili) veya class'sız (tekli).
  *
- * Native Elementor Form için section/container'a `qrms-contact-fullwidth`
- * class'ı eklenir; alan genişliği widget'taki Column Width ile ayarlanır.
+ * Bir kapsayıcıyı kutulu düzenden çıkarıp tam genişliğe almak için ona
+ * `qrms-contact-fullwidth` class'ı eklenir.
  */
 
 /* 100vw, dikey scrollbar genişliğini de saydığı için taşmayı clip ile kes. */
@@ -68,48 +66,14 @@ html body .qrm-wrap-gutter {
 	box-sizing: border-box;
 }
 
-/* Elementor section / container / widget max-width + yatay padding. */
-.elementor-section:has(.qrm-form-fullbleed) > .elementor-container,
-.elementor-column:has(.qrm-form-fullbleed),
-.elementor-widget:has(.qrm-form-fullbleed),
-.elementor-widget-container:has(.qrm-form-fullbleed),
-.elementor-shortcode:has(.qrm-form-fullbleed),
-.e-con:has(.qrm-form-fullbleed),
-.e-con-inner:has(.qrm-form-fullbleed),
-.qrms-contact-fullwidth,
-.qrms-contact-fullwidth > .elementor-container,
-.qrms-contact-fullwidth > .e-con-inner,
-.qrms-contact-fullwidth .elementor-widget-container {
-	max-width: 100% !important;
-	width: 100% !important;
-}
-
-.elementor-section:has(.qrm-form-fullbleed),
-.e-con:has(.qrm-form-fullbleed),
-.qrms-contact-fullwidth.elementor-section,
-.qrms-contact-fullwidth.e-con,
+/* Kapsayıcının max-width + yatay padding'i. */
 .qrms-contact-fullwidth {
-	--padding-left: 0px;
-	--padding-right: 0px;
-	--content-width: 100%;
-	--container-max-width: 100%;
-	--container-widget-width: 100%;
 	padding-left: 0 !important;
 	padding-right: 0 !important;
 	margin-left: 0 !important;
 	margin-right: 0 !important;
 	max-width: 100% !important;
 	width: 100% !important;
-}
-
-/* Editör iframe'inde 100vw yatay kaydırma yaratır. */
-.elementor-editor-active .qrm-form-fullbleed,
-.elementor-edit-area .qrm-form-fullbleed {
-	width: 100% !important;
-	max-width: 100% !important;
-	left: auto;
-	margin-left: 0 !important;
-	margin-right: 0 !important;
 }
 
 /* Beyaz kart: radius / gölge / iç boşluk korunur, kapsayıcıyı doldurur. */
@@ -147,10 +111,6 @@ html body .qrm-wrap-gutter {
 @media (max-width: 767px) {
 	.qrm-form-fullbleed .qrm-input-group.half {
 		flex: 1 1 100%;
-	}
-
-	.qrms-contact-fullwidth .elementor-field-group {
-		width: 100% !important;
 	}
 }
 

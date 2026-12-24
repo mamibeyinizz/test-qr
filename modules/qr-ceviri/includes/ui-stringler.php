@@ -337,7 +337,7 @@ if ( ! function_exists( 'rma_ceviri_gecerli_tipler' ) ) {
 			: array();
 
 		return array_merge(
-			array( 'product', 'category', 'allergen', 'nav_menu', 'ui_string', 'elementor' ),
+			array( 'product', 'category', 'allergen', 'nav_menu', 'ui_string', 'page' ),
 			array_keys( rma_ceviri_modul_tipleri() ),
 			$veri
 		);

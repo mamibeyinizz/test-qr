@@ -848,7 +848,7 @@ if ( ! function_exists( 'rma_ceviri_yetim_idleri_filtrele' ) ) {
  */
 if ( ! function_exists( 'rma_ceviri_yetim_tipleri' ) ) {
 	function rma_ceviri_yetim_tipleri() {
-		return array( 'form_field', 'cf_field', 'cf_form', 'product', 'category', 'allergen', 'nav_menu', 'elementor' );
+		return array( 'form_field', 'cf_field', 'cf_form', 'product', 'category', 'allergen', 'nav_menu', 'page' );
 	}
 }
 
@@ -916,7 +916,7 @@ if ( ! function_exists( 'rma_ceviri_canli_idler' ) ) {
 					(array) $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_type = 'nav_menu_item'" )
 				);
 
-			case 'elementor':
+			case 'page':
 				return array_map(
 					'intval',
 					(array) $wpdb->get_col( "SELECT ID FROM {$wpdb->posts} WHERE post_status != 'trash'" )

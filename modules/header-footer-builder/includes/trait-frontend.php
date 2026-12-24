@@ -150,46 +150,58 @@ trait QRMS_HFB_Frontend {
 	}
 
 	/**
-	 * İçerik veya Elementor verisinde kısa kod arar.
+	 * Sayfa içeriğinde kısa kod arar.
 	 *
 	 * `is_singular()` yalnızca geçerli isteğin TEKİL bir yazı/sayfa olduğu
 	 * durumları kapsar; ana sayfa (yazı listesi), arşivler, arama sonuçları
-	 * ve 404 gibi durumlarda taranacak tek bir `post_content` yoktur. Header
-	 * ve footer tam olarak bu sayfalarda da (hatta çoğunlukla SADECE
-	 * bunlarda) görünmesi gereken bileşenler olduğu için, bu durumlarda
-	 * tespit Elementor Pro Theme Builder şablon meta verisine bakılarak
-	 * yapılır (bkz. theme_builder_documents_contain()). Statik ön sayfa da
-	 * dahil gerçek tekil sayfalarda önceki davranış aynen korunur.
+	 * ve 404 gibi durumlarda taranacak tek bir `post_content` yoktur; orada
+	 * varlıklar kısa kod render edilirken yüklenir.
 	 *
 	 * @param string $tag Kısa kod etiketi.
 	 * @return bool
 	 */
 	private function page_has_hfb_shortcode( $tag ) {
-		if ( is_singular() ) {
-			$post = get_post();
+		$post = is_singular() ? get_post() : null;
 
-			if ( $post ) {
-				if ( has_shortcode( $post->post_content, $tag ) ) {
-					return true;
-				}
+		return $post && has_shortcode( $post->post_content, $tag );
+	}
 
-				if ( $this->elementor_loaded() ) {
-					$data = get_post_meta( $post->ID, '_elementor_data', true );
-					if ( $this->elementor_data_contains( $tag, $data ) ) {
-						return true;
-					}
-				}
-			}
-		}
+	/**
+	 * Bu bölüm bu istekte render edilmeli mi?
+	 *
+	 * Fren: aynı istekte ikinci kez çağrı. Site sahibi iki kez basmayı
+	 * bilerek isterse `qrms_hfb_should_render` filtresi son sözü söyler.
+	 *
+	 * @param string $section 'header' veya 'footer'.
+	 * @return bool
+	 */
+	public function should_render( $section ) {
+		$allowed = ! isset( $this->rendered[ $section ] ) || ! $this->rendered[ $section ];
 
-		return $this->theme_builder_documents_contain( $tag );
+		/**
+		 * Header/footer çıktısını son anda açıp kapatır.
+		 *
+		 * @param bool   $allowed Render edilsin mi?
+		 * @param string $section 'header' veya 'footer'.
+		 */
+		return (bool) apply_filters( 'qrms_hfb_should_render', $allowed, $section );
+	}
+
+	/**
+	 * Bölümü render edildi olarak işaretler.
+	 *
+	 * @param string $section 'header' veya 'footer'.
+	 * @return void
+	 */
+	public function mark_rendered( $section ) {
+		$this->rendered[ $section ] = true;
 	}
 
 	/**
 	 * Ortak ön yüz stili (tek dosya).
 	 *
 	 * Tüm kurallar `.hfb-header-wrap` / `.hfb-footer-wrap` altına
-	 * kapsanmıştır; Elementor'un kendi stilleriyle seçici çakışmaz.
+	 * kapsanmıştır; temanın kendi stilleriyle seçici çakışmaz.
 	 *
 	 * @return void
 	 */
@@ -378,16 +390,13 @@ trait QRMS_HFB_Frontend {
 		if ( ! empty( $opts['sticky'] ) && ! empty( $opts['sticky_hide_on_scroll'] ) ) {
 			$classes .= ' hfb-header--hide-on-scroll';
 		}
-		if ( $this->elementor_is_edit_mode() ) {
-			$classes .= ' hfb-header--editor';
-		}
 
 		$style = $this->header_css_vars( $opts, $hamburger );
 
 		ob_start();
 		?>
 		<div class="hfb-header-wrap" data-hfb="header"<?php echo $style ? ' style="' . esc_attr( $style ) . '"' : ''; ?>>
-			<?php if ( ! empty( $opts['skip_link'] ) && ! $this->elementor_is_edit_mode() ) : ?>
+			<?php if ( ! empty( $opts['skip_link'] ) ) : ?>
 				<a class="hfb-skip-link" href="#icerige-gec" data-hfb-skip><?php echo esc_html( $this->hfb_cevir_ui( __( 'İçeriğe geç', 'qrms' ) ) ); ?></a>
 			<?php endif; ?>
 			<?php echo $this->render_announce_bar( $opts ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- esc_* içeride. ?>
@@ -1027,7 +1036,7 @@ trait QRMS_HFB_Frontend {
 			return '';
 		}
 
-		$preview = is_admin() || $this->elementor_is_edit_mode();
+		$preview = is_admin();
 		$session = function_exists( 'qmo_oturum' ) ? qmo_oturum() : false;
 		$live    = $session && function_exists( 'qmo_asset_enqueue' );
 
@@ -1621,7 +1630,7 @@ trait QRMS_HFB_Frontend {
 	 * HFB chrome metni (aria, uyarı). item_type=ui_string — yeni tip yok.
 	 *
 	 * Adım 4 aria: splash tampon nitelik görmez; data-sp-attr + tüm diller
-	 * splash.js ile yazılır. HFB'de o JS yok; splash'e bağlamak Elementor
+	 * splash.js ile yazılır. HFB'de o JS yok; splash'e bağlamak HFB
 	 * çıktısını bozar. Sunucu rma_ceviri_modul ile basar (sepet/yorum);
 	 * frontend.js kapat etiketini PHP aria'sından okur.
 	 *

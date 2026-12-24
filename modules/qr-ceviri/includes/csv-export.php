@@ -160,15 +160,12 @@ if ( ! function_exists( 'rma_ceviri_csv_disa_aktar' ) ) {
 
 		$ayrac = ( isset( $_POST['ayrac'] ) && ',' === $_POST['ayrac'] ) ? ',' : ';';
 
-		// Elementor sayfa seçimi bu formdan geliyor; bir sonraki dışa aktarımda
+		// Sayfa seçimi bu formdan geliyor; bir sonraki dışa aktarımda
 		// hatırlansın diye seçeneğe de yazılıyor. Silinmiş ID'ler yazılmaz.
-		$secili = isset( $_POST['elementor_sayfalar'] )
-			? array_map( 'intval', (array) $_POST['elementor_sayfalar'] )
+		$secili = isset( $_POST['ceviri_sayfalar'] )
+			? array_map( 'intval', (array) $_POST['ceviri_sayfalar'] )
 			: array();
-		if ( function_exists( 'rma_ceviri_elementor_secimini_ele' ) ) {
-			$secili = rma_ceviri_elementor_secimini_ele( $secili );
-		}
-		update_option( 'rma_ceviri_elementor_sayfalar', $secili, false );
+		update_option( 'rma_ceviri_sayfalar', rma_ceviri_sayfa_secimini_ele( $secili ), false );
 
 		if ( function_exists( 'rma_ceviri_bellek_pay_ayir' ) ) {
 			rma_ceviri_bellek_pay_ayir();

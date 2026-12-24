@@ -195,8 +195,7 @@ function qrm_pro_get_theme_colors($settings) {
 /**
  * Alan sütun genişliği: yalnızca 'full' (tekli) veya 'half' (ikili).
  *
- * Elementor Form widget Column Width bu kısa kodlara uygulanmaz;
- * genişlik bu değerden CSS class `.half` ile üretilir.
+ * Genişlik bu değerden CSS class `.half` ile üretilir.
  *
  * @param mixed $value
  * @return string 'full'|'half'

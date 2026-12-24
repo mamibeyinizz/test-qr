@@ -416,7 +416,6 @@ qrms_test(
 		qrms_assert_contains( 'private function render_banner_shortcode_kutusu()', $banner, 'katlanır kutu' );
 		qrms_assert_contains( '<details class="rma-kb-kisa-kod">', $banner, 'details ile katlanır' );
 		qrms_assert_contains( 'Banner\'ı Sayfaya Ekle', $banner, 'başlık' );
-		qrms_assert_contains( 'Shortcode” widget', $banner, 'Elementor yönergesi' );
 		qrms_assert_contains( 'Kısa Kod” bloğuna', $banner, 'blok editör yönergesi' );
 		// autoplay="0" ipucu ana açıklamadan çıktı, ayarının yanında kaldı.
 		qrms_assert_contains( 'kısa kod bloğunda otomatik geçiş süresini sayfa bazında değiştirebilirsiniz', $banner, 'teknik ipucu ilgili alanın yanında' );
@@ -560,8 +559,8 @@ qrms_test(
 		/* CSS: MOBİL ORAN KURALI @media ALTINDA OLMALI, @container ALTINDA DEĞİL.
 		   Gerekçe: kutunun oranını belirleyen kırılım ile kısa kodun
 		   <source media> ile dosya seçtiği kırılım aynı referansa (viewport)
-		   bakmak zorunda. @container altında kalsaydı dar bir Elementor
-		   kolonunda kutu mobil orana geçer, tarayıcı masaüstü dosyasını
+		   bakmak zorunda. @container altında kalsaydı dar bir
+		   sütunda kutu mobil orana geçer, tarayıcı masaüstü dosyasını
 		   indirirdi. */
 		$css = file_get_contents( $dizin . 'frontend-banner-slider.css' );
 		qrms_assert_contains( 'var(--qmo-banner-oran-mobil, var(--qmo-banner-oran, 16 / 9))', $css, 'mobil oran CSS kuralı' );
@@ -1261,7 +1260,7 @@ qrms_test(
 		$css = file_get_contents( QRMS_PLUGIN_DIR . 'modules/restoran-menu/includes/frontend-banner-slider.css' );
 		$kod = file_get_contents( QRMS_PLUGIN_DIR . 'modules/restoran-menu/includes/shortcode-banner-slider.php' );
 
-		/* Senaryo: viewport 1200px, Elementor kolonu 500px.
+		/* Senaryo: viewport 1200px, sütun 500px.
 		   Eski hâlde @container (500 <= 720) eşleşip kutuyu mobil orana
 		   alıyor, <source media> (1200 > 720) eşleşmiyordu → mobil oranlı
 		   kutuya masaüstü kırpması giriyordu.

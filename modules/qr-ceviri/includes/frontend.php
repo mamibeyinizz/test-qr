@@ -6,7 +6,7 @@
  * metinlerini rma_translate_field() üzerinden KAYNAĞINDA çeviriyor. Bu
  * yüzden RMA'nın AJAX eylemlerinde tampon hiç kurulmaz.
  *
- * Sayfa tamponu açık kalır: tema, Elementor ve diğer eklentilerin bastığı
+ * Sayfa tamponu açık kalır: tema, sayfa içeriği ve diğer eklentilerin bastığı
  * metinler hâlâ ona muhtaç. RMA'nın kısa kod çıktısı tampondan geçse bile
  * eşleşme bulamaz — sözlük anahtarları Türkçe, o çıktı zaten çevrilmiş.
  * Tamamen kapatmak için yönetimdeki "Çıktı üzerinde çeviri" seçeneği.
@@ -208,7 +208,7 @@ if ( ! function_exists( 'rma_ceviri_menu_baslik' ) ) {
  * t()/t_field() sarmalayıcıları). Eğer sitedeki QR MENÜ eklentisi
  * güncellenmemişse bu sarmalayıcılar yoktur; kartlar rma_translate_field()
  * üzerinden GEÇMEZ. O durumda çıktı tamponunu kapatmak çeviriyi tamamen
- * durdurur — menü Türkçe kalır, Elementor metinleri çevrilir. Bu yüzden
+ * durdurur — menü Türkçe kalır, sayfa metinleri çevrilir. Bu yüzden
  * tamponu yalnızca entegrasyon gerçekten varken devre dışı bırakıyoruz.
  *
  * @return bool

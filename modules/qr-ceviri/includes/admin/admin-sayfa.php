@@ -4,7 +4,7 @@
  *
  * v1.7'deki renk ayarları ve aktif dil kutuları AYNEN korunuyor (aynı sayfa
  * slug'ı, aynı nonce, aynı seçenek adları). Altına CSV dışa/içe aktarma,
- * kaynak ayarları ve Elementor sayfa seçimi eklendi.
+ * kaynak ayarları ve sayfa seçimi eklendi.
  *
  * @package QRMenu_Ceviri
  */
@@ -234,7 +234,7 @@ if ( ! function_exists( 'rma_ceviri_durum_paneli' ) ) {
 		<?php if ( ! $rma_var ) : ?>
 			<div class="notice notice-warning inline"><p>
 				<strong>QR MENÜ eklentisi bulunamadı.</strong> Menü çevirisi için o eklentinin
-				etkin olması gerekiyor. Elementor/tema metinleri çıktı tamponuyla çevrilmeye
+				etkin olması gerekiyor. Sayfa/tema metinleri çıktı tamponuyla çevrilmeye
 				devam eder.
 			</p></div>
 		<?php elseif ( ! $entegre ) : ?>
@@ -435,8 +435,8 @@ if ( ! function_exists( 'rma_ceviri_tip_kaynak_adetleri' ) ) {
 				+ count( array_filter( array_map( 'trim', explode( "\n", $ek ) ) ) );
 		}
 
-		if ( function_exists( 'rma_ceviri_secili_elementor_sayfalari' ) ) {
-			$adet['elementor'] = count( rma_ceviri_secili_elementor_sayfalari() );
+		if ( function_exists( 'rma_ceviri_secili_sayfalar' ) ) {
+			$adet['page'] = count( rma_ceviri_secili_sayfalar() );
 		}
 
 		if ( function_exists( 'wp_count_posts' ) && function_exists( 'rma_ceviri_urun_tipleri' ) ) {
@@ -470,7 +470,7 @@ if ( ! function_exists( 'rma_ceviri_tip_etiketi' ) ) {
 			'allergen'  => 'Alerjenler',
 			'nav_menu'  => 'Menü linkleri (header/footer)',
 			'ui_string' => 'Sabit metinler (buton, etiket)',
-			'elementor' => 'Sayfa içerikleri (Elementor)',
+			'page'      => 'Sayfa ve yazı içerikleri',
 		);
 
 		if ( function_exists( 'rma_ceviri_modul_tipleri' ) ) {

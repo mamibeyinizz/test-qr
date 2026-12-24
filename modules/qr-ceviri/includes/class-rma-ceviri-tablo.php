@@ -8,7 +8,7 @@
  * Şemada spec'e ek olarak `original_text` sütunu var. Çıktı üzerinde metin
  * değiştirme yapabilmek için "orijinal metin → çeviri" eşlemesi gerekiyor;
  * `original_hash` tek yönlü olduğu için bunu veremez. Alternatifi her sayfa
- * yüklemesinde kaynakları (özellikle _elementor_data'yı) yeniden taramaktı —
+ * yüklemesinde kaynakları (özellikle sayfa içeriklerini) yeniden taramaktı —
  * çok pahalı.
  *
  * @package QRMenu_Ceviri
@@ -44,8 +44,8 @@ if ( ! class_exists( 'RMA_Ceviri_Tablo' ) ) {
 			$tablo   = self::tablo();
 			$collate = $wpdb->get_charset_collate();
 
-			// field 191: utf8mb4'te indekslenebilir en uzun VARCHAR. Elementor
-			// alan anahtarları ({widget_id}.{repeater}.{item_id}.{key}) uzun olabiliyor.
+			// field 191: utf8mb4'te indekslenebilir en uzun VARCHAR.
+			// Yönetici ayarlarının alan anahtarları uzun olabiliyor.
 			$sql = "CREATE TABLE {$tablo} (
 				id bigint(20) unsigned NOT NULL AUTO_INCREMENT,
 				item_id bigint(20) unsigned NOT NULL DEFAULT 0,
@@ -83,7 +83,7 @@ if ( ! class_exists( 'RMA_Ceviri_Tablo' ) ) {
 		 * REPLACE INTO satırı silip yeniden eklediği için id'yi değiştirirdi.
 		 *
 		 * @param int    $item_id     Post/term ID; sabit metinlerde 0.
-		 * @param string $item_type   product|category|allergen|nav_menu|ui_string|elementor|modül tipi.
+		 * @param string $item_type   product|category|allergen|nav_menu|ui_string|page|modül tipi.
 		 * @param string $field       Alan anahtarı.
 		 * @param string $lang        Hedef dil kodu ('tr' kabul edilmez).
 		 * @param string $orijinal    Orijinal (TR) metin.
@@ -198,6 +198,19 @@ if ( ! class_exists( 'RMA_Ceviri_Tablo' ) ) {
 				$harita[ $anahtar ][ $s->lang_code ] = $s->translated_text;
 			}
 
+			// Eski sürümde başka tip adıyla kaydedilmiş sayfa başlıkları da dolu gelsin;
+			// sayfa tipinde satırı olan dilde o satır geçerlidir.
+			foreach ( $satirlar as $s ) {
+				$tip = rma_ceviri_satir_tipi( $s->item_type, $s->field );
+				if ( $tip === $s->item_type ) {
+					continue;
+				}
+				$anahtar = rma_ceviri_anahtar( $tip, $s->item_id, $s->field );
+				if ( ! isset( $harita[ $anahtar ][ $s->lang_code ] ) ) {
+					$harita[ $anahtar ][ $s->lang_code ] = $s->translated_text;
+				}
+			}
+
 			return $harita;
 		}
 
@@ -298,6 +311,32 @@ if ( ! class_exists( 'RMA_Ceviri_Tablo' ) ) {
 					$wpdb->prepare(
 						"SELECT DISTINCT item_id FROM {$tablo} WHERE item_type = %s AND item_id > 0",
 						$tip
+					)
+				)
+			);
+		}
+
+		/**
+		 * Bir alanda çevirisi olan öğelerin ID'leri (tipten bağımsız, 0 hariç).
+		 *
+		 * @param string $field Alan.
+		 * @return int[]
+		 */
+		public static function alan_item_idleri( $field ) {
+			global $wpdb;
+
+			if ( ! self::tablo_var_mi() ) {
+				return array();
+			}
+
+			$tablo = self::tablo();
+
+			return array_map(
+				'intval',
+				(array) $wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT DISTINCT item_id FROM {$tablo} WHERE field = %s AND item_id > 0",
+						$field
 					)
 				)
 			);

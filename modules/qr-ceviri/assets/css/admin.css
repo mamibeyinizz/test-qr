@@ -77,7 +77,7 @@
 	color: #646970;
 }
 
-/* Kaydırmalı listelerde (bulunan metinler, Elementor sayfaları) satırlar
+/* Kaydırmalı listelerde (bulunan metinler, sayfalar) satırlar
    kutu değil düz satırdır; yine de 44px dokunma alanı korunur. */
 .qrc-wrap .qrc-check-block {
 	border: 0;

@@ -18,16 +18,11 @@
     box-sizing: border-box;
     overflow-x: hidden;
 }
-/* Elementor/Gutenberg içinde full-bleed (100vw/-50vw) hack'i KULLANILMAZ:
+/* Gutenberg grubu içinde full-bleed (100vw/-50vw) hack'i KULLANILMAZ:
    bu hesap, dikey scrollbar genişliğine ve en yakın konumlanmış
-   ebeveynin (Elementor editör iframe'i dahil) genişliğine göre kaydığı
-   için "Container %100 genişlik" seçiliyken bile pembe seçim outline'ı
-   ile gerçek render birbirini tutmuyordu. Elementor/Gutenberg'de widget
-   zaten kendi (kullanıcının 100% genişlik verdiği) kapsayıcısının içinde
-   olduğundan, sadece o kapsayıcıyı doldurmak yeterli ve tutarlıdır. */
-.elementor-widget-container .rma-wrap,
-.elementor-column .rma-wrap,
-.e-con .rma-wrap,
+   ebeveynin genişliğine göre kayar. Menü zaten (kullanıcının genişlik
+   verdiği) kapsayıcısının içinde olduğundan, sadece o kapsayıcıyı
+   doldurmak yeterli ve tutarlıdır. */
 .wp-block-group .rma-wrap {
     width: 100%;
     max-width: 100%;

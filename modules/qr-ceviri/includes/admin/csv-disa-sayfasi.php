@@ -50,7 +50,7 @@ if ( ! function_exists( 'rma_ceviri_csv_disa_formu' ) ) {
 				</tr>
 			</table>
 
-			<?php rma_ceviri_elementor_liste_alani(); ?>
+			<?php rma_ceviri_sayfa_liste_alani(); ?>
 
 			<button type="submit" class="button button-primary">Çeviri CSV'sini Dışa Aktar</button>
 		</form>

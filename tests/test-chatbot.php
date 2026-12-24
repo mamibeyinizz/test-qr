@@ -620,7 +620,7 @@ qrms_test(
 );
 
 qrms_test(
-	'admin, 404, login ve Elementor önizlemede otomatik enjeksiyon yok',
+	'admin, 404 ve login sayfasında otomatik enjeksiyon yok',
 	function () {
 		$GLOBALS['qrms_test']['logged_in'] = true;
 		$GLOBALS['qrms_test']['options'][ QMO_Oturum::OPT_KEY ] = 'test-hmac-anahtari-sepet-icin-yeterince-uzun';
@@ -640,10 +640,6 @@ qrms_test(
 		$GLOBALS['qrms_test']['is_login'] = true;
 		qrms_assert_false( qmo_chatbot_on_yuz_istegi_mi(), 'login' );
 		$GLOBALS['qrms_test']['is_login'] = false;
-
-		$_GET['elementor-preview'] = '1';
-		qrms_assert_false( qmo_chatbot_on_yuz_istegi_mi(), 'elementor önizleme' );
-		unset( $_GET['elementor-preview'] );
 	}
 );
 

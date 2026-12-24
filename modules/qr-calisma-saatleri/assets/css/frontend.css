@@ -296,16 +296,15 @@
 }
 
 /* ---------------------------------------------------------------------------
-   Tam genişlik (Elementor boxed container / padding / max-width ezmesi)
+   Tam genişlik (kutulu düzenin container / padding / max-width ezmesi)
 
-   Kısa kod çoğu sitede Elementor Shortcode widget'ı ile basılır. Boxed
-   section, Container max-width ve widget padding kenarlarda boşluk bırakır.
-   .qrms-cs--full, ebeveynin genişliğinden bağımsız olarak viewport'a
-   yayılır (klasik 100vw / calc(50% - 50vw) kırılımı).
+   Tema ve bloklar içeriği çoğu zaman sınırlı bir kutuya koyar, kenarlarda
+   boşluk kalır. .qrms-cs--full, ebeveynin genişliğinden bağımsız olarak
+   viewport'a yayılır (klasik 100vw / calc(50% - 50vw) kırılımı).
 
-   Bu CSS eklentinin frontend.css dosyasındadır — Elementor Custom CSS,
-   Görünüm → Özelleştir → Additional CSS veya tema style.css'e kopyalamaya
-   GEREK YOKTUR. Dar sütunda [qr_calisma_saatleri fullwidth="0"] kullanın.
+   Bu CSS eklentinin frontend.css dosyasındadır — Görünüm → Özelleştir →
+   Additional CSS veya tema style.css'e kopyalamaya GEREK YOKTUR. Dar
+   sütunda [qr_calisma_saatleri fullwidth="0"] kullanın.
 
    Yatay kaydırma: 100vw dikey scrollbar genişliğini de sayar. html'de
    overflow-x: clip bunu keser; kartın kendisi de taşmayı yutmaz.
@@ -335,33 +334,6 @@ html:has(.qrms-cs--full) {
 	html:has(.qrms-cs--full) {
 		overflow-x: clip;
 	}
-}
-
-/*
- * Elementor'un widget kutusu, klasik section container'ı ve yeni
- * Container (e-con) padding / max-width kuralları. Yalnızca bu kısa
- * kodun immediate sarmalayıcıları; kardeş widget'ların padding'ine
- * dokunulmaz. :has() ile üst ağaçtaki overflow:hidden kırılımı kesmesin.
- */
-.elementor-widget:has(.qrms-cs--full) > .elementor-widget-container,
-.elementor-shortcode:has(.qrms-cs--full) {
-	margin-left: 0 !important;
-	margin-right: 0 !important;
-	max-width: none !important;
-	padding-left: 0 !important;
-	padding-right: 0 !important;
-	width: 100% !important;
-}
-
-.elementor-widget:has(.qrms-cs--full),
-.elementor-widget-wrap:has(.qrms-cs--full),
-.elementor-column:has(.qrms-cs--full),
-.elementor-column-wrap:has(.qrms-cs--full),
-.elementor-container:has(.qrms-cs--full),
-.elementor-section:has(.qrms-cs--full),
-.e-con:has(.qrms-cs--full),
-.e-con-inner:has(.qrms-cs--full) {
-	overflow: visible !important;
 }
 
 /* Yönetim canlı önizlemesi: kırılım yok, kart kutuya sığar. */

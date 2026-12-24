@@ -13,7 +13,7 @@ trait QRMGM_Assets_Trait {
 	 * Kategori navigasyonu (filtre) CSS'i — ön yüz ve admin önizlemesi TEK
 	 * kaynaktan beslenir, aralarında renk/ölçü farkı oluşmaz.
 	 *
-	 * Tüm kurallar .qrmgm-gallery altında kapsanır; tema/Elementor'ün global
+	 * Tüm kurallar .qrmgm-gallery altında kapsanır; temanın global
 	 * button ve a kuralları sıfırlanır, hiçbir global seçici yazılmaz.
 	 */
 	private function nav_css(): string {

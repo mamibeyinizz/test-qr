@@ -121,7 +121,7 @@
 }
 
 .rma-nav-btn:hover { color: var(--rma-text); }
-/* Tema (Hello Elementor) `button:hover/:focus{background-color:#c36}` kuralı
+/* Bazı temaların `button:hover/:focus{background-color:#c36}` kuralı
    kategori etiketini pembeye boyuyordu: arka plan tema hover'ına bırakılmaz. */
 .rma-nav-btn:hover,
 .rma-nav-btn:focus,

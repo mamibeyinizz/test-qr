@@ -94,7 +94,7 @@ function qrm_cf_default_form_settings() {
         'success_message' => 'Formunuz bize ulaştı, teşekkür ederiz.',
         'show_title'      => 1,
         'title_align'     => 'left',   // left | center | right
-        // Kapalıyken form, bulunduğu Elementor sütununun/konteynerin genişliğini
+        // Kapalıyken form, bulunduğu sütunun/konteynerin genişliğini
         // doldurur (normal kutulu düzen). Açıksa .qrm-form-fullbleed ile
         // konteyneri delip 100vw'a (sayfa kenarına) yayılır — yalnızca gerçekten
         // kenardan kenara istenen basit/tekil formlar için (varsayılan kapalı;

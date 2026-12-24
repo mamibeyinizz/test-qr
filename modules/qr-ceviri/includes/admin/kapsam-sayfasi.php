@@ -2,8 +2,7 @@
 /**
  * Alt sayfa: Kapsam (qrms-cv-kapsam).
  *
- * Hangi post type / taxonomy / Elementor sayfalarının çeviri kaynağı
- * olacağı. Eski "Gelişmiş Ayarlar" kaynak seçiminin karşılığı. Kayıt
+ * Hangi post type / taxonomy / sayfaların çeviri kaynağı olacağı. Eski "Gelişmiş Ayarlar" kaynak seçiminin karşılığı. Kayıt
  * YALNIZCA bu adımın seçeneklerini yazar.
  *
  * @package QR_Menu_Suite
@@ -43,13 +42,10 @@ if ( ! function_exists( 'rma_ceviri_kapsami_kaydet' ) ) {
 		update_option( 'rma_ceviri_kategori_taks', $kategori_taks, false );
 		update_option( 'rma_ceviri_alerjen_taks', $alerjen_taks, false );
 
-		$secili = isset( $_POST['elementor_sayfalar'] )
-			? array_map( 'intval', (array) $_POST['elementor_sayfalar'] )
+		$secili = isset( $_POST['ceviri_sayfalar'] )
+			? array_map( 'intval', (array) $_POST['ceviri_sayfalar'] )
 			: array();
-		$secili = function_exists( 'rma_ceviri_elementor_secimini_ele' )
-			? rma_ceviri_elementor_secimini_ele( $secili )
-			: array_values( array_unique( $secili ) );
-		update_option( 'rma_ceviri_elementor_sayfalar', $secili, false );
+		update_option( 'rma_ceviri_sayfalar', rma_ceviri_sayfa_secimini_ele( $secili ), false );
 
 		if ( function_exists( 'rma_ceviri_onbellek_temizle' ) ) {
 			rma_ceviri_onbellek_temizle();
@@ -80,7 +76,7 @@ if ( ! function_exists( 'rma_ceviri_kapsam_alanlari' ) ) {
 				<td>
 					<?php rma_ceviri_secim_kutulari( 'rma_urun_tipleri', $post_tipleri, rma_ceviri_urun_tipleri() ); ?>
 					<p class="description">
-						Yazı, sayfa ve Elementor şablonları menü ürünü değildir; onların
+						Yazı ve sayfalar menü ürünü değildir; onların
 						metinleri aşağıdaki sayfa listesinden, sayfa başlıkları dahil çevrilir.
 					</p>
 				</td>
@@ -104,22 +100,17 @@ if ( ! function_exists( 'rma_ceviri_kapsam_alanlari' ) ) {
 	}
 }
 
-if ( ! function_exists( 'rma_ceviri_elementor_liste_alani' ) ) {
+if ( ! function_exists( 'rma_ceviri_sayfa_liste_alani' ) ) {
 
 	/**
-	 * "Ayrıca şu sayfaları dahil et" kutusu.
+	 * "Sayfalar ve yazılar" kutusu.
 	 *
 	 * Silinmiş sayfalar seçili kalamaz: liste mevcut içerikle süzülür.
 	 *
 	 * @return void
 	 */
-	function rma_ceviri_elementor_liste_alani() {
-		$liste  = function_exists( 'rma_ceviri_elementor_liste_ve_secili' )
-			? rma_ceviri_elementor_liste_ve_secili()
-			: array( rma_ceviri_elementor_sayfalari(), rma_ceviri_secili_elementor_sayfalari() );
-		$sayfalar = $liste[0];
-		$secili   = $liste[1];
-		$dustu    = isset( $liste[2] ) ? (int) $liste[2] : 0;
+	function rma_ceviri_sayfa_liste_alani() {
+		list( $sayfalar, $secili, $dustu ) = rma_ceviri_sayfa_liste_ve_secili();
 		?>
 		<?php if ( $dustu > 0 ) : ?>
 			<div class="notice notice-warning inline"><p>
@@ -128,15 +119,15 @@ if ( ! function_exists( 'rma_ceviri_elementor_liste_alani' ) ) {
 		<?php endif; ?>
 		<table class="form-table">
 			<tr>
-				<th>Ayrıca şu sayfaları dahil et</th>
+				<th>Sayfalar ve yazılar</th>
 				<td>
 					<?php if ( empty( $sayfalar ) ) : ?>
-						<em>Elementor ile düzenlenmiş içerik bulunamadı.</em>
+						<em>Sayfa ya da yazı bulunamadı.</em>
 					<?php else : ?>
 						<div class="qrc-scrollbox">
 							<?php foreach ( $sayfalar as $id => $baslik ) : ?>
 								<label class="qrc-check qrc-check-block">
-									<input type="checkbox" name="elementor_sayfalar[]" value="<?php echo (int) $id; ?>" <?php checked( in_array( (int) $id, $secili, true ) ); ?>>
+									<input type="checkbox" name="ceviri_sayfalar[]" value="<?php echo (int) $id; ?>" <?php checked( in_array( (int) $id, $secili, true ) ); ?>>
 									<span><?php echo esc_html( $baslik ); ?> <small class="qrc-muted">#<?php echo (int) $id; ?></small></span>
 								</label>
 							<?php endforeach; ?>
@@ -171,7 +162,7 @@ if ( ! function_exists( 'qrms_module_qr_ceviri_sayfa_kapsam' ) ) {
 		<form method="POST">
 			<?php wp_nonce_field( 'qrms_cv_save_kapsam', 'qrms_cv_kapsam_nonce' ); ?>
 			<?php rma_ceviri_kapsam_alanlari(); ?>
-			<?php rma_ceviri_elementor_liste_alani(); ?>
+			<?php rma_ceviri_sayfa_liste_alani(); ?>
 			<p class="submit">
 				<input type="submit" name="qrms_cv_kapsam_save" class="button button-primary button-large" value="Kapsamı kaydet">
 				<span class="description">Yalnızca bu sayfadaki kaynak seçimi kaydedilir.</span>

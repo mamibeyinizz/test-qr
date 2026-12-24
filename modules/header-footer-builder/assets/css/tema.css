@@ -257,12 +257,6 @@ html[data-qrms-tema] .qmo-sepet-root {
   --qmo-gold2: var(--qrms-t-accent);
 }
 
-/* Elementor sayfa konteynerlerinin düz renk zeminleri (görsel zeminler korunur). */
-html[data-qrms-tema] .elementor .e-con,
-html[data-qrms-tema] .elementor .elementor-section {
-  background-color: transparent !important;
-}
-
 /* Açık temada vurgu rengi dolgu olarak kullanılan yerlerde (aktif kategori, rozet) yazı beyaz. */
 html[data-qrms-tema="light"] .rma-nav-btn.active,
 html[data-qrms-tema="light"] .rma-badge.popular {

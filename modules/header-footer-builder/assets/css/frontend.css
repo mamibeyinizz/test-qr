@@ -6,7 +6,7 @@
  * bu değerleri ezer.
  *
  * Kapsam kuralı: her seçici `.hfb-header-wrap` veya `.hfb-footer-wrap`
- * altındadır. Böylece Elementor'un (ya da temanın) kendi kuralları ile
+ * altındadır. Böylece temanın kendi kuralları ile
  * seçici çakışması oluşmaz ve modülün CSS'i sayfaya sızmaz.
  */
 
@@ -48,12 +48,6 @@
   background: color-mix(in srgb, var(--hfb-header-bg, var(--hfb-ink)) 78%, transparent);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
-}
-
-/* Elementor editöründe sticky, tuvalin kaydırmasıyla çakışıyor. */
-.hfb-header--editor {
-  position: relative;
-  top: auto;
 }
 
 .hfb-header__inner {
@@ -1524,7 +1518,7 @@ body:has(.hfb-footer__call-wrap .hfb-footer__call--warn):not(.wp-admin) {
  * Kırılımlar ekran değil KAP genişliğine bağlı. İki kazancı var:
  * (1) yönetimdeki önizleme sahnesi 390px'e daraltıldığında header gerçekten
  *     hamburger'a çöker — mobil görünüm ekranda test edilebilir;
- * (2) header dar bir Elementor sütununa konursa da doğru davranır.
+ * (2) header dar bir sütuna konursa da doğru davranır.
  * `container-type` header'da <header> üzerindedir, footer'da sütunları
  * saran `.hfb-footer__cq` üzerindedir; sabit konumlu mobil panel ve
  * garson/hesap çubuğu bu kapların DIŞINDA kalır, böylece `position: fixed`

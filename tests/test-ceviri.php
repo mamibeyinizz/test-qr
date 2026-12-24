@@ -96,7 +96,7 @@ qrms_test(
 	function () {
 		$tipler = rma_ceviri_gecerli_tipler();
 
-		foreach ( array( 'product', 'category', 'allergen', 'nav_menu', 'ui_string', 'elementor' ) as $eski ) {
+		foreach ( array( 'product', 'category', 'allergen', 'nav_menu', 'ui_string', 'page' ) as $eski ) {
 			qrms_assert_true( in_array( $eski, $tipler, true ), $eski . ' duruyor' );
 		}
 		foreach ( array( 'splash', 'hours', 'chat', 'cart', 'review', 'gallery', 'lock' ) as $yeni ) {
@@ -356,7 +356,9 @@ require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/admin/csv-ice-sayfasi
 require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/admin/sistem-durumu-sayfasi.php';
 require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/admin/admin-sayfa.php';
 require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/csv-export.php';
-require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/elementor-tarama.php';
+require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/degistirici.php';
+require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/sozluk.php';
+require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/includes/sayfa-tarama.php';
 require_once QRMS_PLUGIN_DIR . 'modules/qr-ceviri/module.php';
 
 if ( ! function_exists( 'rma_ceviri_hedef_diller' ) ) {
@@ -558,7 +560,7 @@ qrms_test(
 		$_POST = array(
 			'qrms_cv_kapsam_save' => '1',
 			'rma_urun_tipleri'    => array(),
-			'elementor_sayfalar'  => array( 10, 99 ),
+			'ceviri_sayfalar'     => array( 10, 99 ),
 		);
 
 		ob_start();
@@ -567,16 +569,16 @@ qrms_test(
 
 		qrms_assert_same( array( 'tr', 'en', 'fr' ), get_option( 'qrmenu_active_langs' ), 'diller duruyor' );
 		qrms_assert_same( 'Dokunma', get_option( 'rma_ceviri_ek_metinler' ), 'sabit duruyor' );
-		qrms_assert_same( array( 10 ), get_option( 'rma_ceviri_elementor_sayfalar' ), 'silinmiş düştü' );
+		qrms_assert_same( array( 10 ), get_option( 'rma_ceviri_sayfalar' ), 'silinmiş düştü' );
 	}
 );
 
 qrms_test(
-	'Elementor seçim süzgeci silinmiş ID\'yi düşürür, duranı tutar',
+	'Sayfa seçim süzgeci silinmiş ID\'yi düşürür, duranı tutar',
 	function () {
 		qrms_assert_same(
 			array( 5, 8 ),
-			rma_ceviri_elementor_secimini_ele( array( 5, 8, 9 ), array( 5, 8 ) ),
+			rma_ceviri_sayfa_secimini_ele( array( 5, 8, 9 ), array( 5, 8 ) ),
 			'liste kümesi'
 		);
 
@@ -586,9 +588,67 @@ qrms_test(
 
 		qrms_assert_same(
 			array( 3 ),
-			rma_ceviri_elementor_secimini_ele( array( 3, 4, 0 ) ),
+			rma_ceviri_sayfa_secimini_ele( array( 3, 4, 0 ) ),
 			'durum süzmesi'
 		);
+	}
+);
+
+qrms_test(
+	'sayfa içeriği metin düğümlerine ayrılır; kısa kod, adres ve sayı alınmaz',
+	function () {
+		add_shortcode( 'ornek_kisa_kod', '__return_empty_string' );
+
+		$satirlar = rma_ceviri_sayfa_icerigi_tara(
+			'<!-- wp:paragraph --><p>Taze &amp; <strong>günlük</strong></p><!-- /wp:paragraph -->'
+			. '[ornek_kisa_kod id="3"] [Yeni] ürün <a href="#">https://ornek.test</a> <p>12,50</p><script>var x="gizli";</script>'
+		);
+
+		qrms_assert_same( array( 'Taze &', 'günlük', '[Yeni] ürün' ), array_values( $satirlar ), 'metinler' );
+		foreach ( array_keys( $satirlar ) as $alan ) {
+			qrms_assert_true( 1 === preg_match( '/^content\.[0-9a-f]{12}$/', $alan ), 'alan anahtarı: ' . $alan );
+		}
+
+		// Paragrafın yeri değişince alan anahtarı (ve çevirisi) değişmez.
+		$ters = rma_ceviri_sayfa_icerigi_tara( '<p>günlük</p><p>Taze &amp; </p>' );
+		qrms_assert_same( array( 'günlük', 'Taze &' ), array_values( array_intersect_key( $ters, $satirlar ) ), 'anahtar kararlı' );
+	}
+);
+
+qrms_test(
+	'eski tipteki sayfa başlığı sayfa tipine alınır, öteki satırlara dokunulmaz',
+	function () {
+		qrms_assert_same( 'page', rma_ceviri_satir_tipi( 'eski_tip', 'post_title' ), 'başlık' );
+		qrms_assert_same( 'eski_tip', rma_ceviri_satir_tipi( 'eski_tip', 'a1b2.title' ), 'öteki alan' );
+		qrms_assert_same( 'product', rma_ceviri_satir_tipi( 'product', 'title' ), 'ürün' );
+		qrms_assert_false( in_array( 'eski_tip', rma_ceviri_gecerli_tipler(), true ), 'tanınmayan tip içe aktarılmaz' );
+	}
+);
+
+qrms_test(
+	'metin indeksi: aynı metinde sayfa çevirisi okuma sırasından bağımsız kazanır',
+	function () {
+		$satir = static function ( $tip, $ceviri, $metin = 'Hakkımızda' ) {
+			return (object) array(
+				'item_type'       => $tip,
+				'original_text'   => $metin,
+				'translated_text' => $ceviri,
+			);
+		};
+		$eski   = $satir( 'eski_tip', 'Old' );
+		$sayfa  = $satir( 'page', 'About us' );
+		$sabit  = $satir( 'ui_string', 'About' );
+		$yalniz = $satir( 'eski_tip', 'Only old', 'Yalnız eski' );
+
+		foreach ( array( array( $eski, $sayfa, $sabit, $yalniz ), array( $sayfa, $sabit, $yalniz, $eski ), array( $sabit, $yalniz, $eski, $sayfa ) ) as $sira => $satirlar ) {
+			$indeks = array();
+			foreach ( rma_ceviri_satirlari_sirala( $satirlar ) as $s ) {
+				rma_ceviri_metin_indeksine_ekle( $indeks, $s->original_text, $s->translated_text );
+			}
+			qrms_assert_same( 'About us', $indeks['Hakkımızda'], 'sayfa kazanır #' . $sira );
+			qrms_assert_same( 'Only old', $indeks['Yalnız eski'], 'eski satır tek başınaysa çalışır #' . $sira );
+			qrms_assert_same( 4, count( rma_ceviri_satirlari_sirala( $satirlar ) ), 'satır düşmez #' . $sira );
+		}
 	}
 );
 

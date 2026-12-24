@@ -54,7 +54,7 @@ if ( ! function_exists( 'rma_ceviri_html_parcala' ) ) {
 /**
  * Bir HTML parçasındaki çevrilebilir metin düğümleri (kırpılmış, boşlar atılmış).
  *
- * Sözlük kurulurken HTML içeren orijinalleri (Elementor "editor" alanı gibi)
+ * Sözlük kurulurken HTML içeren orijinalleri (zengin metin alanları gibi)
  * çevirisiyle eşlemek için kullanılır.
  *
  * @param string $html HTML.

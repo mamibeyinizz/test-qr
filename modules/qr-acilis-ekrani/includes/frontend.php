@@ -4,12 +4,11 @@ defined( 'ABSPATH' ) || exit;
 trait QRMS_AE_Frontend {
 
     /**
-     * Elementor editörü ve Customizer önizlemesinde splash basılmamalı;
+     * Customizer önizlemesinde splash basılmamalı;
      * sadece gerçek ana sayfa ziyaretinde render edilir.
      */
     private function should_render() {
         if (!is_front_page()) return false;
-        if (isset($_GET['elementor-preview'])) return false;
         if (function_exists('is_customize_preview') && is_customize_preview()) return false;
         return true;
     }

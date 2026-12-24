@@ -926,7 +926,7 @@ function qrm_cf_admin_builder_script($state, $types, $ctx = []) {
                 html += '<option value="' + sn + '"' + ((field.step_no || 1) === sn ? ' selected' : '') + '>' + sn + '. Adım</option>';
             }
             html += '</select>';
-            html += '<p class="qrm-fb-help">Masaüstünde yan yana iki alan için İkili seçin. Mobilde hepsi tam genişliğe düşer. Elementor Column Width bu forma uygulanmaz.</p>';
+            html += '<p class="qrm-fb-help">Masaüstünde yan yana iki alan için İkili seçin. Mobilde hepsi tam genişliğe düşer.</p>';
             html += '<button type="button" class="button button-small" data-act="done" data-index="' + index + '">Tamam</button>';
             html += '</div>';
             return html;

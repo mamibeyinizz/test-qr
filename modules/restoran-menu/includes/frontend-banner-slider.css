@@ -33,7 +33,7 @@
     background: transparent;
     display: block;
     font-family: var(--qmo-font-body);
-    /* Elementor sütunu / flex ebeveyn içinde yüzde hesabı kilitlenmesin. */
+    /* Dar sütun / flex ebeveyn içinde yüzde hesabı kilitlenmesin. */
     min-width: 0;
     max-width: 100%;
     overflow: hidden;
@@ -99,9 +99,8 @@ a.qmo-banner-slide:focus-visible {
     display: contents;
 }
 
-/* Özgüllük bilerek yüksek: Elementor'un `.elementor img{height:auto}` ve tema
-   reset'inin `img{height:auto}` kuralları (0,1,1) tek sınıflı seçiciyi (0,1,0)
-   eziyordu; görsel slayttan kısa kalıp altta boş şerit bırakıyor, alt köşeler
+/* Özgüllük bilerek yüksek: temaların `.sinif img{height:auto}` biçimindeki
+   reset kuralları (0,1,1) tek sınıflı seçiciyi (0,1,0) eziyordu; görsel slayttan kısa kalıp altta boş şerit bırakıyor, alt köşeler
    yuvarlak görünmüyordu. */
 .qmo-banner-root .qmo-banner-img {
     /* Akıştan çıkarılır: intrinsic en-boy oranı slaydın kutusunu
@@ -389,7 +388,7 @@ a.qmo-banner-slide:focus-visible {
    <source media> yalnızca viewport sorgusu kabul ettiği için oran kararı
    da viewport'a bağlandı.
 
-   Ayrışsalardı ne olurdu: dar bir Elementor kolonunda (kapsayıcı 500px,
+   Ayrışsalardı ne olurdu: dar bir sütunda (kapsayıcı 500px,
    viewport 1200px) @container eşleşir, <source media> eşleşmez; kutu
    mobil orana geçerken tarayıcı masaüstü kırpmasını indirirdi ve
    object-fit onu yanlardan keserdi — yani "mobil oran" yalnızca CSS

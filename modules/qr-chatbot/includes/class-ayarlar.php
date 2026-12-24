@@ -663,7 +663,7 @@ function qmo_chatbot_otomatik_goster_mi() {
 /**
  * Ön yüz HTML enjeksiyonu için uygun istek mi?
  *
- * Yönetim, AJAX, REST, feed, login, 404 ve Elementor önizlemesi dışarıda kalır.
+ * Yönetim, AJAX, REST, feed, login, 404 ve Customizer önizlemesi dışarıda kalır.
  *
  * @return bool
  */
@@ -681,10 +681,6 @@ function qmo_chatbot_on_yuz_istegi_mi() {
 		return false;
 	}
 	if ( function_exists( 'is_404' ) && is_404() ) {
-		return false;
-	}
-	// phpcs:ignore WordPress.Security.NonceVerification.Recommended
-	if ( isset( $_GET['elementor-preview'] ) ) {
 		return false;
 	}
 	if ( function_exists( 'is_customize_preview' ) && is_customize_preview() ) {

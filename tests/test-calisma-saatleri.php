@@ -273,7 +273,7 @@ qrms_test(
 	function () {
 		// Önceden varsayılan '1' (kenardan kenara) idi; kullanıcı geri
 		// bildirimiyle '0'a çevrildi — bare [qr_calisma_saatleri] artık
-		// bulunduğu Elementor sütununun genişliğini doldurur, sayfaya
+		// bulunduğu sütunun genişliğini doldurur, sayfaya
 		// taşmaz. Kenardan kenara isteyen artık fullwidth="1" yazmalı.
 		$html = qrms_cs_shortcode( array() );
 
@@ -284,7 +284,7 @@ qrms_test(
 );
 
 qrms_test(
-	'fullwidth=1 opt-in ile Elementor boxed kapsayıcıyı 100vw ile ezer',
+	'fullwidth=1 opt-in ile kutulu kapsayıcıyı 100vw ile ezer',
 	function () {
 		$html = qrms_cs_shortcode( array( 'fullwidth' => '1' ) );
 
@@ -298,8 +298,6 @@ qrms_test(
 		qrms_assert_contains( 'width: 100vw', $css, 'viewport genişliği' );
 		qrms_assert_contains( 'calc(50% - 50vw)', $css, 'kırılım hesabı' );
 		qrms_assert_contains( 'overflow-x: clip', $css, 'yatay kaydırma yok' );
-		qrms_assert_contains( '.elementor-widget:has(.qrms-cs--full)', $css, 'Elementor widget padding ezmesi' );
-		qrms_assert_contains( '.e-con:has(.qrms-cs--full)', $css, 'Elementor container overflow ezmesi' );
 		qrms_assert_contains( 'flex-wrap: nowrap', $css, 'gün ve saat tek satır' );
 		qrms_assert_contains( 'max-width: 1100px', $css, 'içerik ortada kaplanır' );
 	}

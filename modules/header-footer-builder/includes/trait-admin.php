@@ -119,7 +119,7 @@ trait QRMS_HFB_Admin {
 			<h1 class="qrms-title"<?php echo QRMS_Admin_Shell::duplicate_page_title_a11y_attr(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>><?php esc_html_e( 'Header & Footer', 'qrms' ); ?></h1>
 
 			<p class="qrms-muted">
-				<?php esc_html_e( 'Header, footer ve hamburger menüsünün içeriğini ve tasarımını yapılandırın. Elementor Shortcode widget\'ına [hfb_header] ve [hfb_footer] kısa kodlarını ekleyin.', 'qrms' ); ?>
+				<?php esc_html_e( 'Header, footer ve hamburger menüsünün içeriğini ve tasarımını yapılandırın. Sayfalarınıza [hfb_header] ve [hfb_footer] kısa kodlarını ekleyin.', 'qrms' ); ?>
 			</p>
 
 			<?php if ( $saved ) : ?>
@@ -2364,8 +2364,8 @@ trait QRMS_HFB_Admin {
 	/**
 	 * Yönetim varlıkları.
 	 *
-	 * Yalnızca modülün kendi sayfasında yüklenir. Elementor editörü de bir
-	 * admin ekranıdır; bu kontrol olmasa modülün admin JS'i editörde de
+	 * Yalnızca modülün kendi sayfasında yüklenir. Sayfa düzenleyicileri de
+	 * admin ekranıdır; bu kontrol olmasa modülün admin JS'i orada da
 	 * çalışır ve çakışırdı.
 	 *
 	 * @param string $hook Sayfa kancası.

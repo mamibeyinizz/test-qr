@@ -258,7 +258,7 @@ function onScroll() {
     if (STICKY_ON && navOffsetTop > 0 && wrap) {
         // Menü konteynerinin (.rma-wrap) viewport'a göre alt sınırı.
         // Nav yalnızca menü içeriği görünürken sabit kalmalı; menü bitince
-        // (çalışma saatleri, yorumlar vb. Elementor bölümleri) serbest bırakılır.
+        // (çalışma saatleri, yorumlar vb. bölümler) serbest bırakılır.
         var wrapBottomVp = wrap.getBoundingClientRect().bottom;
         var pastTop      = top >= navOffsetTop;
         var overlap      = navH - wrapBottomVp; // menü bitişine yaklaştıkça artar (0 → navH)

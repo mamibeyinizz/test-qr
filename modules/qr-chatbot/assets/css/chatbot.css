@@ -795,10 +795,10 @@ body:has(.qrm-multi-rating:not(.qrm-bp__icerik .qrm-multi-rating)) .gemini-tease
 }
 
 /* -------------------------------------------------------------------------
- * Tema / Elementor Kit buton stillerine karşı koruma
+ * Tema buton stillerine karşı koruma
  *
- * Elementor Kit global buton stili `.elementor-kit-N button` (0,1,1) ve
- * `:hover` (0,2,1) özgüllüğündedir; yukarıdaki tek sınıflı kurallar (0,1,0)
+ * Temaların global buton stili `.sinif button` (0,1,1) ve `:hover`
+ * (0,2,1) özgüllüğündedir; yukarıdaki tek sınıflı kurallar (0,1,0)
  * ona yenilip butonlar tema renginde çerçeveli, yazısı kutunun dibine
  * kaymış görünüyordu. Aynı değerler pencere kapsamıyla (0,2,0 / 0,3,0)
  * yeniden uygulanır; görünüm değişmez, yalnızca sızıntı kesilir.
@@ -904,7 +904,7 @@ body:has(.qrm-multi-rating:not(.qrm-bp__icerik .qrm-multi-rating)) .gemini-tease
 	mask-image: linear-gradient(to right, #000 calc(100% - 36px), transparent);
 }
 
-/* Odak: tek halka (tema/Elementor siyah kenarlığı sızmasın). */
+/* Odak: tek halka (temanın siyah kenarlığı sızmasın). */
 .gemini-chat-overlay .gemini-chat-input,
 .gemini-chat-overlay .gemini-chat-input:focus,
 .gemini-chat-overlay .gemini-chat-input:focus-visible {

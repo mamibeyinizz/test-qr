@@ -1,8 +1,8 @@
 /**
  * Gerçek Chromium (Playwright) önyüz testi — müşteri tarafı üç düzeltme:
  *
- *  1) Kampanya banner'ı (restoran-menu/frontend-banner-slider.css): Elementor'un
- *     `.elementor img{height:auto}` kuralı görseli slayttan kısa bırakıp altta boş
+ *  1) Kampanya banner'ı (restoran-menu/frontend-banner-slider.css): temanın
+ *     `.tema img{height:auto}` kuralı görseli slayttan kısa bırakıp altta boş
  *     şerit (köşeler yuvarlak görünmüyor / görsel kesik) yapıyordu.
  *  2) Kayar kategori şeridi (restoran-menu/rma-nav.css): tema `button{font-size:1rem}`
  *     reset'i yönetimdeki ölçüleri eziyordu (16px yazı); şerit gereksiz yüksekti.
@@ -28,7 +28,7 @@ const SVG = '<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" v
 const sayfalar = {
 	'/banner': `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="${ M }restoran-menu/includes/frontend-banner-slider.css">
-<style>body{margin:0;background:#111}.elementor img{height:auto}img{height:auto;max-width:100%}</style></head><body><div class="elementor">
+<style>body{margin:0;background:#111}.tema img{height:auto}img{height:auto;max-width:100%}</style></head><body><div class="tema">
 <div class="qmo-banner-root is-peek" style="--qmo-banner-oran:16 / 9;--qmo-banner-oran-mobil:16 / 9"><div class="qmo-banner-viewport"><div class="qmo-banner-track">
 ${ [ 0, 1, 2 ].map( ( i ) => `<div class="qmo-banner-slide${ 0 === i ? ' is-active' : '' }"><img class="qmo-banner-img" src="/img.svg" width="1600" height="900" alt=""></div>` ).join( '' ) }
 </div></div></div></div></body></html>`,

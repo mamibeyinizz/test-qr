@@ -56,8 +56,8 @@ class QRMS_Tasima {
 				'taxlar' => array(),
 			),
 			'sayfalar'  => array(
-				'etiket' => __( 'Sayfalar, header/footer şablonları, Elementor kiti ve menüler', 'qrms' ),
-				'tipler' => array( 'page', 'elementor-hf', 'elementor_library', 'nav_menu_item' ),
+				'etiket' => __( 'Sayfalar ve menüler', 'qrms' ),
+				'tipler' => array( 'page', 'nav_menu_item' ),
 				'taxlar' => array( 'nav_menu' ),
 			),
 			'masalar'   => array(
@@ -144,10 +144,24 @@ class QRMS_Tasima {
 	}
 
 	/** Yazı (post) kimliğiyle anahtarlı çeviri tipleri. */
-	const CEVIRI_YAZI_TIPLERI = array( 'product', 'nav_menu', 'elementor' );
+	const CEVIRI_YAZI_TIPLERI = array( 'product', 'nav_menu', 'page' );
 
 	/** Terim kimliğiyle anahtarlı çeviri tipleri. */
 	const CEVIRI_TERIM_TIPLERI = array( 'category', 'allergen' );
+
+	/**
+	 * Çeviri satırının tipi.
+	 *
+	 * Eski paketlerde sayfa başlıkları başka bir tip adıyla gelir; `post_title`
+	 * alanını yalnızca sayfa tipi kullandığı için tip adına bakılmaz.
+	 *
+	 * @param string $tip  Çeviri öğe tipi.
+	 * @param string $alan Alan.
+	 * @return string
+	 */
+	public static function ceviri_tipi( $tip, $alan ) {
+		return 'post_title' === $alan ? 'page' : (string) $tip;
+	}
 
 	/**
 	 * Bir çeviri satırının hedef sitedeki kimliğini verir.
@@ -224,8 +238,12 @@ class QRMS_Tasima {
 			return false;
 		}
 
-		// Sunucuya özgü, geçici veya yeniden üretilen alanlar.
-		return ! preg_match( '/^(_wp_(?!page_template$)|_edit_|_encloseme|_pingme|_oembed_|_qrmgm_webp_|_elementor_css|_elementor_element_cache|_elementor_page_assets|_elementor_inline_svg|rma_views$|_qrms_kaynak_)/', $anahtar );
+		// Sunucuya özgü, geçici veya yeniden üretilen alanlar (sayfa kurucuların CSS/varlık önbelleği dahil).
+		if ( preg_match( '/^_[a-z0-9]+_(css|element_cache|page_assets|inline_svg)$/', $anahtar ) ) {
+			return false;
+		}
+
+		return ! preg_match( '/^(_wp_(?!page_template$)|_edit_|_encloseme|_pingme|_oembed_|_qrmgm_webp_|rma_views$|_qrms_kaynak_)/', $anahtar );
 	}
 
 	/**
@@ -588,12 +606,11 @@ class QRMS_Tasima {
 			}
 		}
 
-		// Ön sayfa ve etkin Elementor kiti (kimlikle; içe aktarmada yeniden eşlenir).
+		// Ön sayfa (kimlikle; içe aktarmada yeniden eşlenir).
 		if ( in_array( 'sayfalar', $secili, true ) ) {
 			$paket['ozel'] = array(
-				'show_on_front'        => get_option( 'show_on_front' ),
-				'page_on_front'        => (int) get_option( 'page_on_front' ),
-				'elementor_active_kit' => (int) get_option( 'elementor_active_kit' ),
+				'show_on_front' => get_option( 'show_on_front' ),
+				'page_on_front' => (int) get_option( 'page_on_front' ),
 			);
 		}
 
@@ -1182,12 +1199,13 @@ class QRMS_Tasima {
 			$d['imlec']++;
 			$adim++;
 
-			$yeni_id = self::ceviri_kimlik_cevir( (string) $r['tip'], (int) $r['id'], $harita );
+			$tip     = self::ceviri_tipi( $r['tip'], $r['alan'] );
+			$yeni_id = self::ceviri_kimlik_cevir( $tip, (int) $r['id'], $harita );
 			if ( null === $yeni_id ) {
 				$d['sayac']['ceviri_atlanan']++;
 				continue;
 			}
-			if ( RMA_Ceviri_Tablo::upsert( $yeni_id, (string) $r['tip'], (string) $r['alan'], (string) $r['dil'], (string) $r['orijinal'], wp_kses_post( (string) $r['ceviri'] ) ) ) {
+			if ( RMA_Ceviri_Tablo::upsert( $yeni_id, $tip, (string) $r['alan'], (string) $r['dil'], (string) $r['orijinal'], wp_kses_post( (string) $r['ceviri'] ) ) ) {
 				$d['sayac']['ceviri']++;
 			}
 		}
@@ -1532,17 +1550,13 @@ class QRMS_Tasima {
 		}
 		$d['sayac']['secenek'] = $yazilan;
 
-		// Ön sayfa ve etkin Elementor kiti.
+		// Ön sayfa.
 		$ozel = isset( $d['paket']['ozel'] ) ? (array) $d['paket']['ozel'] : array();
 		if ( $ozel ) {
 			$on = isset( $ozel['page_on_front'] ) ? (int) $ozel['page_on_front'] : 0;
 			if ( $on && 'page' === ( isset( $ozel['show_on_front'] ) ? $ozel['show_on_front'] : '' ) && isset( $yazi[ $on ] ) ) {
 				update_option( 'show_on_front', 'page' );
 				update_option( 'page_on_front', $yazi[ $on ] );
-			}
-			$kit = isset( $ozel['elementor_active_kit'] ) ? (int) $ozel['elementor_active_kit'] : 0;
-			if ( $kit && isset( $yazi[ $kit ] ) ) {
-				update_option( 'elementor_active_kit', $yazi[ $kit ] );
 			}
 		}
 
@@ -1577,9 +1591,6 @@ class QRMS_Tasima {
 
 		// Önbellekler.
 		update_option( 'rma_cache_version', time() );
-		if ( class_exists( '\Elementor\Plugin' ) && isset( \Elementor\Plugin::$instance->files_manager ) ) {
-			\Elementor\Plugin::$instance->files_manager->clear_cache();
-		}
 		do_action( 'litespeed_purge_all' );
 		flush_rewrite_rules( false );
 

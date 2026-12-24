@@ -297,7 +297,7 @@ qrms_test(
 qrms_test(
 	'adım gezinme butonları temanın button !important stilini yenecek şekilde basılır',
 	function () {
-		// Bazı temalar/Elementor <button> öğelerine !important display basıyor;
+		// Bazı temalar <button> öğelerine !important display basıyor;
 		// bu yüzden Geri/Gönder butonlarının gizli kalması gereken durumlarda da
 		// görünmeye devam ettiği bir canlı site hatası vardı. Kural setinin
 		// !important taşıdığını doğrula — aksi hâlde tema her zaman kazanır.

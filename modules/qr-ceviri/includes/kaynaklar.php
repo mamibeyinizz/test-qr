@@ -24,12 +24,12 @@ if ( ! defined( 'RMA_CEVIRI_ALERJEN_DESEN' ) ) {
  *
  * `item_type=product` satırları YALNIZCA RMA'nın kart/modal render
  * noktalarında tüketiliyor (render_card(), ajax_get_product_details() —
- * ikisi de rma_menu_item'a bağlı). Dolayısıyla sistem post'ları,
- * Elementor şablonları ve `post`/`page` için üretilen product satırları
- * hiçbir zaman kullanılamaz; CSV'yi şişirir ve kullanıcıyı yanıltır.
+ * ikisi de rma_menu_item'a bağlı). Dolayısıyla sistem post'ları ve
+ * `post`/`page` için üretilen product satırları hiçbir zaman kullanılamaz;
+ * CSV'yi şişirir ve kullanıcıyı yanıltır.
  *
- * Sayfa ve yazı metinleri "Elementor sayfaları" bölümünden yönetilir
- * (item_type=elementor), sayfa başlıkları dahil.
+ * Sayfa ve yazı metinleri "Sayfalar ve yazılar" listesinden yönetilir
+ * (item_type=page), sayfa başlıkları dahil.
  *
  * @param string $slug Post type slug'ı.
  * @return bool
@@ -52,7 +52,7 @@ if ( ! function_exists( 'rma_ceviri_urun_tipi_uygun_mu' ) ) {
 			'wp_navigation',
 			'wp_font_family',
 			'wp_font_face',
-			// Menü ürünü değil; Elementor bölümünden çevrilir.
+			// Menü ürünü değil; sayfa listesinden çevrilir.
 			'post',
 			'page',
 		);
@@ -64,12 +64,7 @@ if ( ! function_exists( 'rma_ceviri_urun_tipi_uygun_mu' ) ) {
 		 */
 		$haric = (array) apply_filters( 'rma_ceviri_haric_urun_tipleri', $haric );
 
-		if ( in_array( $slug, $haric, true ) ) {
-			return false;
-		}
-
-		// Elementor'ün tüm kayıtları (elementor_library, e-landing-page, …).
-		return ! preg_match( '/^(elementor|e-)/i', $slug );
+		return ! in_array( $slug, $haric, true );
 	}
 }
 
@@ -77,8 +72,7 @@ if ( ! function_exists( 'rma_ceviri_urun_tipi_uygun_mu' ) ) {
  * Bu taxonomy kategori/alerjen kaynağı olabilir mi?
  *
  * Çekirdeğin `category` / `post_tag`'i uygundur (bazı kurulumlarda menü
- * kategorileri orada duruyor); Elementor'ün şablon taksonomileri ve
- * WordPress'in yapısal taksonomileri değildir.
+ * kategorileri orada duruyor); WordPress'in yapısal taksonomileri değildir.
  *
  * @param string $slug Taxonomy slug'ı.
  * @return bool
@@ -101,11 +95,7 @@ if ( ! function_exists( 'rma_ceviri_taksonomi_uygun_mu' ) ) {
 		 */
 		$haric = (array) apply_filters( 'rma_ceviri_haric_taksonomiler', $haric );
 
-		if ( in_array( $slug, $haric, true ) ) {
-			return false;
-		}
-
-		return ! preg_match( '/^(elementor|e-)/i', $slug );
+		return ! in_array( $slug, $haric, true );
 	}
 }
 
@@ -294,21 +284,6 @@ if ( ! function_exists( 'rma_ceviri_taksonomiler' ) ) {
 }
 
 /**
- * Post içeriği Elementor ile mi düzenlenmiş?
- *
- * Öyleyse post_content otomatik üretilmiş işaretleme taşır; onu çeviri
- * satırı olarak çıkarmak anlamsız (metinler _elementor_data'da).
- *
- * @param int $post_id Post ID.
- * @return bool
- */
-if ( ! function_exists( 'rma_ceviri_elementor_postu_mu' ) ) {
-	function rma_ceviri_elementor_postu_mu( $post_id ) {
-		return (bool) get_post_meta( (int) $post_id, '_elementor_edit_mode', true );
-	}
-}
-
-/**
  * Ürün satırları (başlık, özet, içerik).
  *
  * Bellek için 200'lük gruplar hâlinde okunur ve generator ile akıtılır.
@@ -348,11 +323,8 @@ if ( ! function_exists( 'rma_ceviri_urun_satirlari' ) ) {
 				$alanlar = array(
 					'title'   => $post->post_title,
 					'excerpt' => $post->post_excerpt,
+					'content' => $post->post_content,
 				);
-
-				if ( ! rma_ceviri_elementor_postu_mu( $post->ID ) ) {
-					$alanlar['content'] = $post->post_content;
-				}
 
 				foreach ( $alanlar as $alan => $metin ) {
 					if ( '' === trim( (string) $metin ) ) {
@@ -500,58 +472,22 @@ if ( ! function_exists( 'rma_ceviri_modul_satirlari' ) ) {
 }
 
 /**
- * Seçili Elementor sayfalarının satırları.
+ * Seçili sayfa ve yazıların satırları.
  *
  * @return Generator<array{item_id:int,item_type:string,field:string,original:string}>
  */
-if ( ! function_exists( 'rma_ceviri_elementor_satirlari' ) ) {
-	function rma_ceviri_elementor_satirlari() {
-		foreach ( rma_ceviri_secili_elementor_sayfalari() as $post_id ) {
-			if ( ! get_post_status( $post_id ) ) {
-				continue;
-			}
-
-			foreach ( rma_ceviri_elementor_alan_haritasi( $post_id ) as $alan => $orijinal ) {
+if ( ! function_exists( 'rma_ceviri_sayfa_satirlari' ) ) {
+	function rma_ceviri_sayfa_satirlari() {
+		foreach ( rma_ceviri_secili_sayfalar() as $post_id ) {
+			foreach ( rma_ceviri_sayfa_alan_haritasi( $post_id ) as $alan => $orijinal ) {
 				yield array(
 					'item_id'   => (int) $post_id,
-					'item_type' => 'elementor',
+					'item_type' => 'page',
 					'field'     => $alan,
 					'original'  => $orijinal,
 				);
 			}
 		}
-	}
-}
-
-/**
- * Bir Elementor sayfasının çevrilebilir alanları: alan => orijinal metin.
- *
- * Dışa aktarım ve içe aktarımdaki bayatlık kontrolü AYNI haritayı kullanır;
- * ayrılırlarsa export'un ürettiği bir alan import'ta "hedef bulunamadı"
- * diye atlanır.
- *
- * `post_title` de buraya dahil: sayfa/yazı post type'ları artık `product`
- * kaynağı olmadığı için sayfa başlıkları buradan çevriliyor. Nokta
- * içermediği için Elementor widget alanlarıyla ({widget_id}.{key})
- * karışmaz.
- *
- * @param int $post_id Post ID.
- * @return array<string,string>
- */
-if ( ! function_exists( 'rma_ceviri_elementor_alan_haritasi' ) ) {
-	function rma_ceviri_elementor_alan_haritasi( $post_id ) {
-		$harita = array();
-
-		$baslik = (string) get_post_field( 'post_title', (int) $post_id );
-		if ( '' !== trim( $baslik ) ) {
-			$harita['post_title'] = $baslik;
-		}
-
-		foreach ( rma_ceviri_elementor_tara( $post_id ) as $satir ) {
-			$harita[ $satir['field'] ] = $satir['original'];
-		}
-
-		return $harita;
 	}
 }
 
@@ -597,7 +533,7 @@ if ( ! function_exists( 'rma_ceviri_ham_kaynak_satirlari' ) ) {
 		yield from rma_ceviri_menu_satirlari();
 		yield from rma_ceviri_ui_satirlari();
 		yield from rma_ceviri_modul_satirlari();
-		yield from rma_ceviri_elementor_satirlari();
+		yield from rma_ceviri_sayfa_satirlari();
 		if ( function_exists( 'rma_ceviri_option_satirlari' ) ) {
 			yield from rma_ceviri_option_satirlari();
 		}
@@ -627,7 +563,7 @@ if ( ! function_exists( 'rma_ceviri_kaynak_satirlari' ) ) {
 /**
  * Bir satırın ŞU ANKİ orijinal metni (bayatlık kontrolü için).
  *
- * Elementor taramaları post başına bir kez yapılıp bellekte tutulur.
+ * Sayfa taramaları post başına bir kez yapılıp bellekte tutulur.
  *
  * @param int    $item_id   Öğe ID.
  * @param string $item_type Öğe tipi.
@@ -636,7 +572,7 @@ if ( ! function_exists( 'rma_ceviri_kaynak_satirlari' ) ) {
  */
 if ( ! function_exists( 'rma_ceviri_guncel_orijinal' ) ) {
 	function rma_ceviri_guncel_orijinal( $item_id, $item_type, $field ) {
-		static $elementor_onbellek = array();
+		static $sayfa_onbellek = array();
 
 		switch ( $item_type ) {
 			case 'product':
@@ -679,13 +615,13 @@ if ( ! function_exists( 'rma_ceviri_guncel_orijinal' ) ) {
 				$metinler = rma_ceviri_ui_stringleri();
 				return isset( $metinler[ $field ] ) ? $metinler[ $field ] : null;
 
-			case 'elementor':
+			case 'page':
 				$id = (int) $item_id;
-				if ( ! isset( $elementor_onbellek[ $id ] ) ) {
+				if ( ! isset( $sayfa_onbellek[ $id ] ) ) {
 					// Export ile aynı harita — alanlar birebir örtüşsün.
-					$elementor_onbellek[ $id ] = rma_ceviri_elementor_alan_haritasi( $id );
+					$sayfa_onbellek[ $id ] = rma_ceviri_sayfa_alan_haritasi( $id );
 				}
-				return isset( $elementor_onbellek[ $id ][ $field ] ) ? $elementor_onbellek[ $id ][ $field ] : null;
+				return isset( $sayfa_onbellek[ $id ][ $field ] ) ? $sayfa_onbellek[ $id ][ $field ] : null;
 
 			case 'option':
 				return function_exists( 'rma_ceviri_option_guncel' )
