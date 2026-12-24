@@ -212,3 +212,47 @@ qrms_test(
 		unset( $GLOBALS['qrms_test']['options'][ $ad ], $GLOBALS['qrms_test']['options']['blogname'] );
 	}
 );
+
+qrms_test(
+	'kombin: ürünler eşlenir (kombin bileşenlerinden önce gelse de), eşleşmeyen alan boşalır ve raporlanır',
+	function () {
+		qrms_tasima_hazirla();
+		$GLOBALS['qrms_test']['post_types'][504] = 'attachment';
+		// Kombin (10) bileşenlerinden (20, 21) önce işlenir: 500/501 = kombinler, 502/503 = ürünler.
+		$d = qrms_tasima_calistir(
+			array(
+				qrms_tasima_yazi( 10, 'rma_menu_item', 'Öğle menüsü', array( '_qmo_is_kombin' => array( '1' ), '_qmo_kombin_fiyat' => array( '250' ), '_qmo_kombin_urun_1' => array( '21' ), '_qmo_kombin_urun_2' => array( '20' ) ) ),
+				qrms_tasima_yazi( 11, 'rma_menu_item', 'Eksik kombin', array( '_qmo_is_kombin' => array( '1' ), '_qmo_kombin_urun_1' => array( '20' ), '_qmo_kombin_urun_2' => array( '504' ) ) ),
+				qrms_tasima_yazi( 20, 'rma_menu_item', 'Çorba' ),
+				qrms_tasima_yazi( 21, 'rma_menu_item', 'Pilav' ),
+			)
+		);
+		$tam   = $GLOBALS['qrms_test']['post_meta'][500];
+		$eksik = $GLOBALS['qrms_test']['post_meta'][501];
+
+		qrms_assert_same( array( 503, 502 ), array( $tam['_qmo_kombin_urun_1'], $tam['_qmo_kombin_urun_2'] ), 'yeni kimlikler, sıra korunur' );
+		qrms_assert_same( array( '1', '250' ), array( $tam['_qmo_is_kombin'], $tam['_qmo_kombin_fiyat'] ), 'bayrak ve fiyat aynen' );
+		qrms_assert_same( 502, $eksik['_qmo_kombin_urun_1'], 'eşleşen ürün kalır' );
+		qrms_assert_false( isset( $eksik['_qmo_kombin_urun_2'] ), 'eşleşmeyen alan boş, eski kimlik kalmaz' );
+		qrms_assert_same( 1, count( $d['uyarilar'] ), 'tek uyarı' );
+		qrms_assert_contains( '"Eksik kombin" kombininden 1 ürün çıkarıldı', $d['uyarilar'][0], 'rapor' );
+		qrms_assert_contains( '504', $d['uyarilar'][0], 'rapor: kaynak ürün no' );
+	}
+);
+
+qrms_test(
+	'kombin: alanı olmayan eski paket mevcut seçimi silmez; aynı siteye geri yüklemede kimlik korunur',
+	function () {
+		qrms_tasima_hazirla();
+		$GLOBALS['qrms_test']['posts']         = array( 505 );
+		$GLOBALS['qrms_test']['post_meta'][505] = array( '_qmo_kombin_urun_1' => 506 );
+		qrms_tasima_calistir( array( qrms_tasima_yazi( 10, 'rma_menu_item', 'Kombin' ) ) );
+		qrms_assert_same( 506, $GLOBALS['qrms_test']['post_meta'][505]['_qmo_kombin_urun_1'], 'seçim duruyor' );
+
+		qrms_tasima_hazirla();
+		$d = qrms_tasima_calistir( array( qrms_tasima_yazi( 10, 'rma_menu_item', 'Kombin', array( '_qmo_kombin_urun_1' => array( 506 ), '_qmo_kombin_urun_2' => array( 507 ) ) ) ), array(), untrailingslashit( home_url() ) );
+		$m = $GLOBALS['qrms_test']['post_meta'][500];
+		qrms_assert_same( array( 506, 507 ), array( $m['_qmo_kombin_urun_1'], $m['_qmo_kombin_urun_2'] ), 'aynı site: pakette olmayan bileşen korunur' );
+		qrms_assert_same( array(), $d['uyarilar'], 'uyarı yok' );
+	}
+);

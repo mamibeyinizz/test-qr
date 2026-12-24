@@ -93,8 +93,11 @@ class QRMS_Tasima {
 	/** Yazı kimliği listesi taşıyan ayar alanları. */
 	const YAZI_ALAN = array( 'manual_ids' );
 
-	/** Öne çıkan slaytın ürün kimliği taşıyan meta anahtarları. */
-	const SLAYT_URUN = '/^_qmo_slide_urun_[1-4]$/';
+	/** Başka bir ürünün kimliğini taşıyan meta anahtarları (yazı tipi => desen): öne çıkan slayt ve kombin. */
+	const URUN_META = array(
+		'qmo_slide'     => '/^_qmo_slide_urun_[1-4]$/',
+		'rma_menu_item' => '/^_qmo_kombin_urun_[12]$/',
+	);
 
 	/** Yazı durumları. */
 	const DURUMLAR = array( 'publish', 'draft', 'private', 'pending', 'future' );
@@ -465,19 +468,20 @@ class QRMS_Tasima {
 	}
 
 	/**
-	 * Slaytın ürün kimliklerini yeni siteye göre çevirir.
+	 * Yazı metasındaki ürün kimliklerini yeni siteye göre çevirir.
 	 *
 	 * Pakette bulunmayan alan sonuçta da yer almaz; hedefteki değeri korunur.
 	 *
-	 * @param array    $meta Paketteki yazı metası (anahtar => değer listesi).
-	 * @param callable $bul  function(int $eski): int — yeni kimlik, yoksa 0.
+	 * @param array    $meta  Paketteki yazı metası (anahtar => değer listesi).
+	 * @param string   $desen Ürün kimliği taşıyan anahtarların deseni (URUN_META).
+	 * @param callable $bul   function(int $eski): int — yeni kimlik, yoksa 0.
 	 * @return array{alanlar:array<string,int>,eslesmeyen:int[]} alanlar: 0 = alanı boşalt.
 	 */
-	public static function slayt_urunleri( array $meta, $bul ) {
+	public static function urun_baglari( array $meta, $desen, $bul ) {
 		$sonuc = array( 'alanlar' => array(), 'eslesmeyen' => array() );
 
 		foreach ( $meta as $k => $degerler ) {
-			if ( ! preg_match( self::SLAYT_URUN, (string) $k ) ) {
+			if ( ! preg_match( $desen, (string) $k ) ) {
 				continue;
 			}
 			$deger = is_array( $degerler ) ? reset( $degerler ) : $degerler;
@@ -1422,7 +1426,7 @@ class QRMS_Tasima {
 				if ( ! self::meta_izinli( $k ) ) {
 					continue;
 				}
-				if ( 'qmo_slide' === $tip && preg_match( self::SLAYT_URUN, $k ) ) {
+				if ( isset( self::URUN_META[ $tip ] ) && preg_match( self::URUN_META[ $tip ], $k ) ) {
 					continue; // Ürün daha sonra gelebilir; bütün kimlikler belli olunca faz_son() yazar.
 				}
 				delete_post_meta( $yeni, $k );
@@ -1585,20 +1589,21 @@ class QRMS_Tasima {
 	}
 
 	/**
-	 * Öne çıkan slaytın ürünlerini bu sitedeki kimlikleriyle yazar; eşleşmeyeni çıkarıp raporlar.
+	 * Slaytın veya kombinin ürünlerini bu sitedeki kimlikleriyle yazar; eşleşmeyeni çıkarıp raporlar.
 	 *
-	 * @param int   $slayt Bu sitedeki slayt kimliği.
-	 * @param array $y     Paketteki slayt kaydı.
-	 * @param array $d     Durum (referans).
+	 * @param int   $yeni_id Bu sitedeki yazı kimliği.
+	 * @param array $y       Paketteki yazı kaydı.
+	 * @param array $d       Durum (referans).
 	 * @return void
 	 */
-	private static function slayt_urunlerini_yaz( $slayt, array $y, array &$d ) {
+	private static function urun_baglarini_yaz( $yeni_id, array $y, array &$d ) {
 		$home = $d['paket']['kaynak']['home'];
 		$yazi = $d['harita']['yazi'];
 		$ayni = untrailingslashit( home_url() ) === untrailingslashit( $home );
 
-		$sonuc = self::slayt_urunleri(
+		$sonuc = self::urun_baglari(
 			isset( $y['meta'] ) ? (array) $y['meta'] : array(),
+			self::URUN_META[ $y['tip'] ],
 			function ( $eski ) use ( $home, $yazi, $ayni ) {
 				if ( isset( $yazi[ $eski ] ) ) {
 					$id = (int) $yazi[ $eski ];
@@ -1616,16 +1621,19 @@ class QRMS_Tasima {
 
 		foreach ( $sonuc['alanlar'] as $k => $id ) {
 			if ( $id ) {
-				update_post_meta( $slayt, $k, $id );
+				update_post_meta( $yeni_id, $k, $id );
 			} else {
-				delete_post_meta( $slayt, $k );
+				delete_post_meta( $yeni_id, $k );
 			}
 		}
 
 		if ( $sonuc['eslesmeyen'] ) {
 			$d['uyarilar'][] = sprintf(
-				/* translators: 1: slide title, 2: product count, 3: source product IDs */
-				__( '"%1$s" slaydından %2$d ürün çıkarıldı: bu sitede karşılığı yok (kaynak sitedeki ürün no: %3$s).', 'qrms' ),
+				'qmo_slide' === $y['tip']
+					/* translators: 1: slide title, 2: product count, 3: source product IDs */
+					? __( '"%1$s" slaydından %2$d ürün çıkarıldı: bu sitede karşılığı yok (kaynak sitedeki ürün no: %3$s).', 'qrms' )
+					/* translators: 1: combo title, 2: product count, 3: source product IDs */
+					: __( '"%1$s" kombininden %2$d ürün çıkarıldı: bu sitede karşılığı yok (kaynak sitedeki ürün no: %3$s).', 'qrms' ),
 				(string) $y['baslik'],
 				count( $sonuc['eslesmeyen'] ),
 				implode( ', ', $sonuc['eslesmeyen'] )
@@ -1660,8 +1668,8 @@ class QRMS_Tasima {
 				clean_post_cache( $yeni );
 			}
 
-			if ( 'qmo_slide' === $y['tip'] ) {
-				self::slayt_urunlerini_yaz( $yeni, $y, $d );
+			if ( isset( self::URUN_META[ $y['tip'] ] ) ) {
+				self::urun_baglarini_yaz( $yeni, $y, $d );
 			}
 
 			if ( 'nav_menu_item' === $y['tip'] ) {
