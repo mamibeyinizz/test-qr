@@ -9,6 +9,8 @@ if (!defined('ABSPATH')) {
     exit;
 }
 
+require_once dirname( __DIR__, 3 ) . '/includes/betik.php';
+
 /** Medya kütüphanesi etiketi. */
 const QRM_REVIEW_MEDIA_TAG = 'QR Yorum Görseli';
 

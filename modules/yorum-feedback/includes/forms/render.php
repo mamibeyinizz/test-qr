@@ -1,6 +1,8 @@
 <?php
 if (!defined('ABSPATH')) exit;
 
+require_once dirname( __DIR__, 4 ) . '/includes/betik.php';
+
 // ÖZEL FORM BUILDER MODÜLÜ (v4.2.0): ÖN YÜZ RENDER
 //
 // Stil bloğu, yorum formuyla ORTAK olan qrm_pro_input_css() üzerine kuruludur

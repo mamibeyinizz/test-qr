@@ -25,7 +25,6 @@ define( 'QRMS_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
 define( 'QRMS_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 
 require_once QRMS_PLUGIN_DIR . 'includes/class-helpers.php';
-require_once QRMS_PLUGIN_DIR . 'includes/betik.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-license-client.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-module-loader.php';
 require_once QRMS_PLUGIN_DIR . 'includes/class-wizard.php';

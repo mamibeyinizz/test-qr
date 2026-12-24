@@ -7,6 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
+require_once dirname( __DIR__, 3 ) . '/includes/betik.php';
+
 /**
  * Ön yüz stilini kaydeder (kısa kod basılınca kuyruğa alınır).
  *
