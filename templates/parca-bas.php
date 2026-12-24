@@ -13,14 +13,14 @@ defined( 'ABSPATH' ) || exit;
 <head>
 <meta charset="<?php bloginfo( 'charset' ); ?>">
 <?php
-// Blok temalarda viewport ve başlığı çekirdek wp_head içinde kendisi basar.
-if ( ! has_action( 'wp_head', '_block_template_viewport_meta_tag' ) ) :
+// Blok temalarda viewport ve başlığı çekirdek wp_head içinde kendisi basar (öncelik 0 dönebilir: kesin karşılaştırma).
+if ( false === has_action( 'wp_head', '_block_template_viewport_meta_tag' ) ) :
 	?>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 	<?php
 endif;
 
-if ( ! current_theme_supports( 'title-tag' ) && ! has_action( 'wp_head', '_block_template_render_title_tag' ) ) :
+if ( ! current_theme_supports( 'title-tag' ) && false === has_action( 'wp_head', '_block_template_render_title_tag' ) ) :
 	?>
 <title><?php echo esc_html( wp_get_document_title() ); ?></title>
 	<?php

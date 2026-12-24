@@ -545,3 +545,37 @@ qrms_test(
 		qrms_assert_same( array( 'a', 'qrms-ana-sayfa' ), QRMS_Ana_Sayfa_Admin::menu_row( array( 'a' ) ), 'WordPress menüsünde kalır' );
 	}
 );
+
+qrms_test(
+	'şablon başı: viewport etiketi klasik temada bir kez basılır, blok temada çekirdeğe bırakılır',
+	function () {
+		foreach ( array( 'language_attributes', 'bloginfo', 'wp_head', 'wp_body_open', 'body_class' ) as $f ) {
+			if ( ! function_exists( $f ) ) {
+				eval( "function $f() { echo '<!--$f-->'; }" ); // phpcs:ignore Squiz.PHP.Eval.Discouraged -- yalnız test saplaması.
+			}
+		}
+		if ( ! function_exists( 'current_theme_supports' ) ) {
+			function current_theme_supports() {
+				return true;
+			}
+		}
+		if ( ! function_exists( 'has_action' ) ) {
+			function has_action() {
+				return $GLOBALS['qrms_test']['has_action'];
+			}
+		}
+		$bas = function ( $oncelik ) {
+			$GLOBALS['qrms_test']['has_action'] = $oncelik;
+			ob_start();
+			include QRMS_PLUGIN_DIR . 'templates/parca-bas.php';
+			return ob_get_clean();
+		};
+
+		$klasik = $bas( false );
+		qrms_assert_same( 1, substr_count( $klasik, 'name="viewport"' ), 'klasik tema' );
+		qrms_assert_same( 0, substr_count( $bas( 0 ), 'name="viewport"' ), 'blok tema (öncelik 0)' );
+		foreach ( array( 'language_attributes', 'wp_head', 'body_class', 'wp_body_open' ) as $f ) {
+			qrms_assert_contains( "<!--$f-->", $klasik, $f );
+		}
+	}
+);

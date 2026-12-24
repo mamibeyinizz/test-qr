@@ -192,7 +192,7 @@ html .qas-zeminli .qrms-il {
 	border: 2px dashed currentColor;
 	border-radius: 14px;
 	margin: 40px auto;
-	max-width: 560px;
+	max-width: min(560px, calc(100% - 32px));
 	padding: 24px 16px;
 	text-align: center;
 }
