@@ -1880,6 +1880,17 @@ a.hfb-announce__text {
   transform: translateY(-100%);
 }
 
+/* Sabit header yönetici çubuğu kadar aşağıda başlar; o pay da kaydırılmazsa şerit kalır. */
+body.admin-bar .hfb-header--hide-on-scroll.hfb-header--fixed.is-hidden {
+  transform: translateY(calc(-100% - 32px));
+}
+
+@media (max-width: 782px) {
+  body.admin-bar .hfb-header--hide-on-scroll.hfb-header--fixed.is-hidden {
+    transform: translateY(calc(-100% - 46px));
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hfb-header--hide-on-scroll {
     transition: none;

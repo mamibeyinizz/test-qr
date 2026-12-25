@@ -223,8 +223,8 @@ function olcUst() {
 function ustKenar() {
     var h = ust.header;
     if (!h || !h.classList.contains('hfb-header--fixed')) return ust.barSabit;
-    // Gizli header kendi boyu kadar yukarı kayar; altında yönetici çubuğu payı kalır.
-    return ust.bar + (h.classList.contains('is-hidden') ? 0 : ust.h);
+    // Gizli header tümüyle ekrandan çıkar; yalnız sabit yönetici çubuğu kalır.
+    return h.classList.contains('is-hidden') ? ust.barSabit : ust.bar + ust.h;
 }
 
 /** Atlama ve vurgu hesabı için ayrılan pay: header görünür sayılır. */
@@ -1484,7 +1484,7 @@ function rmaCardTargetY(idx, baseY) {
     if (!el) return baseY;
 
     var rect    = el.getBoundingClientRect();
-    var navH    = navHeight();
+    var navH    = navHeight() + ustPay();   // çubuk ve yapışkan header
     var cardTop = rect.top + baseY;   // belge koordinatı
     var cardH   = rect.height;
     var visTop  = baseY + navH + 12;
