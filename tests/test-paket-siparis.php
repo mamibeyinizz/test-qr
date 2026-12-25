@@ -113,7 +113,7 @@ qrms_test(
 );
 
 qrms_test(
-	'aktif_mi: yüklü + lisansta + açık + geçerli numara; WA düğmesi koşulu',
+	'aktif_mi: yüklü + lisansta + açık + geçerli numara; WA düğmesi Paket’ten bağımsız',
 	function () {
 		update_option( 'qrms_active_modules', array( 'qr-chatbot', 'qr-paket-siparis' ) );
 		update_option( QRMS_PS_OPTION, array( 'enabled' => true, 'wa_numara' => '905321234567' ) );
@@ -133,7 +133,8 @@ qrms_test(
 		qrms_assert_false( qrms_paket_siparis_aktif_mi(), 'geçersiz numara' );
 
 		$wa = file_get_contents( QRMS_PLUGIN_DIR . 'modules/qr-chatbot/includes/shortcode-whatsapp.php' );
-		qrms_assert_contains( 'qrms_paket_siparis_ziyaretci_uygun_mu()', $wa, 'gizleme masa oturumuna bağlı' );
+		qrms_assert_false( false !== strpos( $wa, 'qrms_paket_siparis_aktif_mi' ), 'düğme Paket Sipariş durumuna bağlı değil' );
+		qrms_assert_contains( 'body:has(.qrms-ps-panel:not([hidden])) .qmo-wa-fab', $wa, 'sepet penceresi açıkken gizlenir' );
 	}
 );
 
@@ -195,7 +196,7 @@ qrms_test(
 );
 
 qrms_test(
-	'yüzen WhatsApp düğmesi: masada gizli, paket açıkken gizli, paket kapalıyken görünür',
+	'yüzen WhatsApp düğmesi: masada gizli, masasız ziyaretçiye paket açıkken de kapalıyken de görünür',
 	function () {
 		$GLOBALS['qrms_test']['is_admin'] = false;
 		require_once QRMS_PLUGIN_DIR . 'modules/qr-chatbot/includes/class-ayarlar.php';
@@ -217,7 +218,7 @@ qrms_test(
 		qrms_assert_false( $bas(), 'masa oturumu → gizli (Garson/Hesap/chatbot var)' );
 
 		$_COOKIE = array();
-		qrms_assert_false( $bas(), 'aktif + masa oturumu yok → gizli' );
+		qrms_assert_true( $bas(), 'aktif + masa oturumu yok → görünür' );
 
 		update_option( QRMS_PS_OPTION, array( 'enabled' => false, 'wa_numara' => '905321234567' ) );
 		qrms_assert_true( $bas(), 'kapalı → görünür' );
