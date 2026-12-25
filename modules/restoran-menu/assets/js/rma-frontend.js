@@ -1302,14 +1302,58 @@ function rmaPrefetch(idx) {
     });
 }
 
+var rmaIstek = 0;   // yalnız son istenen ürünün yanıtı basılır
+
+/*
+ * Detay sunucudan gelene kadar kutu boş kalmasın: görsel, ad, fiyat ve açıklama
+ * zaten ekrandaki karttan alınır. .rma-modal-body KULLANILMAZ; sepet gibi ekler
+ * düğmelerini o sınıfa bağlar ve ürün kimliği henüz yoktur.
+ */
+function rmaOnizleme(idx) {
+    var inner = modal ? qs('.rma-modal-inner', modal) : null;
+    var card  = rmaCards[idx];
+    if (!inner || !card) return;
+
+    var kutu  = document.createElement('div');
+    kutu.className = 'rma-modal-onizleme';
+    var thumb = qs('img.rma-card-img', card);
+    if (thumb) {
+        var img = document.createElement('img');
+        img.className = 'rma-modal-img';
+        img.alt = '';
+        img.src = thumb.currentSrc || thumb.src;
+        kutu.appendChild(img);
+    }
+    [['.rma-card-title', 'h2', 'rma-modal-title'], ['.rma-card-price', 'div', 'rma-modal-price'], ['.rma-card-desc', 'p', 'rma-modal-desc']].forEach(function (s) {
+        var kaynak = qs(s[0], card);
+        if (!kaynak || !kaynak.textContent.trim()) return;
+        var el = document.createElement(s[1]);
+        el.className = s[2];
+        el.textContent = kaynak.textContent.trim();
+        kutu.appendChild(el);
+    });
+    inner.innerHTML = '';
+    inner.appendChild(kutu);
+    modalBox.scrollTop = 0;
+}
+
 // İçeriği doğrudan yerleştir (ilk açılış). idx = rmaCards içindeki konum.
 function rmaShow(idx) {
     var id = rmaIds[idx];
     if (id == null) return;
     var onbellekten = !!rmaCache[id];
+    var sira = ++rmaIstek;
+    if (!onbellekten) rmaOnizleme(idx);
     rmaFetch(id, false, function (html) {
-        if (html == null) return;
+        if (sira !== rmaIstek) return;
         var inner = qs('.rma-modal-inner', modal);
+        if (html == null) {
+            var hata = document.createElement('p');
+            hata.className = 'rma-modal-desc';
+            hata.textContent = rmaText('loadError', 'Yükleme hatası oluştu. Lütfen sayfayı yenileyin.');
+            if (inner && inner.firstChild) inner.firstChild.appendChild(hata);
+            return;
+        }
         if (inner) inner.innerHTML = html;
         if (modalBox) modalBox.scrollTop = 0;
         rmaIdx = idx;
@@ -1340,6 +1384,7 @@ function rmaSwipe(step) {
     var inX  = step > 0 ?  w * 0.55 : -w * 0.55;  // yeni kartın giriş yönü
 
     rmaBusy = true;
+    rmaIstek++;   // bekleyen ilk açılış yanıtı yeni kartın üstüne yazmasın
     var id = rmaIds[ni];
     var onbellekten = !!rmaCache[id];
 
