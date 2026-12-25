@@ -23,6 +23,13 @@
    ebeveynin genişliğine göre kayar. Menü zaten (kullanıcının genişlik
    verdiği) kapsayıcısının içinde olduğundan, sadece o kapsayıcıyı
    doldurmak yeterli ve tutarlıdır. */
+/* Twenty Twenty-One içerik sütunu -50vw kenar boşluklarını "auto" ile ezer ve menü
+   yana taşar; bu temada menü sütunun içinde kalır. */
+.wp-theme-twentytwentyone .entry-content > .rma-wrap {
+    width: 100%;
+    left: auto;
+    right: auto;
+}
 .wp-block-group .rma-wrap {
     width: 100%;
     max-width: 100%;
