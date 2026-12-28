@@ -1303,6 +1303,7 @@ function rmaPrefetch(idx) {
 }
 
 var rmaIstek = 0;   // yalnız son istenen ürünün yanıtı basılır
+var rmaSonYukseklik = 0;   // son detayın yüksekliği: sonraki önizleme aynı yeri ayırır
 
 /*
  * Detay sunucudan gelene kadar kutu boş kalmasın: görsel, ad, fiyat ve açıklama
@@ -1314,24 +1315,54 @@ function rmaOnizleme(idx) {
     var card  = rmaCards[idx];
     if (!inner || !card) return;
 
-    var kutu  = document.createElement('div');
+    function ekle(kap, etiket, sinif, metin) {
+        var el = document.createElement(etiket);
+        el.className = sinif;
+        if (metin) el.textContent = metin;
+        kap.appendChild(el);
+        return el;
+    }
+
+    var kutu = document.createElement('div');
     kutu.className = 'rma-modal-onizleme';
-    var thumb = qs('img.rma-card-img', card);
+    if (rmaSonYukseklik) kutu.style.minHeight = rmaSonYukseklik + 'px';
+
+    var gorsel = ekle(kutu, 'div', 'rma-modal-img-wrap');
+    var thumb  = qs('img.rma-card-img', card);
     if (thumb) {
-        var img = document.createElement('img');
-        img.className = 'rma-modal-img';
+        var img = ekle(gorsel, 'img', 'rma-modal-img');
         img.alt = '';
         img.src = thumb.currentSrc || thumb.src;
-        kutu.appendChild(img);
+    } else {
+        ekle(gorsel, 'div', 'rma-modal-img rma-img-placeholder');
     }
-    [['.rma-card-title', 'h2', 'rma-modal-title'], ['.rma-card-price', 'div', 'rma-modal-price'], ['.rma-card-desc', 'p', 'rma-modal-desc']].forEach(function (s) {
-        var kaynak = qs(s[0], card);
-        if (!kaynak || !kaynak.textContent.trim()) return;
-        var el = document.createElement(s[1]);
-        el.className = s[2];
-        el.textContent = kaynak.textContent.trim();
-        kutu.appendChild(el);
-    });
+
+    var govde  = ekle(kutu, 'div', 'rma-modal-govde');
+    var baslik = qs('.rma-card-title', card);
+    if (baslik) ekle(govde, 'h2', 'rma-modal-title', baslik.textContent.trim());
+
+    // Fiyat grubu kopyalanır: üstü çizili eski fiyat ve kombin görünümü korunur.
+    var grup = qs('.rma-card-price-group', card);
+    if (grup) {
+        var fiyat = ekle(govde, 'p', 'rma-modal-price');
+        qsa(':scope > :not(.rma-card-prep)', grup).forEach(function (n) {
+            var k = n.cloneNode(true);
+            if (k.classList.contains('rma-card-price') && !k.classList.contains('rma-price-new')) {
+                fiyat.appendChild(document.createTextNode(k.textContent));
+            } else {
+                k.classList.remove('rma-card-price');
+                fiyat.appendChild(k);
+            }
+        });
+    }
+
+    var aciklama = qs('.rma-card-desc', card);
+    if (aciklama && aciklama.textContent.trim()) ekle(govde, 'p', 'rma-modal-desc', aciklama.textContent.trim());
+
+    var iskelet = ekle(govde, 'div', 'rma-modal-iskelet');
+    iskelet.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 3; i++) ekle(iskelet, 'span', '');
+
     inner.innerHTML = '';
     inner.appendChild(kutu);
     modalBox.scrollTop = 0;
@@ -1351,12 +1382,18 @@ function rmaShow(idx) {
             var hata = document.createElement('p');
             hata.className = 'rma-modal-desc';
             hata.textContent = rmaText('loadError', 'Yükleme hatası oluştu. Lütfen sayfayı yenileyin.');
-            if (inner && inner.firstChild) inner.firstChild.appendChild(hata);
+            var govde = inner && qs('.rma-modal-govde', inner);
+            if (govde) {
+                var iskelet = qs('.rma-modal-iskelet', govde);
+                if (iskelet) iskelet.remove();
+                govde.appendChild(hata);
+            }
             return;
         }
         if (inner) inner.innerHTML = html;
         if (modalBox) modalBox.scrollTop = 0;
         rmaIdx = idx;
+        if (inner && inner.offsetHeight) rmaSonYukseklik = inner.offsetHeight;
         rmaPrepImage(idx);
         rmaPrefetch(idx);
         rmaAnalitikDetay(id, onbellekten);
