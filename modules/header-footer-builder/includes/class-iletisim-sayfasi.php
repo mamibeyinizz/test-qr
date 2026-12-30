@@ -375,7 +375,8 @@ final class QRMS_Iletisim_Sayfasi {
 			. '.qrms-il__map{border:1px solid rgba(127,127,127,.22);border-radius:20px;height:240px;overflow:hidden}'
 			. '.qrms-il__map iframe{border:0;display:block;height:100%;width:100%}'
 			. '.qrms-il__empty{opacity:.8}'
-			. '@container (min-width:720px){.qrms-il__grid--2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.qrms-il__grid--2 .qrms-il__map{height:100%;min-height:380px}}'
+			. '@container (min-width:720px){.qrms-il__grid--2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.qrms-il__grid--2 .qrms-il__map{height:100%;min-height:320px}.qrms-il__grid--2 .qrms-il__list{display:flex;flex:1;flex-direction:column;justify-content:space-evenly}}'
+			. '@container (max-width:420px){.qrms-il__card{padding-left:12px;padding-right:12px}.qrms-il .qrms-il__row{gap:10px}.qrms-il__chip{height:36px;width:36px}.qrms-il__val{font-size:14px}}'
 			// Sitenin temasına göre okunur renk: tema anahtarı html[data-qrms-eff] belirler;
 			// tema metin rengi koyu zeminde koyu kalabildiği için açıkça verilir.
 			. 'html[data-qrms-eff="dark"] .qrms-il{color:#f5f0e8}'
