@@ -104,6 +104,9 @@ html[data-qrms-tema] .qas-bolum {
 .qas-gen-normal > * { max-width: 1200px; }
 .qas-gen-tam > .qas-ic { padding-left: 0; padding-right: 0; }
 
+/* İletişim kartı masaüstünde iki sütun: kayıtlı "dar" genişlik onu sıkıştırmasın. */
+.qas-bolum--iletisim.qas-gen-dar > * { max-width: 1040px; }
+
 /* Kendi kenar boşluğunu taşıyan bölümler. */
 .qas-bolum--menu > .qas-ic,
 .qas-bolum--yorumlar > .qas-ic,

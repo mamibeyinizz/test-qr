@@ -1471,19 +1471,32 @@ body.hfb-scroll-locked {
   }
 }
 
+/* Masaüstü: tam genişlik çubuk yerine sol altta yüzen küçük hap (sohbet düğmesi sağda). */
 @media (min-width: 769px) {
   body:not(.wp-admin) .hfb-footer__call-wrap:has(.qmo-cagri-bar) {
-    border-left: 1px solid var(--hfb-border);
-    border-right: 1px solid var(--hfb-border);
-    left: 50%;
-    max-width: 440px;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--hfb-ink, #0a0a0c) 88%, transparent);
+    border: 1px solid color-mix(in srgb, var(--hfb-gold) 28%, transparent);
+    border-radius: 999px;
+    bottom: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    left: 20px;
+    padding: 6px;
     right: auto;
-    transform: translateX(-50%);
+    width: auto;
+  }
+
+  .hfb-footer__call-wrap:has(.qmo-cagri-bar) .hfb-footer__call {
+    gap: 6px;
   }
 
   .hfb-footer__call-wrap:has(.qmo-cagri-bar) .hfb-footer__call-btn {
-    height: 46px;
+    border-radius: 999px;
+    flex: 0 0 auto;
+    height: 44px;
     min-height: 44px;
+    padding: 0 18px;
   }
 }
 

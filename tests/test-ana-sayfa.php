@@ -157,7 +157,7 @@ qrms_test(
 			'genel'    => array( 'footer' => 1 ),
 			'yeni_tip' => 'iletisim',
 			'bolumler' => array(
-				'galeri' => array( 'tip' => 'galeri', 'acik' => 1 ),
+				'one_cikan' => array( 'tip' => 'one_cikan', 'acik' => 1 ),
 				'menu'   => array( 'tip' => 'menu', 'acik' => 1 ),
 				'banner' => array( 'tip' => 'banner' ),
 			),
@@ -166,14 +166,14 @@ qrms_test(
 			return implode( ',', array_column( QRMS_Ana_Sayfa_Admin::formdan( $ham, $mevcut, $islem )['bolumler'], 'id' ) );
 		};
 
-		qrms_assert_same( 'galeri,menu,banner', $sira( 'kaydet' ), 'gönderilen sıra korunur' );
-		qrms_assert_same( 'menu,galeri,banner', $sira( 'yukari:menu' ), 'yukarı' );
-		qrms_assert_same( 'galeri,banner,menu', $sira( 'asagi:menu' ), 'aşağı' );
-		qrms_assert_same( 'galeri,menu,banner', $sira( 'yukari:galeri' ), 'ilk bölüm yukarı gitmez' );
-		qrms_assert_same( 'galeri,menu,banner', $sira( 'asagi:banner' ), 'son bölüm aşağı gitmez' );
-		qrms_assert_same( 'galeri,banner', $sira( 'sil:menu' ), 'kaldır' );
-		qrms_assert_same( 'galeri,menu,banner,iletisim', $sira( 'ekle' ), 'ekle' );
-		qrms_assert_same( 'galeri,menu,banner', $sira( 'sil:yok' ), 'bilinmeyen kimlik yok sayılır' );
+		qrms_assert_same( 'one_cikan,menu,banner', $sira( 'kaydet' ), 'gönderilen sıra korunur' );
+		qrms_assert_same( 'menu,one_cikan,banner', $sira( 'yukari:menu' ), 'yukarı' );
+		qrms_assert_same( 'one_cikan,banner,menu', $sira( 'asagi:menu' ), 'aşağı' );
+		qrms_assert_same( 'one_cikan,menu,banner', $sira( 'yukari:one_cikan' ), 'ilk bölüm yukarı gitmez' );
+		qrms_assert_same( 'one_cikan,menu,banner', $sira( 'asagi:banner' ), 'son bölüm aşağı gitmez' );
+		qrms_assert_same( 'one_cikan,banner', $sira( 'sil:menu' ), 'kaldır' );
+		qrms_assert_same( 'one_cikan,menu,banner,iletisim', $sira( 'ekle' ), 'ekle' );
+		qrms_assert_same( 'one_cikan,menu,banner', $sira( 'sil:yok' ), 'bilinmeyen kimlik yok sayılır' );
 
 		$yeni = QRMS_Ana_Sayfa_Admin::formdan( $ham, $mevcut );
 		qrms_assert_same( 50, $yeni['sayfa_id'], 'sayfa kimliği formdan değiştirilemez' );
@@ -201,7 +201,7 @@ qrms_test(
 qrms_test(
 	'bölümler kayıtlı sırayla ve bir kez üretilir; kapalı bölüm ve kapalı modül basılmaz',
 	function () {
-		qrms_ana_sayfa_kod( 'qrmenu_gallery', '<div>GALERI</div>', $galeri );
+		qrms_ana_sayfa_kod( 'qrms_iletisim', '<div>ILETISIM</div>', $iletisim );
 		qrms_ana_sayfa_kod( 'restaurant_menu', '<div>MENU</div>', $menu );
 		qrms_ana_sayfa_kod( 'qmo_banner_slider', '<div>BANNER</div>', $banner );
 		qrms_ana_sayfa_kod( 'qr_calisma_saatleri', '<div>SAAT</div>', $saat );
@@ -210,7 +210,7 @@ qrms_test(
 		qrms_ana_sayfa_istegi(
 			array(
 				'bolumler' => array(
-					array( 'tip' => 'galeri', 'acik' => 1, 'baslik' => 'Fotoğraflar' ),
+					array( 'tip' => 'iletisim', 'acik' => 1, 'baslik' => 'Bize ulaşın' ),
 					array( 'tip' => 'calisma_saatleri', 'acik' => 1, 'baslik' => 'Saatler' ),
 					array( 'tip' => 'one_cikan', 'acik' => 1, 'baslik' => 'Boş başlık' ),
 					array( 'tip' => 'banner', 'baslik' => 'Kapalı' ),
@@ -224,8 +224,8 @@ qrms_test(
 		$html = QRMS_Ana_Sayfa::parca( 'bolumler' );
 		QRMS_Ana_Sayfa::parca( 'bolumler' );
 
-		qrms_assert_true( strpos( $html, 'GALERI' ) < strpos( $html, 'MENU' ), 'sıra korunur' );
-		qrms_assert_same( array( 1, 1 ), array( $galeri, $menu ), 'her bölüm bir kez üretilir' );
+		qrms_assert_true( strpos( $html, 'ILETISIM' ) < strpos( $html, 'MENU' ), 'sıra korunur' );
+		qrms_assert_same( array( 1, 1 ), array( $iletisim, $menu ), 'her bölüm bir kez üretilir' );
 		qrms_assert_same( 0, $saat, 'kapalı modülün kısa kodu çağrılmaz' );
 		qrms_assert_same( 0, $banner, 'kapalı bölümün kısa kodu çağrılmaz' );
 		qrms_assert_same( false, strpos( $html, 'Saatler' ), 'kapalı modülün başlığı da basılmaz' );
@@ -234,9 +234,9 @@ qrms_test(
 		qrms_assert_contains( '--qas-zemin:#ffffff;--qas-yazi:#1d1c19', $html, 'açık zeminde koyu yazı' );
 
 		// Acil durumda kapatılan modül lisansta olsa da basılmaz.
-		update_option( QRMS_Acil_Durum::OPTION, array( 'kapali' => array( 'qr-galeri' ) ) );
+		update_option( QRMS_Acil_Durum::OPTION, array( 'kapali' => array( 'header-footer-builder' ) ) );
 		QRMS_Ana_Sayfa::sifirla();
-		qrms_assert_same( false, strpos( QRMS_Ana_Sayfa::parca( 'bolumler' ), 'GALERI' ), 'acil durumda kapalı modül basılmaz' );
+		qrms_assert_same( false, strpos( QRMS_Ana_Sayfa::parca( 'bolumler' ), 'ILETISIM' ), 'acil durumda kapalı modül basılmaz' );
 		qrms_ana_sayfa_bitir();
 	}
 );

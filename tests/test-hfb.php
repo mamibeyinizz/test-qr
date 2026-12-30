@@ -1744,7 +1744,7 @@ qrms_test(
 		qrms_assert_contains( 'transform: scale(0.98)', $css, ':active dokunma' );
 		qrms_assert_contains( 'background: var(--hfb-ink, #0a0a0c)', $css, 'sticky bar zemini (düz yüzey)' );
 		qrms_assert_contains( '@media (min-width: 769px)', $css, 'masaüstü sticky çubuk hizası' );
-		qrms_assert_contains( 'max-width: 440px', $css, 'masaüstü çubuk genişliği' );
+		qrms_assert_contains( 'flex: 0 0 auto', $css, 'masaüstünde içerik genişliğinde yüzen hap' );
 		$trait = file_get_contents( QRMS_PLUGIN_DIR . 'modules/header-footer-builder/includes/trait-frontend.php' );
 		qrms_assert_contains( 'data-qmo-cagri="garson"', $trait, 'birincil garson markup sözleşmesi' );
 		qrms_assert_contains( 'data-qmo-cagri="hesap"', $trait, 'ikincil hesap markup sözleşmesi' );

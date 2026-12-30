@@ -109,15 +109,6 @@ final class QRMS_Ana_Sayfa {
 				'genislik' => 'tam',
 				'gorsel'   => 3, // Menü HTML'iyle gelen ilk kartlar (bkz. trait-frontend.php, $ilk_html).
 			),
-			'galeri'          => array(
-				'ad'       => __( 'Galeri', 'qrms' ),
-				'ikon'     => 'dashicons-format-gallery',
-				'modul'    => 'qr-galeri',
-				'kod'      => 'qrmenu_gallery',
-				'ayar'     => 'qrms-module-qr-galeri',
-				'genislik' => 'normal',
-				'gorsel'   => 2,
-			),
 			'calisma_saatleri' => array(
 				'ad'       => __( 'Çalışma saatleri', 'qrms' ),
 				'ikon'     => 'dashicons-clock',
@@ -178,13 +169,13 @@ final class QRMS_Ana_Sayfa {
 		return array(
 			'kafe'      => array(
 				'ad'       => __( 'Kafe', 'qrms' ),
-				'aciklama' => __( 'Önce mekân: galeri, öne çıkanlar, menü, çalışma saatleri, iletişim.', 'qrms' ),
-				'bolumler' => array( 'galeri', 'one_cikan', 'menu', 'calisma_saatleri', 'iletisim' ),
+				'aciklama' => __( 'Önce vitrin: öne çıkanlar, menü, çalışma saatleri, iletişim.', 'qrms' ),
+				'bolumler' => array( 'one_cikan', 'menu', 'calisma_saatleri', 'iletisim' ),
 			),
 			'restoran'  => array(
 				'ad'       => __( 'Restoran', 'qrms' ),
-				'aciklama' => __( 'Tam sayfa: banner, öne çıkanlar, menü, galeri, yorumlar, çalışma saatleri, iletişim.', 'qrms' ),
-				'bolumler' => array( 'banner', 'one_cikan', 'menu', 'galeri', 'yorumlar', 'calisma_saatleri', 'iletisim' ),
+				'aciklama' => __( 'Tam sayfa: banner, öne çıkanlar, menü, yorumlar, çalışma saatleri, iletişim.', 'qrms' ),
+				'bolumler' => array( 'banner', 'one_cikan', 'menu', 'yorumlar', 'calisma_saatleri', 'iletisim' ),
 			),
 			'fast_food' => array(
 				'ad'       => __( 'Fast Food', 'qrms' ),

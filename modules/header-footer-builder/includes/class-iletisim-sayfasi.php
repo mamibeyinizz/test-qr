@@ -23,6 +23,7 @@ final class QRMS_Iletisim_Sayfasi {
 	const OPTION       = 'qrms_iletisim_options';
 	const OPTION_PAGES = 'qrms_auto_pages';
 	const OPTION_VER   = 'qrms_auto_pages_v';
+	const OPTION_GALERI = 'qrms_galeri_durumu';
 	const VERSION      = 1;
 	const SHORTCODE    = 'qrms_iletisim';
 
@@ -41,6 +42,7 @@ final class QRMS_Iletisim_Sayfasi {
 	public static function init() {
 		add_shortcode( self::SHORTCODE, array( __CLASS__, 'render_shortcode' ) );
 		add_action( 'admin_init', array( __CLASS__, 'maybe_bootstrap' ) );
+		add_action( 'admin_init', array( __CLASS__, 'galeri_esitle' ), 11 );
 	}
 
 	/**
@@ -233,7 +235,7 @@ final class QRMS_Iletisim_Sayfasi {
 	}
 
 	/**
-	 * Kart satırı.
+	 * Kart satırı. Bağlantı varsa satırın tamamı dokunulabilir.
 	 *
 	 * @param string $icon  Simge adı.
 	 * @param string $label Etiket.
@@ -242,12 +244,17 @@ final class QRMS_Iletisim_Sayfasi {
 	 * @return string
 	 */
 	private static function row( $icon, $label, $value, $href = '' ) {
-		$val = '' !== $href
-			? '<a class="qrms-il__val" href="' . esc_url( $href, array( 'http', 'https', 'tel', 'mailto' ) ) . '">' . esc_html( $value ) . '</a>'
-			: '<span class="qrms-il__val">' . esc_html( $value ) . '</span>';
+		$ic = '<span class="qrms-il__chip">' . self::icon( $icon ) . '</span>'
+			. '<span class="qrms-il__txt"><span class="qrms-il__lbl">' . esc_html( $label ) . '</span>'
+			. '<span class="qrms-il__val">' . esc_html( $value ) . '</span></span>';
 
-		return '<li class="qrms-il__row">' . self::icon( $icon )
-			. '<span class="qrms-il__txt"><span class="qrms-il__lbl">' . esc_html( $label ) . '</span>' . $val . '</span></li>';
+		if ( '' === $href ) {
+			return '<li><div class="qrms-il__row">' . $ic . '</div></li>';
+		}
+
+		$yeni = 0 === strpos( $href, 'http' ) ? ' target="_blank" rel="noopener noreferrer"' : '';
+
+		return '<li><a class="qrms-il__row" href="' . esc_url( $href, array( 'http', 'https', 'tel', 'mailto' ) ) . '"' . $yeni . '>' . $ic . '</a></li>';
 	}
 
 	/**
@@ -278,7 +285,7 @@ final class QRMS_Iletisim_Sayfasi {
 			$rows .= self::row( 'mail', self::t( 'E-posta' ), $mail, 'mailto:' . $mail );
 		}
 		if ( '' !== $address ) {
-			$rows .= self::row( 'pin', self::t( 'Adres' ), $address );
+			$rows .= self::row( 'pin', self::t( 'Adres' ), $address, $maps_url );
 		}
 
 		$buttons = '';
@@ -314,13 +321,19 @@ final class QRMS_Iletisim_Sayfasi {
 		if ( '' !== $intro ) {
 			$html .= '<p class="qrms-il__intro">' . esc_html( self::t( $intro ) ) . '</p>';
 		}
+		$kart = '';
 		if ( '' !== $rows ) {
-			$html .= '<ul class="qrms-il__list">' . $rows . '</ul>';
+			$kart .= '<ul class="qrms-il__list">' . $rows . '</ul>';
 		}
 		if ( '' !== $buttons ) {
-			$html .= '<div class="qrms-il__actions">' . $buttons . '</div>';
+			$kart .= '<div class="qrms-il__actions">' . $buttons . '</div>';
 		}
-		$html .= $map . '</section>';
+
+		$html .= '<div class="qrms-il__grid' . ( '' !== $map && '' !== $kart ? ' qrms-il__grid--2' : '' ) . '">';
+		if ( '' !== $kart ) {
+			$html .= '<div class="qrms-il__card">' . $kart . '</div>';
+		}
+		$html .= $map . '</div></section>';
 
 		return $html;
 	}
@@ -338,31 +351,35 @@ final class QRMS_Iletisim_Sayfasi {
 		self::$style_printed = true;
 
 		return '<style id="qrms-il-css">'
-			. '.qrms-il{box-sizing:border-box;margin:0 auto;max-width:720px;padding:8px 0 24px;color:inherit}'
+			. '.qrms-il{box-sizing:border-box;container-type:inline-size;margin:0 auto;max-width:1040px;width:100%;padding:8px 0 24px;color:inherit}'
 			. '.qrms-il *{box-sizing:border-box}'
-			. '.qrms-il__intro{font-size:17px;line-height:1.6;margin:0 0 20px}'
-			. '.qrms-il__list{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:12px}'
-			. '.qrms-il__row{align-items:flex-start;background:rgba(127,127,127,.12);border:1px solid rgba(127,127,127,.28);border-radius:14px;display:flex;gap:14px;padding:16px 18px}'
-			. '.qrms-il__ic{color:#c9a84c;flex:none;margin-top:2px}'
+			. '.qrms-il__intro{font-size:16px;line-height:1.6;margin:0 0 20px;opacity:.85;text-align:center}'
+			. '.qrms-il__grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}'
+			. '.qrms-il__card{background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.22);border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 16px 16px}'
+			. '.qrms-il ul.qrms-il__list{list-style:none;margin:0;padding:0}'
+			. '.qrms-il__list li{margin:0;padding:0}'
+			. '.qrms-il__list li+li{border-top:1px solid rgba(127,127,127,.2)}'
+			. '.qrms-il .qrms-il__row{align-items:center;color:inherit;display:flex;gap:14px;min-height:68px;padding:12px 0;text-decoration:none}'
+			. '.qrms-il__chip{align-items:center;background:rgba(201,168,76,.14);border-radius:12px;color:#c9a84c;display:flex;flex:none;height:44px;justify-content:center;width:44px}'
+			. '.qrms-il__ic{flex:none;height:20px;width:20px}'
 			. '.qrms-il__txt{display:flex;flex-direction:column;gap:2px;min-width:0}'
-			. '.qrms-il__lbl{font-size:13px;opacity:.75;text-transform:uppercase;letter-spacing:.06em}'
-			. '.qrms-il__val{color:inherit;font-size:17px;line-height:1.45;overflow-wrap:anywhere;text-decoration:none}'
-			. 'a.qrms-il__val{text-decoration:underline;text-underline-offset:3px}'
-			. '.qrms-il__actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 20px}'
-			. '.qrms-il__btn{align-items:center;border-radius:999px;display:inline-flex;font-size:16px;font-weight:700;gap:8px;justify-content:center;min-height:48px;padding:0 20px;text-decoration:none}'
-			. '.qrms-il__btn--call{background:#c9a84c;color:#0a0a0c}'
-			. '.qrms-il__btn--wa{background:#25d366;color:#0a0a0c}'
-			. '.qrms-il__btn--map{background:transparent;border:2px solid currentColor;color:inherit}'
-			. '.qrms-il__btn:focus-visible,.qrms-il__val:focus-visible{outline:3px solid #c9a84c;outline-offset:3px}'
-			. '.qrms-il__map{border-radius:14px;height:320px;overflow:hidden}'
-			. '.qrms-il__map iframe{border:0;height:100%;width:100%}'
+			. '.qrms-il__lbl{font-size:12px;letter-spacing:.08em;line-height:1.3;opacity:.65;text-transform:uppercase}'
+			. '.qrms-il__val{font-size:16px;font-weight:600;line-height:1.4;overflow-wrap:anywhere}'
+			. 'a.qrms-il__row:hover .qrms-il__val{color:#c9a84c}'
+			. '.qrms-il__actions{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));margin-top:14px}'
+			. '.qrms-il .qrms-il__btn{align-items:center;border-radius:12px;display:flex;font-size:15px;font-weight:700;gap:8px;justify-content:center;line-height:1.25;min-height:48px;padding:8px 14px;text-align:center;text-decoration:none}'
+			. '.qrms-il .qrms-il__btn--call{background:#c9a84c;color:#0a0a0c}'
+			. '.qrms-il .qrms-il__btn--wa{background:#25d366;color:#0a0a0c}'
+			. '.qrms-il .qrms-il__btn--map{background:transparent;border:1px solid rgba(201,168,76,.6);color:inherit}'
+			. '.qrms-il__btn:focus-visible,.qrms-il__row:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}'
+			. '.qrms-il__map{border:1px solid rgba(127,127,127,.22);border-radius:20px;height:240px;overflow:hidden}'
+			. '.qrms-il__map iframe{border:0;display:block;height:100%;width:100%}'
 			. '.qrms-il__empty{opacity:.8}'
+			. '@container (min-width:720px){.qrms-il__grid--2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.qrms-il__grid--2 .qrms-il__map{height:100%;min-height:380px}}'
 			// Sitenin temasına göre okunur renk: tema anahtarı html[data-qrms-eff] belirler;
 			// tema metin rengi koyu zeminde koyu kalabildiği için açıkça verilir.
 			. 'html[data-qrms-eff="dark"] .qrms-il{color:#f5f0e8}'
 			. 'html[data-qrms-eff="light"] .qrms-il{color:#1d1c19}'
-			. 'html[data-qrms-eff="dark"] .qrms-il__btn--call,html[data-qrms-eff="dark"] .qrms-il__btn--wa{color:#0a0a0c}'
-			. '@media (max-width:520px){.qrms-il__btn{flex:1 1 100%}.qrms-il__map{height:260px}}'
 			. '</style>';
 	}
 
@@ -395,6 +412,50 @@ final class QRMS_Iletisim_Sayfasi {
 		self::link_menus( $ids );
 
 		return $ids;
+	}
+
+	/**
+	 * Galeri modülü açılıp kapandığında sayfayı ve menü bağlantısını eşitler.
+	 *
+	 * Modül açık: sayfa yayında ve header menüde. Kapalı: menüden kalkar,
+	 * otomatik sayfa taslağa alınır.
+	 *
+	 * @return void
+	 */
+	public static function galeri_esitle() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			return;
+		}
+
+		$acik = shortcode_exists( 'qrmenu_gallery' ) ? '1' : '0';
+		if ( $acik === get_option( self::OPTION_GALERI, '' ) ) {
+			return;
+		}
+
+		$ids   = get_option( self::OPTION_PAGES, array() );
+		$ids   = is_array( $ids ) ? $ids : array();
+		$sayfa = isset( $ids['galeri'] ) ? absint( $ids['galeri'] ) : 0;
+		$durum = $sayfa ? get_post_status( $sayfa ) : false;
+
+		if ( '1' === $acik ) {
+			if ( 'draft' === $durum ) {
+				wp_update_post( array( 'ID' => $sayfa, 'post_status' => 'publish' ) );
+			} elseif ( 'publish' !== $durum ) {
+				// Silinmiş sayfa: modülü yeniden açmak yeni sayfa ister.
+				unset( $ids['galeri'] );
+				update_option( self::OPTION_PAGES, $ids );
+			}
+			self::sync( false );
+		} elseif ( $sayfa ) {
+			foreach ( wp_get_associated_nav_menu_items( $sayfa, 'post_type', 'page' ) as $oge ) {
+				wp_delete_post( (int) $oge, true );
+			}
+			if ( 'publish' === $durum ) {
+				wp_update_post( array( 'ID' => $sayfa, 'post_status' => 'draft' ) );
+			}
+		}
+
+		update_option( self::OPTION_GALERI, $acik );
 	}
 
 	/**
