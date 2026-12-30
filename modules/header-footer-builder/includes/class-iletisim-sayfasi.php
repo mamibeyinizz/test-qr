@@ -447,6 +447,7 @@ final class QRMS_Iletisim_Sayfasi {
 				update_option( self::OPTION_PAGES, $ids );
 			}
 			self::sync( false );
+			self::galeri_sirala();
 		} elseif ( $sayfa ) {
 			foreach ( wp_get_associated_nav_menu_items( $sayfa, 'post_type', 'page' ) as $oge ) {
 				wp_delete_post( (int) $oge, true );
@@ -457,6 +458,26 @@ final class QRMS_Iletisim_Sayfasi {
 		}
 
 		update_option( self::OPTION_GALERI, $acik );
+	}
+
+	/**
+	 * Sona eklenen Galeri öğesini header menüde İletişim'in önüne alır.
+	 *
+	 * @return void
+	 */
+	private static function galeri_sirala() {
+		$header = get_option( 'hfb_header_options', array() );
+		$items  = empty( $header['menu_id'] ) ? array() : wp_get_nav_menu_items( (int) $header['menu_id'] );
+		$oge    = array();
+
+		foreach ( $items ? $items : array() as $item ) {
+			$oge[ self::title_key( (string) $item->title ) ] = $item;
+		}
+
+		if ( isset( $oge['galeri'], $oge['iletisim'] ) && $oge['galeri']->menu_order > $oge['iletisim']->menu_order ) {
+			wp_update_post( array( 'ID' => (int) $oge['galeri']->ID, 'menu_order' => (int) $oge['iletisim']->menu_order ) );
+			wp_update_post( array( 'ID' => (int) $oge['iletisim']->ID, 'menu_order' => (int) $oge['galeri']->menu_order ) );
+		}
 	}
 
 	/**
