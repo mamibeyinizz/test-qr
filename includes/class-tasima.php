@@ -126,7 +126,7 @@ class QRMS_Tasima {
 	public static function secenek_izinli( $ad ) {
 		$ad = (string) $ad;
 
-		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_ana_sayfa$|qrms_iletisim_options$|qrms_marka_kimligi$|qrms_paket_siparis$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
+		$izin = '/^(hfb_|qmo_banner_slider_settings$|qmo_chatbot_|qmo_sepet_aktif$|gemini_|qrm_settings$|qrm_reward_templates$|qrmenu_|qrmgm_settings$|qrms_calisma_saatleri|qrms_ana_sayfa$|qrms_iletisim_options$|qrms_hakkimizda$|qrms_marka_kimligi$|qrms_paket_siparis$|qrms_login_ayarlar$|qrms_iu_imlec$|qrms_mm_malzeme_fiyat$|rma_color_settings$|rma_nav_design_settings$|rma_typo_settings$|rma_ceviri_(ek_metinler|url_yonlendir|urun_tipleri|tampon_acik|toplama_acik)$|rma_ozel_rozetler$|rma_suggestions_settings$|splash_screen_options$|blogname$|blogdescription$)/';
 		if ( ! preg_match( $izin, $ad ) ) {
 			return false;
 		}
@@ -1826,6 +1826,9 @@ class QRMS_Tasima {
 				if ( null === $deger ) {
 					continue; // Bozuk değer mevcut iletişim bilgisini silmesin.
 				}
+			}
+			if ( 'qrms_hakkimizda' === $ad ) {
+				$deger = QRMS_Sayfalar::temizle( $deger );
 			}
 			if ( 'qrms_paket_siparis' === $ad ) {
 				$deger = self::paket_siparis_temizle( $deger, $ayni_site );
