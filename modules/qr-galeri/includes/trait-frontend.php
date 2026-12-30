@@ -108,7 +108,7 @@ trait QRMGM_Frontend_Trait {
 		$dil       = function_exists( 'rma_get_current_lang' ) ? rma_get_current_lang() : 'tr';
 		$surum     = function_exists( 'rma_ceviri_onbellek_surumu' ) ? rma_ceviri_onbellek_surumu() : 0;
 		$cache_key = 'qrmgm_gallery_' . md5( implode( '|', [
-			'v7',
+			'v8',
 			$atts['section'],
 			$columns,
 			$ratio,
@@ -291,6 +291,7 @@ trait QRMGM_Frontend_Trait {
 							<figure class="qrmgm-item<?php echo $featured ? ' qrmgm-item--featured' : ''; ?>" data-section="<?php echo esc_attr( $sec->post_name ); ?>" data-index="<?php echo esc_attr( $counter ); ?>">
 								<a href="<?php echo esc_url( $full[0] ?? $url ); ?>"
 								   class="qrmgm-lightbox-trigger"
+								   data-elementor-open-lightbox="no"
 								   <?php if ( '' !== $caption ) : ?>data-caption="<?php echo esc_attr( $caption ); ?>"<?php endif; ?>
 								   data-download="<?php echo esc_url( $full[0] ?? $url ); ?>"
 								   aria-label="<?php echo esc_attr( '' !== $caption ? $caption : $img_alt ); ?>">
