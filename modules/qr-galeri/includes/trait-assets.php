@@ -557,7 +557,8 @@ JS;
 		foreach ( $this->nav_css_vars( $s ) as $var => $val ) {
 			$nav_vars .= "\t{$var}:{$val};\n";
 		}
-		$nav_css = $this->nav_css();
+		$nav_css  = $this->nav_css();
+		$acik_mod = $this->acik_mod_css( $s );
 
 		return <<<CSS
 .qrmgm-gallery{
@@ -676,7 +677,84 @@ JS;
 @media(prefers-reduced-motion:reduce){
 	.qrmgm-gallery.qrmgm-js .qrmgm-item{opacity:1;transform:none;transition:none}
 }
+{$acik_mod}
 CSS;
+	}
+
+	/**
+	 * Açık modda krem zeminde okunmayan panel renklerini ezer.
+	 *
+	 * Okunan renkler için kural basılmaz; koyu zeminde hiçbir şey değişmez.
+	 *
+	 * @param array $s Ayarlar.
+	 * @return string
+	 */
+	private function acik_mod_css( array $s ): string {
+		$zemin = '#f6f3ec'; // tema.css --qrms-t-bg (açık).
+		$vars  = '';
+
+		// Başlık büyük yazıdır (3:1), açıklama normal (4.5:1).
+		if ( $this->kontrast( (string) $s['title_color'], $zemin ) < 3 ) {
+			$vars .= '--qrmgm-title-color:#1c1a16;';
+		}
+		if ( $this->kontrast( (string) $s['desc_color'], $zemin ) < 4.5 ) {
+			$vars .= '--qrmgm-desc-color:#6a645a;';
+		}
+
+		// Yarı saydam koyu filtre çubuğu krem üstünde griye döner: seçilen zemin rengi opak basılır.
+		$saydam = $this->renk_karistir( (string) $s['nav_bg'], $zemin, (int) $s['nav_bg_opacity'] / 100 );
+		if ( $this->kontrast( (string) $s['nav_text'], $saydam ) < 4.5 ) {
+			$vars .= '--qrmgm-nav-bg:' . $this->nav_rgba( (string) $s['nav_bg'], 100 ) . ';';
+		}
+
+		return '' === $vars ? '' : 'html[data-qrms-eff="light"] .qrmgm-gallery,html[data-qrms-tema="light"] .qrmgm-gallery{' . $vars . '}';
+	}
+
+	/**
+	 * #rgb / #rrggbb renginin kanalları.
+	 *
+	 * @param string $hex Renk.
+	 * @return int[]
+	 */
+	private function renk_kanallari( string $hex ): array {
+		$hex = ltrim( (string) sanitize_hex_color( $hex ), '#' );
+		if ( 3 === strlen( $hex ) ) {
+			$hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+		}
+
+		return 6 === strlen( $hex ) ? array_map( 'hexdec', str_split( $hex, 2 ) ) : array( 0, 0, 0 );
+	}
+
+	/**
+	 * $ust rengini $oran saydamlıkla $alt üstüne bindirir.
+	 */
+	private function renk_karistir( string $ust, string $alt, float $oran ): string {
+		$u    = $this->renk_kanallari( $ust );
+		$a    = $this->renk_kanallari( $alt );
+		$oran = max( 0, min( 1, $oran ) );
+		$hex  = '#';
+		for ( $i = 0; $i < 3; $i++ ) {
+			$hex .= sprintf( '%02x', (int) round( $u[ $i ] * $oran + $a[ $i ] * ( 1 - $oran ) ) );
+		}
+
+		return $hex;
+	}
+
+	/**
+	 * WCAG kontrast oranı.
+	 */
+	private function kontrast( string $a, string $b ): float {
+		$l = array();
+		foreach ( array( $a, $b ) as $renk ) {
+			$toplam = 0.0;
+			foreach ( $this->renk_kanallari( $renk ) as $i => $k ) {
+				$k      /= 255;
+				$toplam += array( 0.2126, 0.7152, 0.0722 )[ $i ] * ( $k <= 0.03928 ? $k / 12.92 : pow( ( $k + 0.055 ) / 1.055, 2.4 ) );
+			}
+			$l[] = $toplam;
+		}
+
+		return ( max( $l ) + 0.05 ) / ( min( $l ) + 0.05 );
 	}
 
 	private function frontend_js( array $s ): string {
