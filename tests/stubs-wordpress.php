@@ -2522,7 +2522,7 @@ function get_post( $post = null, $output = null, $filter = 'raw' ) {
 	unset( $output, $filter );
 
 	if ( null === $post ) {
-		return null;
+		return $GLOBALS['post'] ?? null;
 	}
 
 	$id = is_object( $post ) && isset( $post->ID ) ? (int) $post->ID : (int) $post;

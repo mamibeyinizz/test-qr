@@ -172,6 +172,12 @@ if ( ! function_exists( 'qmo_asset_enqueue' ) ) {
 		// bağlanır ve tek tıkta iki AJAX isteği gider.
 		$handle = qmo_asset_kanonik_handle( $handle );
 
+		// Dosyalar qr-chatbot'a aittir. Modül kapalıyken [gemini_chatbot] boş kısa kod
+		// olarak kayıtlı kalır ve buraya gelinir: ne CSS ne JS yüklenir.
+		if ( 'qmo-chatbot' === $handle && ! function_exists( 'qmo_chatbot_degiskenleri' ) ) {
+			return;
+		}
+
 		if ( 'qmo-chatbot' === $handle && function_exists( 'qmo_chatbot_onyuz_yuklensin_mi' ) && ! qmo_chatbot_onyuz_yuklensin_mi() ) {
 			return;
 		}
@@ -180,11 +186,6 @@ if ( ! function_exists( 'qmo_asset_enqueue' ) ) {
 			wp_enqueue_style( $handle );
 
 			// Chatbot renkleri CSS değişkeni olarak stilin yanına eklenir.
-			// qmo_chatbot_degiskenleri() qr-chatbot modülünde tanımlıdır; bu
-			// dal yalnızca 'qmo-chatbot' enqueue edildiğinde çalışır ve o da
-			// tek bir yerden gelir: [gemini_chatbot] kısa kodu. Kısa kod da
-			// aynı modülle kaydolduğundan (has_shortcode() kayıtlı olmayan
-			// etiket için false döner) modül yüklü değilken buraya girilmez.
 			// Tek noktadan yapılır: stil head'de mi footer'da mı basılacak
 			// belli olmadığı için, enqueue ile aynı anda eklenmesi şart.
 			if ( 'qmo-chatbot' === $handle ) {

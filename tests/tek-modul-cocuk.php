@@ -36,14 +36,12 @@ preg_match( "/define\( *'QRM_PRO_VERSION', *'([^']+)'/", file_get_contents( QRMS
 update_option( 'qrm_db_version', $surum[1] );
 update_option( 'qrm_cf_db_version', $surum[1] );
 
-$etiketler = array( 'restaurant_menu', 'qmo_one_cikan_slider', 'qmo_banner_slider', 'hfb_header', 'hfb_footer' );
-$sayfa     = new WP_Post(
-	(object) array(
-		'ID'           => 1,
-		'post_type'    => 'page',
-		'post_content' => '[' . implode( '][', $etiketler ) . ']',
-	)
-);
+$etiketler = array( 'restaurant_menu', 'qmo_one_cikan_slider', 'qmo_banner_slider', 'hfb_header', 'hfb_footer', 'gemini_chatbot' );
+$sayfa               = new WP_Post();
+$sayfa->ID           = 1;
+$sayfa->post_type    = 'page';
+$sayfa->post_content = '[' . implode( '][', $etiketler ) . ']';
+
 $GLOBALS['post']                             = $sayfa;
 $GLOBALS['qrms_test']['is_singular']         = 'page';
 $GLOBALS['qrms_test']['posts_by_id'][1]      = $sayfa;
@@ -51,11 +49,11 @@ $GLOBALS['qrms_test']['current_post_object'] = $sayfa;
 
 require QRMS_PLUGIN_DIR . 'modules/' . $slug . '/module.php';
 call_user_func( 'qrms_module_' . str_replace( '-', '_', $slug ) . '_init' );
-do_action( 'wp_enqueue_scripts' );
-// Menü varlıkları get_post() ile karar verir; taklitte boş döndüğü için doğrudan çağrılır.
-if ( 'restoran-menu' === $slug ) {
-	Restaurant_Menu_Automation::get_instance()->enqueue_frontend_assets();
+// Masa oturumlu ziyaretçi: ortak katmanı yükleyen modüllerde kısa kod dalları çalışsın.
+if ( class_exists( 'QMO_Oturum' ) ) {
+	$_COOKIE[ QMO_Oturum::COOKIE ] = QMO_Oturum::token_uret( 'masa-1' );
 }
+do_action( 'wp_enqueue_scripts' );
 
 $eksik = array();
 foreach ( array( 'style', 'script' ) as $tur ) {
@@ -76,6 +74,7 @@ foreach ( array( 'style', 'script' ) as $tur ) {
 echo "\n" . json_encode(
 	array(
 		'eksik'  => $eksik,
+		'oturum' => function_exists( 'qmo_oturum' ) && (bool) qmo_oturum(),
 		'kuyruk' => array_column( $GLOBALS['qrms_test']['styles'] ?? array(), 'handle' ),
 	)
 );

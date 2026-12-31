@@ -27,6 +27,13 @@ qrms_test(
 			qrms_assert_same( 0, $kod, "$slug: alt süreç hatasız" );
 			qrms_assert_same( array(), $sonuc['eksik'] ?? null, "$slug: kayıtsız bağımlılık" );
 
+			// Masa oturumlu ziyaretçi + [gemini_chatbot]: süreç çökmez (kod 0, yukarıda);
+			// chatbot varlığı yalnız qr-chatbot açıkken kuyruğa girer.
+			if ( in_array( $slug, array( 'qr-masa', 'qr-analiz', 'qr-masa-oturum-guvenligi', 'qr-chatbot' ), true ) ) {
+				qrms_assert_true( $sonuc['oturum'] ?? false, "$slug: masa oturumu geçerli" );
+				qrms_assert_same( 'qr-chatbot' === $slug, in_array( 'qmo-chatbot', $sonuc['kuyruk'] ?? array(), true ), "$slug: qmo-chatbot kuyruğu" );
+			}
+
 			if ( isset( $beklenen[ $slug ] ) ) {
 				qrms_assert_true( in_array( $beklenen[ $slug ], $sonuc['kuyruk'] ?? array(), true ), "$slug: {$beklenen[$slug]} kuyrukta" );
 			}
