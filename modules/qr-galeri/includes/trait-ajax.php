@@ -42,7 +42,7 @@ trait QRMGM_Ajax_Trait {
 	 * Eski yüklemelerin eksik kart boyutunu yönetim isteklerinde parça parça üretir.
 	 */
 	public function kart_boyutu_uret(): void {
-		$son = (int) get_option( 'qrmgm_kart_son', 0 );
+		$son = (int) get_option( 'qrmgm_kart_son2', 0 );
 		if ( $son < 0 || wp_doing_ajax() || ! current_user_can( 'upload_files' ) ) {
 			return;
 		}
@@ -53,7 +53,7 @@ trait QRMGM_Ajax_Trait {
 		);
 
 		if ( ! $idler ) {
-			update_option( 'qrmgm_kart_son', -1, false );
+			update_option( 'qrmgm_kart_son2', -1, false );
 			$this->bump_cache_version();
 			return;
 		}
@@ -61,8 +61,38 @@ trait QRMGM_Ajax_Trait {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		foreach ( $idler as $id ) {
 			// Kesinti olursa aynı görselde takılıp kalmasın: önce ilerle.
-			update_option( 'qrmgm_kart_son', (int) $id, false );
-			wp_update_image_subsizes( (int) get_post_meta( (int) $id, '_qrmgm_attachment_id', true ) );
+			update_option( 'qrmgm_kart_son2', (int) $id, false );
+			$this->webp_kart_uret( (int) get_post_meta( (int) $id, '_qrmgm_attachment_id', true ) );
+		}
+	}
+
+	/**
+	 * Eksik alt boyutları üretir. WebP kaynağın kopyası PNG çıkmaz: kayıtlı türü
+	 * PNG kalmış görsellerde küçük kopya orijinalden büyük oluyordu.
+	 */
+	private function webp_kart_uret( int $ek_id ): void {
+		$dosya = (string) get_attached_file( $ek_id );
+		$webp  = '.webp' === strtolower( substr( $dosya, -5 ) );
+		$zorla = static function ( $formatlar ) {
+			$formatlar['image/png'] = 'image/webp';
+			return $formatlar;
+		};
+
+		if ( $webp ) {
+			$meta = wp_get_attachment_metadata( $ek_id );
+			$kart = $meta['sizes']['qrmgm-kart'] ?? null;
+			if ( $kart && 'image/png' === ( $kart['mime-type'] ?? '' ) ) {
+				wp_delete_file( path_join( dirname( $dosya ), wp_basename( $kart['file'] ) ) );
+				unset( $meta['sizes']['qrmgm-kart'] );
+				wp_update_attachment_metadata( $ek_id, $meta );
+			}
+			add_filter( 'image_editor_output_format', $zorla );
+		}
+
+		wp_update_image_subsizes( $ek_id );
+
+		if ( $webp ) {
+			remove_filter( 'image_editor_output_format', $zorla );
 		}
 	}
 
