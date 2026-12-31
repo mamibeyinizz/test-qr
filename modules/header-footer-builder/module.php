@@ -22,6 +22,79 @@ function qrms_module_header_footer_builder_init() {
 
 	QRMS_Header_Footer_Builder::init();
 	QRMS_Iletisim_Sayfasi::init();
+
+	// Başka bir header/footer eklentisi olmadan da normal sayfalarda görünsün.
+	add_filter( 'qrms_hfb_sayfada_var', 'qrms_hfb_otomatik_var', 20, 2 );
+	add_filter( 'hello_elementor_header_footer', 'qrms_hfb_tema_parcasi', 20 );
+	add_action( 'wp_body_open', 'qrms_hfb_otomatik_header', 5 );
+	add_action( 'wp_footer', 'qrms_hfb_otomatik_footer', 5 );
+}
+
+/**
+ * Header/footer bu istekte eklenti tarafından mı basılacak?
+ *
+ * Yalnız kendi header'ı kapatılabilen temada (Hello) devreye girer; aksi halde
+ * sayfada iki header olur. Ana sayfa şablonları parçaları kendileri basar, kısa
+ * kod taşıyan sayfa ve Ultimate Addons'ın bastığı parça atlanır.
+ *
+ * @param string $parca 'header' ya da 'footer'.
+ * @return bool
+ */
+function qrms_hfb_otomatik( $parca ) {
+	$uygun = 'hello-elementor' === get_template()
+		&& ! is_admin()
+		&& ( ! class_exists( 'QRMS_Ana_Sayfa' ) || '' === QRMS_Ana_Sayfa::mod() )
+		&& ! ( function_exists( 'hfe_' . $parca . '_enabled' ) && call_user_func( 'hfe_' . $parca . '_enabled' ) );
+
+	if ( $uygun && is_singular() ) {
+		$post  = get_post();
+		$uygun = ! $post || ! has_shortcode( $post->post_content, 'hfb_' . $parca );
+	}
+
+	return (bool) apply_filters( 'qrms_hfb_otomatik', $uygun, $parca );
+}
+
+/**
+ * Varlıkların yüklenmesi için: otomatik basılacak parça "sayfada var" sayılır.
+ *
+ * @param bool   $var Mevcut değer.
+ * @param string $tag 'hfb_header' ya da 'hfb_footer'.
+ * @return bool
+ */
+function qrms_hfb_otomatik_var( $var, $tag ) {
+	return $var || qrms_hfb_otomatik( 'hfb_footer' === $tag ? 'footer' : 'header' );
+}
+
+/**
+ * Parçaları eklenti basarken temanın kendi header/footer'ını kapatır.
+ *
+ * @param bool $goster Tema değeri.
+ * @return bool
+ */
+function qrms_hfb_tema_parcasi( $goster ) {
+	return $goster && ! qrms_hfb_otomatik( 'header' ) && ! qrms_hfb_otomatik( 'footer' );
+}
+
+/**
+ * Header'ı gövdenin başına basar.
+ *
+ * @return void
+ */
+function qrms_hfb_otomatik_header() {
+	if ( qrms_hfb_otomatik( 'header' ) ) {
+		echo do_shortcode( '[hfb_header]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
+}
+
+/**
+ * Footer'ı sayfanın sonuna basar.
+ *
+ * @return void
+ */
+function qrms_hfb_otomatik_footer() {
+	if ( qrms_hfb_otomatik( 'footer' ) ) {
+		echo do_shortcode( '[hfb_footer]' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	}
 }
 
 /**
