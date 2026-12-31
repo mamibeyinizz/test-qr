@@ -95,12 +95,21 @@ if ( ! function_exists( 'rma_ceviri_aktif_mi' ) ) {
 /**
  * Geçerli isteğin tam URL'i.
  *
+ * Alt klasör kurulumunda REQUEST_URI klasörü zaten taşır, home_url() de ekler:
+ * yol bir kez yazılsın diye istekten düşülür.
+ *
  * @return string
  */
 if ( ! function_exists( 'rma_ceviri_mevcut_url' ) ) {
 	function rma_ceviri_mevcut_url() {
 		$yol = isset( $_SERVER['REQUEST_URI'] ) ? wp_unslash( $_SERVER['REQUEST_URI'] ) : '/';
-		return home_url( $yol );
+		$alt = rtrim( (string) wp_parse_url( home_url(), PHP_URL_PATH ), '/' );
+
+		if ( '' !== $alt && preg_match( '#^' . preg_quote( $alt, '#' ) . '(?=[/?]|$)#', $yol ) ) {
+			$yol = substr( $yol, strlen( $alt ) );
+		}
+
+		return home_url( '/' . ltrim( $yol, '/' ) );
 	}
 }
 
@@ -218,6 +227,27 @@ if ( ! function_exists( 'rma_ceviri_html_dil_ozniteligi' ) ) {
 	}
 }
 
+/**
+ * Hreflang için temel adres: yalnız içeriği belirleyen parametreler kalır.
+ *
+ * WordPress'in herkese açık sorgu değişkenleri (?p, ?s, ?paged, taksonomiler…)
+ * dışındaki her şey (masa, _o, utm_*, fbclid…) atılır. Dil değiştirici ve
+ * yönlendirme bunu kullanmaz; onlarda masa parametresi korunur.
+ *
+ * @return string
+ */
+if ( ! function_exists( 'rma_ceviri_hreflang_temeli' ) ) {
+	function rma_ceviri_hreflang_temeli() {
+		$url       = rma_ceviri_mevcut_url();
+		$gecerli   = isset( $GLOBALS['wp']->public_query_vars ) ? (array) $GLOBALS['wp']->public_query_vars : array();
+		$gecerli   = array_diff( $gecerli, array( 'lang' ) );
+		$parametre = array();
+		wp_parse_str( (string) wp_parse_url( $url, PHP_URL_QUERY ), $parametre );
+
+		return remove_query_arg( array_diff( array_map( 'strval', array_keys( $parametre ) ), $gecerli ), $url );
+	}
+}
+
 add_action( 'wp_head', 'rma_ceviri_hreflang_etiketleri', 2 );
 /**
  * Arama motorlarına dil alternatiflerini bildir.
@@ -229,7 +259,7 @@ if ( ! function_exists( 'rma_ceviri_hreflang_etiketleri' ) ) {
 			return;
 		}
 
-		$temel = remove_query_arg( 'lang', rma_ceviri_mevcut_url() );
+		$temel = rma_ceviri_hreflang_temeli();
 
 		foreach ( rma_ceviri_aktif_diller() as $kod ) {
 			printf(

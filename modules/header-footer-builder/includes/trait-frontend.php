@@ -111,6 +111,30 @@ trait QRMS_HFB_Frontend {
 	}
 
 	/**
+	 * Hello'da zemin seçilmemişse ve menü paleti koyuysa <body>'ye 'hfb-koyu-zemin' ekler.
+	 *
+	 * Hello'nun beyazı bir tercih değildir; çağrı çubuklu sayfa menüyle aynı tonda
+	 * kalır (bkz. frontend.css). "Sayfa Arka Planı" seçiliyse o geçerlidir.
+	 *
+	 * @param string[] $siniflar Gövde sınıfları.
+	 * @return string[]
+	 */
+	public function koyu_zemin_sinifi( $siniflar ) {
+		if ( 'hello-elementor' !== get_template() || 'ana' === QRMS_Ana_Sayfa::mod() || ! QRMS_Ana_Sayfa::modul_yuklu( 'restoran-menu' ) ) {
+			return $siniflar;
+		}
+
+		$renk  = get_option( 'rma_color_settings', array() );
+		$zemin = is_array( $renk ) && ! empty( $renk['bg'] ) ? sanitize_hex_color( $renk['bg'] ) : '';
+
+		if ( empty( $renk['page_bg'] ) && '#f5f0e8' === QRMS_Ana_Sayfa::yazi_rengi( $zemin ? $zemin : '#0a0a0a' ) ) {
+			$siniflar[] = 'hfb-koyu-zemin';
+		}
+
+		return $siniflar;
+	}
+
+	/**
 	 * Kayıtlı tema tercihini ilk boyamadan önce uygular.
 	 *
 	 * @return void

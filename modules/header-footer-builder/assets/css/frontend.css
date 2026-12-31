@@ -1503,18 +1503,33 @@ body.hfb-scroll-locked {
 /*
  * Sabit çubuk için scroll payı <body>'ye değil .hfb-footer'a yazılır;
  * footer zaten koyu zemin taşıdığı için mobilde altta beyaz sızıntı olmaz.
- * iOS rubber-band / overscroll için html+body rengi footer ink ile eşlenir.
+ *
+ * iOS rubber-band / overscroll tuvali <html> rengidir: çubuk varken footer ink ile
+ * eşlenir. <body> yalnız zemin zaten koyuysa ink olur; açık zeminli sayfa siyaha
+ * dönmez. Zemini frontend.js ölçer (data-qrms-eff); renk ölçümden önce boyansaydı
+ * ölçüm hep koyu çıkardı.
  */
 body:not(.wp-admin) .hfb-footer-wrap:has(.hfb-footer__call-wrap .qmo-cagri-bar) .hfb-footer,
 body:not(.wp-admin) .hfb-footer-wrap:has(.hfb-footer__call-wrap .hfb-footer__call--warn) .hfb-footer {
   padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px));
 }
 
-html:has(.hfb-footer__call-wrap .qmo-cagri-bar):not(.wp-admin),
-html:has(.hfb-footer__call-wrap .hfb-footer__call--warn):not(.wp-admin),
-body:has(.hfb-footer__call-wrap .qmo-cagri-bar):not(.wp-admin),
-body:has(.hfb-footer__call-wrap .hfb-footer__call--warn):not(.wp-admin) {
+html[data-qrms-eff]:has(body:not(.wp-admin) .hfb-footer__call-wrap .qmo-cagri-bar),
+html[data-qrms-eff]:has(body:not(.wp-admin) .hfb-footer__call-wrap .hfb-footer__call--warn),
+html[data-qrms-eff="dark"] body:has(.hfb-footer__call-wrap .qmo-cagri-bar):not(.wp-admin),
+html[data-qrms-eff="dark"] body:has(.hfb-footer__call-wrap .hfb-footer__call--warn):not(.wp-admin) {
   background-color: var(--hfb-ink, #0a0a0c);
+}
+
+/* Zemini seçilmemiş Hello koyu menü paletini izler. Özgüllük bilerek düşük: Hello'nun
+   body beyazını ezer, Elementor kitinin ve panelin seçtiği zemini ezmez. */
+html body:where(.hfb-koyu-zemin:has(.hfb-footer__call-wrap .qmo-cagri-bar, .hfb-footer__call-wrap .hfb-footer__call--warn)) {
+  background-color: var(--hfb-ink, #0a0a0c);
+}
+
+/* Zemini tanımsız (saydam) temada <html> rengi açık sayfanın içinden görünmesin. */
+:where(html[data-qrms-eff="light"]) :where(body:not(.wp-admin):has(.hfb-footer__call-wrap .qmo-cagri-bar, .hfb-footer__call-wrap .hfb-footer__call--warn)) {
+  background-color: Canvas;
 }
 
 .wp-admin .hfb-footer__call-wrap:has(.qmo-cagri-bar),
@@ -1928,12 +1943,12 @@ body.admin-bar .hfb-header--sticky.hfb-header--fixed {
   }
 }
 
-/* Elementor kiti olmadan temanın koyu gri yazısı koyu zeminde okunmuyor. */
-html[data-qrms-eff="dark"] body.wp-theme-hello-elementor { color: #f5f0e8; }
-html[data-qrms-eff="light"] body.wp-theme-hello-elementor { color: #1d1c19; }
+/* Hello ve QRMS Tema (başka temaya yayılmaz). Elementor kiti olmadan temanın koyu gri yazısı koyu zeminde okunmuyor. */
+html[data-qrms-eff="dark"] body:is(.wp-theme-hello-elementor, .wp-theme-qrms-tema) { color: #f5f0e8; }
+html[data-qrms-eff="light"] body:is(.wp-theme-hello-elementor, .wp-theme-qrms-tema) { color: #1d1c19; }
 
 /* Koyu zemin için yazılmış satır içi renkler açık modda beyaz üstüne beyaz kalmasın. */
-html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content [style*="color:#"]:not([style*="background"]) { color: inherit !important; }
-html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content [style*="border-left"] { border-left-color: currentColor !important; }
-html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content [style*="rgba(255,255,255"] { border-color: rgba(0, 0, 0, .14) !important; }
-html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content tr[style*="background"] { background: rgba(0, 0, 0, .06) !important; }
+html[data-qrms-eff="light"] :is(body.wp-theme-hello-elementor .page-content, body.wp-theme-qrms-tema .entry-content) [style*="color:#"]:not([style*="background"]) { color: inherit !important; }
+html[data-qrms-eff="light"] :is(body.wp-theme-hello-elementor .page-content, body.wp-theme-qrms-tema .entry-content) [style*="border-left"] { border-left-color: currentColor !important; }
+html[data-qrms-eff="light"] :is(body.wp-theme-hello-elementor .page-content, body.wp-theme-qrms-tema .entry-content) [style*="rgba(255,255,255"] { border-color: rgba(0, 0, 0, .14) !important; }
+html[data-qrms-eff="light"] :is(body.wp-theme-hello-elementor .page-content, body.wp-theme-qrms-tema .entry-content) tr[style*="background"] { background: rgba(0, 0, 0, .06) !important; }

@@ -1735,7 +1735,9 @@ qrms_test(
 		qrms_assert_contains( 'position: fixed', $css, 'ekrana sabit' );
 		qrms_assert_contains( "\nbody:not(.wp-admin) .hfb-footer-wrap:has(.hfb-footer__call-wrap .qmo-cagri-bar) .hfb-footer,", $css, 'footer scroll payı body yerine' );
 		qrms_assert_contains( 'padding-bottom: calc(72px + env(safe-area-inset-bottom, 0px))', $css, 'footer scroll payı' );
-		qrms_assert_contains( "\nbody:has(.hfb-footer__call-wrap .qmo-cagri-bar):not(.wp-admin),", $css, 'body ink rengi overscroll' );
+		qrms_assert_contains( "\nhtml[data-qrms-eff]:has(body:not(.wp-admin) .hfb-footer__call-wrap .qmo-cagri-bar),", $css, 'html ink rengi overscroll' );
+		qrms_assert_contains( "\nhtml[data-qrms-eff=\"dark\"] body:has(.hfb-footer__call-wrap .qmo-cagri-bar):not(.wp-admin),", $css, 'body yalnız koyu zeminde ink' );
+		qrms_assert_true( false === strpos( $css, "\nbody:has(.hfb-footer__call-wrap" ), 'body koşulsuz boyanmaz' );
 		qrms_assert_contains( "\n.wp-admin .hfb-footer__call-wrap:has(.qmo-cagri-bar),", $css, 'admin önizlemesi akışta kalır' );
 		qrms_assert_contains( 'border-radius: var(--hfb-btn-radius', $css, 'sticky CTA köşe admin değişkeni' );
 		qrms_assert_contains( 'hfb-footer__call-btn--primary', $css, 'V3 primary CTA' );

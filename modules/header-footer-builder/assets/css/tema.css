@@ -76,17 +76,17 @@
 }
 
 /* Açık tema: topuz sola, güneş ikonu. */
-html[data-qrms-eff="light"] .hfb-tema-switch__iz {
+.hfb-tema-switch[aria-checked="false"] .hfb-tema-switch__iz {
   background: #efe9dc;
   border-color: #d8cfbd;
 }
-html[data-qrms-eff="light"] .hfb-tema-switch__top {
+.hfb-tema-switch[aria-checked="false"] .hfb-tema-switch__top {
   background: #ffffff;
   color: #a9822b;
   transform: translateX(0);
 }
-html[data-qrms-eff="light"] .hfb-tema-switch__ay { display: none; }
-html[data-qrms-eff="light"] .hfb-tema-switch__gunes { display: block; }
+.hfb-tema-switch[aria-checked="false"] .hfb-tema-switch__ay { display: none; }
+.hfb-tema-switch[aria-checked="false"] .hfb-tema-switch__gunes { display: block; }
 
 @container hfb-header (max-width: 768px) {
   /* Logo tam ortada kalsın: iki yan sütun eşit genişlikte. */

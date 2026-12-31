@@ -472,12 +472,15 @@
    Sitenin kendi teması (koyu ya da açık) hiçbir öznitelik yokken geçerlidir ve
    açılışta zemin parlaklığından belirlenir. Tercih localStorage'da "light" |
    "dark" olarak tutulur; <head> betiği ilk boyamadan önce uygular. Tercih sitenin
-   kendi temasıyla aynıysa öznitelik kaldırılır (kayıtlı renk ayarları aynen geçerli). */
+   kendi temasıyla aynıysa öznitelik kaldırılır (kayıtlı renk ayarları aynen geçerli).
+   Menü paleti ile sayfa zemini farklı olabilir (beyaz sayfada koyu menü): anahtar
+   menüyü izler, sayfadaki yazılar için data-qrms-eff sayfa zeminini bildirir. */
 (function () {
   'use strict';
   var KEY = 'qrms_tema';
   var html = document.documentElement;
   var native = 'dark';
+  var zemin = 'dark';
 
   function parseRgb(c) {
     var m = String(c || '').match(/[\d.]+/g);
@@ -489,24 +492,28 @@
     return 0.2126 * f(c.r) + 0.7152 * f(c.g) + 0.0722 * f(c.b);
   }
 
-  /* Sitenin kendi zemini: önce menü zemin belirteci, sonra body/html. */
+  function ton(renk) {
+    return renk && renk.a >= 0.5 ? (parlaklik(renk) < 0.3 ? 'dark' : 'light') : '';
+  }
+
+  /* zemin: sayfanın gerçek zemini. native: önce menü zemin belirteci, yoksa zemin. */
   function dogalTema() {
     var onceki = html.getAttribute('data-qrms-tema');
     html.removeAttribute('data-qrms-tema');
-    var renk = null;
+    var menu = '';
     var v = getComputedStyle(html).getPropertyValue('--rma-bg').trim();
     if (v) {
       var probe = document.createElement('i');
       probe.style.cssText = 'position:absolute;width:0;height:0;background:' + v;
       document.body.appendChild(probe);
-      renk = parseRgb(getComputedStyle(probe).backgroundColor);
+      menu = ton(parseRgb(getComputedStyle(probe).backgroundColor));
       document.body.removeChild(probe);
     }
-    if (!renk || renk.a < 0.5) { renk = parseRgb(getComputedStyle(document.body).backgroundColor); }
-    if (!renk || renk.a < 0.5) { renk = parseRgb(getComputedStyle(html).backgroundColor); }
+    zemin = ton(parseRgb(getComputedStyle(document.body).backgroundColor))
+      || ton(parseRgb(getComputedStyle(html).backgroundColor))
+      || 'light';
+    native = menu || zemin;
     if (onceki) { html.setAttribute('data-qrms-tema', onceki); }
-    if (!renk || renk.a < 0.5) { return 'light'; }
-    return parlaklik(renk) < 0.3 ? 'dark' : 'light';
   }
 
   function etkin() {
@@ -515,7 +522,7 @@
 
   function guncelle() {
     var m = etkin();
-    html.setAttribute('data-qrms-eff', m);
+    html.setAttribute('data-qrms-eff', html.getAttribute('data-qrms-tema') || zemin);
     var btns = document.querySelectorAll('.hfb-tema-switch');
     for (var i = 0; i < btns.length; i++) {
       btns[i].setAttribute('aria-checked', m === 'dark' ? 'true' : 'false');
@@ -523,7 +530,7 @@
   }
 
   function uygula(mod) {
-    if (mod === native) {
+    if (!mod || (mod === native && mod === zemin)) {
       html.removeAttribute('data-qrms-tema');
     } else {
       html.setAttribute('data-qrms-tema', mod);
@@ -532,13 +539,13 @@
   }
 
   function baslat() {
-    native = dogalTema();
+    dogalTema();
     var kayit = null;
     try { kayit = localStorage.getItem(KEY); } catch (err) {}
     if (kayit === 'light' || kayit === 'dark') {
       uygula(kayit);
     } else {
-      uygula(native);
+      uygula('');
     }
   }
 

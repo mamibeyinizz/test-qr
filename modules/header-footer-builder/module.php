@@ -60,15 +60,23 @@ function qrms_hfb_sayfa_basligi( $goster ) {
 /**
  * Header/footer bu istekte eklenti tarafından mı basılacak?
  *
- * Yalnız kendi header'ı kapatılabilen temada (Hello) devreye girer; aksi halde
- * sayfada iki header olur. Ana sayfa şablonları parçaları kendileri basar, kısa
- * kod taşıyan sayfa ve Ultimate Addons'ın bastığı parça atlanır.
+ * Yalnız kendi header'ı kapatılabilen temada devreye girer; aksi halde sayfada
+ * iki header olur. Varsayılan yalnız Hello'dur. Ana sayfa şablonları parçaları
+ * kendileri basar, kısa kod taşıyan sayfa ve Ultimate Addons'ın bastığı parça atlanır.
  *
  * @param string $parca 'header' ya da 'footer'.
  * @return bool
  */
 function qrms_hfb_otomatik( $parca ) {
-	$uygun = 'hello-elementor' === get_template()
+	/**
+	 * Etkin tema, header/footer'ını eklentiye bırakabiliyor mu?
+	 *
+	 * Yalnız tema koşulunu değiştirir; diğer koşullar yine aranır.
+	 *
+	 * @param bool   $uygun Varsayılan: üst tema hello-elementor.
+	 * @param string $parca 'header' ya da 'footer'.
+	 */
+	$uygun = apply_filters( 'qrms_hfb_tema_uygun', 'hello-elementor' === get_template(), $parca )
 		&& ! is_admin()
 		&& ( ! class_exists( 'QRMS_Ana_Sayfa' ) || '' === QRMS_Ana_Sayfa::mod() )
 		&& ! ( function_exists( 'hfe_' . $parca . '_enabled' ) && call_user_func( 'hfe_' . $parca . '_enabled' ) );

@@ -479,6 +479,7 @@ class QRMS_Header_Footer_Builder {
 		// küçük stil + tek satırlık betik her ön yüz sayfasında head'e girer.
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_tema_assets' ), 20 );
 		add_action( 'wp_head', array( $this, 'print_tema_head_script' ), 2 );
+		add_filter( 'body_class', array( $this, 'koyu_zemin_sinifi' ) );
 		add_filter( 'wp_resource_hints', array( $this, 'font_resource_hints' ), 10, 2 );
 
 		if ( ! is_admin() ) {
