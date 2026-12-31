@@ -557,8 +557,8 @@ JS;
 		foreach ( $this->nav_css_vars( $s ) as $var => $val ) {
 			$nav_vars .= "\t{$var}:{$val};\n";
 		}
-		$nav_css  = $this->nav_css();
-		$acik_mod = $this->acik_mod_css( $s );
+		$nav_css   = $this->nav_css();
+		$okunurluk = $this->okunurluk_css( $s );
 
 		return <<<CSS
 .qrmgm-gallery{
@@ -677,37 +677,54 @@ JS;
 @media(prefers-reduced-motion:reduce){
 	.qrmgm-gallery.qrmgm-js .qrmgm-item{opacity:1;transform:none;transition:none}
 }
-{$acik_mod}
+{$okunurluk}
 CSS;
 	}
 
 	/**
-	 * Açık modda krem zeminde okunmayan panel renklerini ezer.
+	 * Bulunduğu zeminde (açık ya da koyu) okunmayan kayıtlı renkleri ezer.
 	 *
-	 * Okunan renkler için kural basılmaz; koyu zeminde hiçbir şey değişmez.
+	 * Okunan renkler için kural basılmaz, kayıtlı ayar aynen geçerli kalır.
 	 *
 	 * @param array $s Ayarlar.
 	 * @return string
 	 */
-	private function acik_mod_css( array $s ): string {
-		$zemin = '#f6f3ec'; // tema.css --qrms-t-bg (açık).
-		$vars  = '';
+	private function okunurluk_css( array $s ): string {
+		// tema.css --qrms-t-bg / -text / -muted değerleri.
+		$modlar = array(
+			'light' => array( '#f6f3ec', '#1c1a16', '#6a645a' ),
+			'dark'  => array( '#0a0a0a', '#f5f0e8', '#9a958c' ),
+		);
+		$css    = '';
 
-		// Başlık büyük yazıdır (3:1), açıklama normal (4.5:1).
-		if ( $this->kontrast( (string) $s['title_color'], $zemin ) < 3 ) {
-			$vars .= '--qrmgm-title-color:#1c1a16;';
-		}
-		if ( $this->kontrast( (string) $s['desc_color'], $zemin ) < 4.5 ) {
-			$vars .= '--qrmgm-desc-color:#6a645a;';
+		foreach ( $modlar as $mod => list( $zemin, $yazi, $soluk ) ) {
+			$vars = '';
+
+			// Başlık büyük yazıdır (3:1), açıklama normal (4.5:1).
+			if ( $this->kontrast( (string) $s['title_color'], $zemin ) < 3 ) {
+				$vars .= "--qrmgm-title-color:{$yazi};";
+			}
+			if ( $this->kontrast( (string) $s['desc_color'], $zemin ) < 4.5 ) {
+				$vars .= "--qrmgm-desc-color:{$soluk};";
+			}
+
+			// Yarı saydam çubuk zemine karışınca okunmuyorsa seçilen rengi opak basılır;
+			// yazı kendi çubuk renginde de okunmuyorsa o da değişir.
+			$karisim = $this->renk_karistir( (string) $s['nav_bg'], $zemin, (int) $s['nav_bg_opacity'] / 100 );
+			if ( $this->kontrast( (string) $s['nav_text'], $karisim ) < 4.5 ) {
+				$vars .= '--qrmgm-nav-bg:' . $this->nav_rgba( (string) $s['nav_bg'], 100 ) . ';';
+				if ( $this->kontrast( (string) $s['nav_text'], (string) $s['nav_bg'] ) < 4.5 ) {
+					$koyu  = $this->kontrast( '#1c1a16', (string) $s['nav_bg'] ) > $this->kontrast( '#f5f0e8', (string) $s['nav_bg'] );
+					$vars .= '--qrmgm-nav-text:' . ( $koyu ? '#1c1a16' : '#f5f0e8' ) . ';';
+				}
+			}
+
+			if ( '' !== $vars ) {
+				$css .= "html[data-qrms-eff=\"{$mod}\"] .qrmgm-gallery,html[data-qrms-tema=\"{$mod}\"] .qrmgm-gallery{{$vars}}\n";
+			}
 		}
 
-		// Yarı saydam koyu filtre çubuğu krem üstünde griye döner: seçilen zemin rengi opak basılır.
-		$saydam = $this->renk_karistir( (string) $s['nav_bg'], $zemin, (int) $s['nav_bg_opacity'] / 100 );
-		if ( $this->kontrast( (string) $s['nav_text'], $saydam ) < 4.5 ) {
-			$vars .= '--qrmgm-nav-bg:' . $this->nav_rgba( (string) $s['nav_bg'], 100 ) . ';';
-		}
-
-		return '' === $vars ? '' : 'html[data-qrms-eff="light"] .qrmgm-gallery,html[data-qrms-tema="light"] .qrmgm-gallery{' . $vars . '}';
+		return $css;
 	}
 
 	/**
