@@ -17,6 +17,8 @@ defined( 'ABSPATH' ) || exit;
  * @return void
  */
 function qrms_module_header_footer_builder_init() {
+	// hfb-frontend 'qmo-floating-layers'a bağımlı; kaydı ortak.php'siz de gelmeli.
+	require_once dirname( __DIR__ ) . '/_qmo-ortak/assets.php';
 	require_once __DIR__ . '/includes/class-header-footer-builder.php';
 	require_once __DIR__ . '/includes/class-iletisim-sayfasi.php';
 

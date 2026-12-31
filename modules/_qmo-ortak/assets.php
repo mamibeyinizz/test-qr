@@ -89,7 +89,8 @@ add_action( 'wp_enqueue_scripts', 'qmo_icerikten_yukle', 6 );
  */
 if ( ! function_exists( 'qmo_icerikten_yukle' ) ) {
 	function qmo_icerikten_yukle() {
-		if ( ! is_singular() ) {
+		// helpers.php'siz yüklendiyse (restoran-menu / header-footer tek başına) oturum yoktur.
+		if ( ! is_singular() || ! function_exists( 'qmo_oturum' ) ) {
 			return;
 		}
 

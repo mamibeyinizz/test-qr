@@ -75,6 +75,7 @@ require_once __DIR__ . '/test-ajax-403-status.php';
 require_once __DIR__ . '/test-vitrin-temizlik.php';
 require_once __DIR__ . '/test-garson-hesap-ux.php';
 require_once __DIR__ . '/test-floating-layers.php';
+require_once __DIR__ . '/test-tek-modul-varlik.php';
 require_once __DIR__ . '/test-restoran-menu-mobile.php';
 require_once __DIR__ . '/test-onbellek-dayaniklilik.php';
 require_once __DIR__ . '/test-ceviri-kapsam.php';

@@ -40,6 +40,8 @@ defined( 'ABSPATH' ) || exit;
  * @return void
  */
 function qrms_module_restoran_menu_init() {
+	// rma-style 'qmo-floating-layers'a bağımlı; kaydı ortak.php'siz de gelmeli.
+	require_once dirname( __DIR__ ) . '/_qmo-ortak/assets.php';
 	require_once __DIR__ . '/qr-menu.php';
 
 	// Kısa kod rehberine bildirim. add_shortcode() çağrıları dosya kapsamında
