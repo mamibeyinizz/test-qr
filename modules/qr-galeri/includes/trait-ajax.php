@@ -42,7 +42,7 @@ trait QRMGM_Ajax_Trait {
 	 * Eski yüklemelerin eksik kart boyutunu yönetim isteklerinde parça parça üretir.
 	 */
 	public function kart_boyutu_uret(): void {
-		$son = (int) get_option( 'qrmgm_kart_son2', 0 );
+		$son = (int) get_option( 'qrmgm_kart_son3', 0 );
 		if ( $son < 0 || wp_doing_ajax() || ! current_user_can( 'upload_files' ) ) {
 			return;
 		}
@@ -53,7 +53,7 @@ trait QRMGM_Ajax_Trait {
 		);
 
 		if ( ! $idler ) {
-			update_option( 'qrmgm_kart_son2', -1, false );
+			update_option( 'qrmgm_kart_son3', -1, false );
 			$this->bump_cache_version();
 			return;
 		}
@@ -61,28 +61,27 @@ trait QRMGM_Ajax_Trait {
 		require_once ABSPATH . 'wp-admin/includes/image.php';
 		foreach ( $idler as $id ) {
 			// Kesinti olursa aynı görselde takılıp kalmasın: önce ilerle.
-			update_option( 'qrmgm_kart_son2', (int) $id, false );
+			update_option( 'qrmgm_kart_son3', (int) $id, false );
 			$this->webp_kart_uret( (int) get_post_meta( (int) $id, '_qrmgm_attachment_id', true ) );
 		}
 	}
 
 	/**
-	 * Eksik alt boyutları üretir. WebP kaynağın kopyası PNG çıkmaz: kayıtlı türü
-	 * PNG kalmış görsellerde küçük kopya orijinalden büyük oluyordu.
+	 * Eksik alt boyutları üretir. PNG yüklenen fotoğrafların küçük kopyası da PNG
+	 * olunca orijinalin WebP'sinden büyük çıkıyordu: kart boyutu WebP yazılır.
 	 */
 	private function webp_kart_uret( int $ek_id ): void {
-		$dosya = (string) get_attached_file( $ek_id );
-		$webp  = '.webp' === strtolower( substr( $dosya, -5 ) );
 		$zorla = static function ( $formatlar ) {
 			$formatlar['image/png'] = 'image/webp';
 			return $formatlar;
 		};
+		$webp  = wp_image_editor_supports( array( 'mime_type' => 'image/webp' ) );
 
 		if ( $webp ) {
 			$meta = wp_get_attachment_metadata( $ek_id );
 			$kart = $meta['sizes']['qrmgm-kart'] ?? null;
 			if ( $kart && 'image/png' === ( $kart['mime-type'] ?? '' ) ) {
-				wp_delete_file( path_join( dirname( $dosya ), wp_basename( $kart['file'] ) ) );
+				wp_delete_file( path_join( dirname( (string) get_attached_file( $ek_id ) ), wp_basename( $kart['file'] ) ) );
 				unset( $meta['sizes']['qrmgm-kart'] );
 				wp_update_attachment_metadata( $ek_id, $meta );
 			}
