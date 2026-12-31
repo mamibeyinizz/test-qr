@@ -41,6 +41,8 @@ final class QRMenu_Gallery_Manager {
 		register_deactivation_hook( QRMGM_FILE, [ $this, 'deactivate' ] );
 
 		add_action( 'init', [ $this, 'register_post_types' ] );
+		add_image_size( 'qrmgm-kart', 480, 0 );
+		add_action( 'admin_init', [ $this, 'kart_boyutu_uret' ] );
 		// Öncelik 20: QRMS_Admin::register_menu() öncelik 10'da çalışır, yani
 		// "Fotoğraf Galerisi" satırı biz eklerken $submenu'de hazırdır.
 		add_action( 'admin_menu', [ $this, 'register_admin_menu' ], 20 );

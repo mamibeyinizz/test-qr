@@ -481,6 +481,15 @@ final class QRMS_Sayfalar {
 			'post_title'  => $baslik,
 		);
 		if ( $id ) {
+			// Menü adı değiştiyse, elle farklı adlandırılmamış menü öğeleri de güncellenir.
+			$eski = (string) get_post_field( 'post_title', $id );
+			if ( $eski !== $baslik ) {
+				foreach ( wp_get_associated_nav_menu_items( $id, 'post_type', 'page' ) as $oge ) {
+					if ( (string) get_post_field( 'post_title', $oge ) === $eski ) {
+						wp_update_post( array( 'ID' => (int) $oge, 'post_title' => $baslik ) );
+					}
+				}
+			}
 			$veri['ID'] = $id;
 			$mevcut     = (string) get_post_field( 'post_content', $id );
 			if ( ! has_shortcode( $mevcut, self::SHORTCODE ) ) {

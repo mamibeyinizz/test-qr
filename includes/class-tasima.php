@@ -82,7 +82,10 @@ class QRMS_Tasima {
 	const EK_META = array( '_thumbnail_id', '_qmo_banner_gorsel_id', '_qrmgm_attachment_id' );
 
 	/** Görsel kimliği taşıyan ayar alanları (iç içe dizilerde de aranır). */
-	const EK_ALAN = array( 'logo', 'bg_image', 'bg_image_wide', 'arkaplan_gorsel', 'gorsel_id' );
+	const EK_ALAN = array( 'logo', 'bg_image', 'bg_image_wide', 'arkaplan_gorsel', 'gorsel_id', 'kapak', 'hikaye_gorsel', 'foto' );
+
+	/** Virgülle ayrılmış görsel kimliği listesi taşıyan ayar alanları. */
+	const EK_LISTE_ALAN = array( 'fotolar' );
 
 	/** Gezinme menüsü (nav_menu) kimliği taşıyan ayar alanları. */
 	const MENU_ALAN = array( 'menu_id' );
@@ -452,6 +455,17 @@ class QRMS_Tasima {
 				continue;
 			}
 
+			if ( in_array( $anahtar, self::EK_LISTE_ALAN, true ) && is_string( $v ) ) {
+				$yeni = array();
+				foreach ( explode( ',', $v ) as $id ) {
+					if ( isset( $harita['ek'][ (int) $id ] ) ) {
+						$yeni[] = $harita['ek'][ (int) $id ];
+					}
+				}
+				$deger[ $anahtar ] = implode( ',', $yeni );
+				continue;
+			}
+
 			if ( ! is_int( $anahtar ) && is_numeric( $v ) && (int) $v > 0 ) {
 				$id = (int) $v;
 				if ( in_array( $anahtar, self::EK_ALAN, true ) ) {
@@ -767,6 +781,8 @@ class QRMS_Tasima {
 						$gez( $x );
 					} elseif ( ! is_int( $k ) && in_array( $k, $ek_alan, true ) && is_numeric( $x ) ) {
 						$id_ekle( $x );
+					} elseif ( in_array( $k, self::EK_LISTE_ALAN, true ) && is_string( $x ) ) {
+						array_map( $id_ekle, array_filter( explode( ',', $x ) ) );
 					}
 				}
 			}

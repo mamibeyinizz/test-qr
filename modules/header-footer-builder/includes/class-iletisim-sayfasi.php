@@ -166,7 +166,7 @@ final class QRMS_Iletisim_Sayfasi {
 	 * @return string[]
 	 */
 	public static function catalog_strings() {
-		return array( 'Telefon', 'WhatsApp', 'E-posta', 'Adres', 'Ara', 'WhatsApp\'tan yaz', 'Yol tarifi al', 'Harita' );
+		return array( 'Telefon', 'WhatsApp', 'E-posta', 'Adres', 'Ara', 'WhatsApp\'tan yaz', 'Yol tarifi al', 'Harita', 'Haritayı göster' );
 	}
 
 	/**
@@ -303,7 +303,14 @@ final class QRMS_Iletisim_Sayfasi {
 		$map = '';
 		if ( ! empty( $o['map_embed'] ) && '' !== $query ) {
 			$src = 'https://www.google.com/maps?q=' . rawurlencode( $query ) . '&z=16&output=embed';
-			$map = '<div class="qrms-il__map"><iframe src="' . esc_url( $src ) . '" title="' . esc_attr( self::t( 'Harita' ) ) . '" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>';
+			// Google Haritalar yüzlerce KB betik indirir: yalnız ziyaretçi isterse yüklenir.
+			$map = '<div class="qrms-il__map"><button type="button" class="qrms-il__harita" data-src="' . esc_url( $src ) . '" data-title="' . esc_attr( self::t( 'Harita' ) ) . '">'
+				. self::icon( 'pin' ) . '<span>' . esc_html( self::t( 'Haritayı göster' ) ) . '</span></button></div>';
+			static $harita_eklendi = false;
+			if ( ! $harita_eklendi ) {
+				$harita_eklendi = true;
+				add_action( 'wp_footer', array( __CLASS__, 'harita_betigi' ), 30 );
+			}
 		}
 
 		if ( '' === $rows && '' === $buttons && '' === $map ) {
@@ -336,6 +343,15 @@ final class QRMS_Iletisim_Sayfasi {
 		$html .= $map . '</div></section>';
 
 		return $html;
+	}
+
+	/**
+	 * Düğmeye basılınca harita çerçevesini kurar.
+	 *
+	 * @return void
+	 */
+	public static function harita_betigi() {
+		echo "<script>document.addEventListener('click',function(e){var b=e.target.closest('.qrms-il__harita');if(!b)return;var f=document.createElement('iframe');f.src=b.dataset.src;f.title=b.dataset.title;f.referrerPolicy='no-referrer-when-downgrade';f.allowFullscreen=true;b.replaceWith(f);});</script>";
 	}
 
 	/**
@@ -374,6 +390,9 @@ final class QRMS_Iletisim_Sayfasi {
 			. '.qrms-il__btn:focus-visible,.qrms-il__row:focus-visible{outline:3px solid #c9a84c;outline-offset:2px}'
 			. '.qrms-il__map{border:1px solid rgba(127,127,127,.22);border-radius:20px;height:240px;overflow:hidden}'
 			. '.qrms-il__map iframe{border:0;display:block;height:100%;width:100%}'
+			. '.qrms-il .qrms-il__harita{align-items:center;background:rgba(127,127,127,.09);border:0;border-radius:0;color:inherit;cursor:pointer;display:flex;flex-direction:column;font-size:15px;font-weight:700;gap:10px;height:100%;justify-content:center;width:100%}'
+			. '.qrms-il__harita .qrms-il__ic{color:#c9a84c;height:32px;width:32px}'
+			. '.qrms-il__harita:focus-visible{outline:3px solid #c9a84c;outline-offset:-3px}'
 			. '.qrms-il__empty{opacity:.8}'
 			. '@container (min-width:720px){.qrms-il__grid--2{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}.qrms-il__grid--2 .qrms-il__map{height:100%;min-height:320px}.qrms-il__grid--2 .qrms-il__list{display:flex;flex:1;flex-direction:column;justify-content:space-evenly}}'
 			. '@container (max-width:420px){.qrms-il__card{padding-left:12px;padding-right:12px}.qrms-il .qrms-il__row{gap:10px}.qrms-il__chip{height:36px;width:36px}.qrms-il__val{font-size:14px}}'

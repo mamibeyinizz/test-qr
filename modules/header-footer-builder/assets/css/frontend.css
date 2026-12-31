@@ -1931,3 +1931,9 @@ body.admin-bar .hfb-header--sticky.hfb-header--fixed {
 /* Elementor kiti olmadan temanın koyu gri yazısı koyu zeminde okunmuyor. */
 html[data-qrms-eff="dark"] body.wp-theme-hello-elementor { color: #f5f0e8; }
 html[data-qrms-eff="light"] body.wp-theme-hello-elementor { color: #1d1c19; }
+
+/* Koyu zemin için yazılmış satır içi renkler açık modda beyaz üstüne beyaz kalmasın. */
+html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content [style*="color:#"]:not([style*="background"]) { color: inherit !important; }
+html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content [style*="border-left"] { border-left-color: currentColor !important; }
+html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content [style*="rgba(255,255,255"] { border-color: rgba(0, 0, 0, .14) !important; }
+html[data-qrms-eff="light"] body.wp-theme-hello-elementor .page-content tr[style*="background"] { background: rgba(0, 0, 0, .06) !important; }

@@ -38,6 +38,34 @@ trait QRMGM_Ajax_Trait {
 		return (int) get_option( 'qrmgm_cache_version', 1 );
 	}
 
+	/**
+	 * Eski yüklemelerin eksik kart boyutunu yönetim isteklerinde parça parça üretir.
+	 */
+	public function kart_boyutu_uret(): void {
+		$son = (int) get_option( 'qrmgm_kart_son', 0 );
+		if ( $son < 0 || wp_doing_ajax() || ! current_user_can( 'upload_files' ) ) {
+			return;
+		}
+
+		global $wpdb;
+		$idler = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery
+			$wpdb->prepare( "SELECT post_id FROM {$wpdb->postmeta} WHERE meta_key = '_qrmgm_attachment_id' AND post_id > %d ORDER BY post_id LIMIT 5", $son )
+		);
+
+		if ( ! $idler ) {
+			update_option( 'qrmgm_kart_son', -1, false );
+			$this->bump_cache_version();
+			return;
+		}
+
+		require_once ABSPATH . 'wp-admin/includes/image.php';
+		foreach ( $idler as $id ) {
+			// Kesinti olursa aynı görselde takılıp kalmasın: önce ilerle.
+			update_option( 'qrmgm_kart_son', (int) $id, false );
+			wp_update_image_subsizes( (int) get_post_meta( (int) $id, '_qrmgm_attachment_id', true ) );
+		}
+	}
+
 	private function bump_cache_version(): void {
 		update_option( 'qrmgm_cache_version', $this->cache_version() + 1, false );
 	}

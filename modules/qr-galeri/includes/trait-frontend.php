@@ -108,7 +108,7 @@ trait QRMGM_Frontend_Trait {
 		$dil       = function_exists( 'rma_get_current_lang' ) ? rma_get_current_lang() : 'tr';
 		$surum     = function_exists( 'rma_ceviri_onbellek_surumu' ) ? rma_ceviri_onbellek_surumu() : 0;
 		$cache_key = 'qrmgm_gallery_' . md5( implode( '|', [
-			'v8',
+			'v9',
 			$atts['section'],
 			$columns,
 			$ratio,
@@ -275,7 +275,12 @@ trait QRMGM_Frontend_Trait {
 							$counter++;
 							[ $url, $width, $height ] = $src;
 							$srcset = wp_get_attachment_image_srcset( $att_id, 'large' );
-							$sizes  = $srcset ? wp_get_attachment_image_sizes( $att_id, 'large' ) : '';
+							$sizes  = $srcset ? sprintf(
+								'(max-width:640px) %1$dvw, (max-width:1024px) %2$dvw, %3$dpx',
+								ceil( 100 / max( 1, (int) ( $columns ? $columns : $s['columns_mobile'] ) ) ),
+								ceil( 100 / max( 1, (int) ( $columns ? $columns : $s['columns_tablet'] ) ) ),
+								ceil( 1168 / max( 1, (int) ( $columns ? $columns : $s['columns_desktop'] ) ) )
+							) : '';
 
 							// PERFORMANS: yalnızca ilk kart LCP adayıdır ve hemen
 							// yüklenir; sonraki tüm görseller (ayar açıksa) lazy-load.
@@ -295,7 +300,7 @@ trait QRMGM_Frontend_Trait {
 								   <?php if ( '' !== $caption ) : ?>data-caption="<?php echo esc_attr( $caption ); ?>"<?php endif; ?>
 								   data-download="<?php echo esc_url( $full[0] ?? $url ); ?>"
 								   aria-label="<?php echo esc_attr( '' !== $caption ? $caption : $img_alt ); ?>">
-									<?php if ( $webp_url ) : ?>
+									<?php if ( $webp_url && ! $srcset ) : ?>
 										<picture>
 											<source srcset="<?php echo esc_url( $webp_url ); ?>" type="image/webp" />
 											<img src="<?php echo esc_url( $url ); ?>" <?php if ( $srcset ) : ?>srcset="<?php echo esc_attr( $srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>"<?php endif; ?> alt="<?php echo esc_attr( $img_alt ); ?>" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" <?php echo $loading_attr; ?> />
