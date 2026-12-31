@@ -28,6 +28,31 @@ function qrms_module_header_footer_builder_init() {
 	add_filter( 'hello_elementor_header_footer', 'qrms_hfb_tema_parcasi', 20 );
 	add_action( 'wp_body_open', 'qrms_hfb_otomatik_header', 5 );
 	add_action( 'wp_footer', 'qrms_hfb_otomatik_footer', 5 );
+	add_filter( 'hello_elementor_page_title', 'qrms_hfb_sayfa_basligi', 20 );
+}
+
+/**
+ * Kendi başlığını taşıyan sayfalarda temanın ikinci başlığı basılmaz.
+ *
+ * Elementor ile yazılmış sayfaların içeriği başlığını zaten içerir.
+ *
+ * @param bool $goster Tema değeri.
+ * @return bool
+ */
+function qrms_hfb_sayfa_basligi( $goster ) {
+	$post = get_post();
+
+	if ( ! $goster || ! $post || ! is_page() ) {
+		return $goster;
+	}
+
+	foreach ( array( 'qrms_hakkimizda', 'qrms_iletisim', 'qrmenu_gallery' ) as $kod ) {
+		if ( has_shortcode( $post->post_content, $kod ) ) {
+			return false;
+		}
+	}
+
+	return 'builder' !== get_post_meta( $post->ID, '_elementor_edit_mode', true );
 }
 
 /**

@@ -1927,3 +1927,7 @@ body.admin-bar .hfb-header--sticky.hfb-header--fixed {
     top: 46px;
   }
 }
+
+/* Elementor kiti olmadan temanın koyu gri yazısı koyu zeminde okunmuyor. */
+html[data-qrms-eff="dark"] body.wp-theme-hello-elementor { color: #f5f0e8; }
+html[data-qrms-eff="light"] body.wp-theme-hello-elementor { color: #1d1c19; }
