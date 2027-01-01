@@ -3,7 +3,7 @@
  * Plugin Name:       QR Menu Suite
  * Plugin URI:        https://qrmenuofficial.com
  * Description:       Restoranlar için modüler QR menü sistemi. Modüller lisans sunucusundan gelen listeye göre etkinleşir.
- * Version:           1.5.1
+ * Version:           2.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            QR Menu Official
@@ -17,7 +17,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'QRMS_VERSION', '1.5.1' );
+define( 'QRMS_VERSION', '2.0.0' );
 // Test sürümü resmi sürümle aynı klasör adını kullanır; true iken resmi güncelleme bunun üzerine yazamaz.
 define( 'QRMS_TEST_SURUMU', true );
 define( 'QRMS_PLUGIN_FILE', __FILE__ );

@@ -108,7 +108,7 @@ trait QRMGM_Frontend_Trait {
 		$dil       = function_exists( 'rma_get_current_lang' ) ? rma_get_current_lang() : 'tr';
 		$surum     = function_exists( 'rma_ceviri_onbellek_surumu' ) ? rma_ceviri_onbellek_surumu() : 0;
 		$cache_key = 'qrmgm_gallery_' . md5( implode( '|', [
-			'v9',
+			'v10',
 			$atts['section'],
 			$columns,
 			$ratio,
@@ -298,8 +298,7 @@ trait QRMGM_Frontend_Trait {
 								   class="qrmgm-lightbox-trigger"
 								   data-elementor-open-lightbox="no"
 								   <?php if ( '' !== $caption ) : ?>data-caption="<?php echo esc_attr( $caption ); ?>"<?php endif; ?>
-								   data-download="<?php echo esc_url( $full[0] ?? $url ); ?>"
-								   aria-label="<?php echo esc_attr( '' !== $caption ? $caption : $img_alt ); ?>">
+								   data-download="<?php echo esc_url( $full[0] ?? $url ); ?>">
 									<?php if ( $webp_url && ! $srcset ) : ?>
 										<picture>
 											<source srcset="<?php echo esc_url( $webp_url ); ?>" type="image/webp" />
@@ -309,7 +308,8 @@ trait QRMGM_Frontend_Trait {
 										<img src="<?php echo esc_url( $url ); ?>" <?php if ( $srcset ) : ?>srcset="<?php echo esc_attr( $srcset ); ?>" sizes="<?php echo esc_attr( $sizes ); ?>"<?php endif; ?> alt="<?php echo esc_attr( $img_alt ); ?>" width="<?php echo esc_attr( $width ); ?>" height="<?php echo esc_attr( $height ); ?>" <?php echo $loading_attr; ?> />
 									<?php endif; ?>
 									<?php if ( '' !== $caption ) : ?>
-										<figcaption><?php echo esc_html( $caption ); ?></figcaption>
+										<?php // Bağlantının adı alt metnidir; altyazı aynıysa ikinci kez okunmaz. ?>
+										<figcaption<?php echo 0 === strcasecmp( $caption, trim( $img_alt ) ) ? ' aria-hidden="true"' : ''; ?>><?php echo esc_html( $caption ); ?></figcaption>
 									<?php endif; ?>
 								</a>
 							</figure>

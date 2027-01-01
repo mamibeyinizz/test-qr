@@ -80,6 +80,8 @@ require_once __DIR__ . '/test-restoran-menu-mobile.php';
 require_once __DIR__ . '/test-onbellek-dayaniklilik.php';
 require_once __DIR__ . '/test-ceviri-kapsam.php';
 require_once __DIR__ . '/test-galeri-okunurluk.php';
+require_once __DIR__ . '/test-menu-baslik-okunurluk.php';
+require_once __DIR__ . '/test-erisim-etiketleri.php';
 // EN SONDA: QMO_Baglanti sınıfını yükler (önceki dosyalar sınıfsız koşmuş olur).
 require_once __DIR__ . '/test-servis-hesapsiz-mod.php';
 // Faz C1c: test-servis-hesapsiz-mod.php'nin yardımcılarını kullanır (ondan sonra).

@@ -663,6 +663,34 @@ trait RMA_Helpers_Trait {
     }
 
     /**
+     * İki rengin WCAG kontrast oranı.
+     *
+     * @param string $a Renk (#rgb / #rrggbb).
+     * @param string $b Renk.
+     * @return float Renklerden biri hex değilse ("transparent") ölçülemez: 21.
+     */
+    private function renk_kontrasti( $a, $b ) {
+        $isik = [];
+        foreach ( [ $a, $b ] as $renk ) {
+            $hex = ltrim( (string) sanitize_hex_color( $renk ), '#' );
+            if ( 3 === strlen( $hex ) ) {
+                $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+            }
+            if ( 6 !== strlen( $hex ) ) {
+                return 21.0;
+            }
+            $toplam = 0.0;
+            foreach ( [ 0.2126, 0.7152, 0.0722 ] as $i => $agirlik ) {
+                $k       = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
+                $toplam += $agirlik * ( $k <= 0.03928 ? $k / 12.92 : pow( ( $k + 0.055 ) / 1.055, 2.4 ) );
+            }
+            $isik[] = $toplam;
+        }
+
+        return ( max( $isik ) + 0.05 ) / ( min( $isik ) + 0.05 );
+    }
+
+    /**
      * Ürün taban fiyatını (`rma_price`) doğrular — hem ürün ekle/düzenle
      * ekranından (trait-post-types.php) hem CSV toplu içe aktarımdan
      * (trait-import-export.php) TEK bu yardımcı üzerinden geçer.

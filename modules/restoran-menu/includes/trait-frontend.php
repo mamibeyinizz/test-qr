@@ -179,15 +179,20 @@ body.admin-bar .rma-nav-blur { top: 32px !important; }
          * ayarı) aynı öğeyi hedefliyor. CSS tarafında zincir şöyle kuruldu:
          *     color: var(--rma-section-title, var(--rma-heading-color))
          * Bu zincirin çalışabilmesi için --rma-section-title yalnızca
-         * restoran sahibi varsayılandan FARKLI bir değer seçtiyse basılır;
+         * restoran sahibi varsayılandan FARKLI bir değer seçtiyse ya da geçerli
+         * renk menü zemininde okunmuyorsa basılır;
          * aksi halde tanımsız bırakılıp tipografi ayarının yürürlükte kalması
          * sağlanır. (Daha önce token basılıyor ama CSS'te hiç okunmuyordu —
          * yani renk ayarının ön yüzde hiçbir etkisi yoktu.)
          */
         $color_defaults    = $this->get_color_defaults();
-        $section_title_var = ( $c['section_title'] !== $color_defaults['section_title'] )
-            ? "    --rma-section-title:   {$c['section_title']};\n"
-            : '';
+        $section_title     = ( $c['section_title'] !== $color_defaults['section_title'] ) ? $c['section_title'] : '';
+        // Yalnız zemin açılınca varsayılan açık başlık 1,09:1 kalıyordu: geçerli renk
+        // zeminde okunmuyorsa (büyük yazı, 3:1) zemine uygun olanı basılır.
+        if ( $this->renk_kontrasti( $section_title ?: $t['heading_color'], $c['bg'] ) < 3 ) {
+            $section_title = QRMS_Ana_Sayfa::yazi_rengi( $c['bg'] );
+        }
+        $section_title_var = '' !== $section_title ? "    --rma-section-title:   {$section_title};\n" : '';
 
         $css_dynamic = "
 :root {

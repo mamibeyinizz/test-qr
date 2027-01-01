@@ -348,7 +348,7 @@ qrms_test(
 		qrms_assert_contains( 'hfb-social__link--facebook', $kayitli, 'sosyal bağlantı kaydedildi' );
 
 		$footer = $hfb->render_footer( $hfb->get_footer_options() );
-		qrms_assert_contains( '© 2026 Deneme', $footer, 'telif kaydedildi' );
+		qrms_assert_contains( '© ' . wp_date( 'Y' ) . ' Deneme', $footer, 'telif kaydedildi' );
 		qrms_assert_contains( 'bilgi@deneme.test', $footer, 'e-posta kaydedildi' );
 	}
 );
@@ -384,7 +384,7 @@ qrms_test(
 
 		qrms_assert_true( is_array( $yanit ) && ! empty( $yanit['success'] ), 'başarılı yanıt' );
 		qrms_assert_contains( 'Önizleme Marka', $yanit['data']['header'], 'header taze veriyle döndü' );
-		qrms_assert_contains( '© 2026 Önizleme', $yanit['data']['footer'], 'footer taze veriyle döndü' );
+		qrms_assert_contains( '© ' . wp_date( 'Y' ) . ' Önizleme', $yanit['data']['footer'], 'footer taze veriyle döndü' );
 
 		// Önizleme hiçbir şeyi kaydetmez.
 		qrms_assert_same( 'QR MENU', $hfb->get_header_options()['brand_line1'], 'depo değişmedi' );
@@ -1835,7 +1835,7 @@ qrms_test(
 		qrms_assert_contains( 'Hızlı Menü', $yanit['data']['footer'], 'menü başlığı' );
 		qrms_assert_contains( 'Kurumsal', $yanit['data']['footer'], 'ikinci menü başlığı' );
 		qrms_assert_contains( 'Test Sokak 1', $yanit['data']['footer'], 'adres' );
-		qrms_assert_contains( '© 2026 Önizleme', $yanit['data']['footer'], 'telif' );
+		qrms_assert_contains( '© ' . wp_date( 'Y' ) . ' Önizleme', $yanit['data']['footer'], 'telif' );
 	}
 );
 

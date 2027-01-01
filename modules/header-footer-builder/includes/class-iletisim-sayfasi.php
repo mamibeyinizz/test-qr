@@ -166,7 +166,7 @@ final class QRMS_Iletisim_Sayfasi {
 	 * @return string[]
 	 */
 	public static function catalog_strings() {
-		return array( 'Telefon', 'WhatsApp', 'E-posta', 'Adres', 'Ara', 'WhatsApp\'tan yaz', 'Yol tarifi al', 'Harita', 'Haritayı göster' );
+		return array( 'Telefon', 'WhatsApp', 'E-posta', 'Adres', 'Ara', 'WhatsApp\'tan yaz', 'Yol tarifi al', 'Harita', 'Haritayı göster', 'İletişim bilgileri' );
 	}
 
 	/**
@@ -324,7 +324,8 @@ final class QRMS_Iletisim_Sayfasi {
 
 		$intro = trim( (string) $o['intro'] );
 		$html  = self::style();
-		$html .= '<section class="qrms-il">';
+		// Görünmez başlık: sayfa h1'inden footer'ın h3'lerine atlanmasın.
+		$html .= '<section class="qrms-il"><h2 class="qrms-il__gizli">' . esc_html( self::t( 'İletişim bilgileri' ) ) . '</h2>';
 		if ( '' !== $intro ) {
 			$html .= '<p class="qrms-il__intro">' . esc_html( self::t( $intro ) ) . '</p>';
 		}
@@ -369,6 +370,7 @@ final class QRMS_Iletisim_Sayfasi {
 		return '<style id="qrms-il-css">'
 			. '.qrms-il{box-sizing:border-box;container-type:inline-size;margin:0 auto;max-width:1040px;width:100%;padding:8px 0 24px;color:inherit}'
 			. '.qrms-il *{box-sizing:border-box}'
+			. '.qrms-il .qrms-il__gizli{border:0;clip-path:inset(50%);height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;white-space:nowrap;width:1px}'
 			. '.qrms-il__intro{font-size:16px;line-height:1.6;margin:0 0 20px;opacity:.85;text-align:center}'
 			. '.qrms-il__grid{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}'
 			. '.qrms-il__card{background:rgba(127,127,127,.09);border:1px solid rgba(127,127,127,.22);border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;padding:6px 16px 16px}'
