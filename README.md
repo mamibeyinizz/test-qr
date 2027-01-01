@@ -95,6 +95,9 @@ Test: `php tests/guncelleme-test.php` (sahte HTTP).
   Menü: kendi zemininde okunmayan metin (4,5:1, büyük yazıda 3:1 altı) yalnız o yüzeyde okunur renge döner; okunan seçimler ve
   koyu varsayılan aynen kalır (`trait-okunurluk.php`, denetim: `node tests/menu-okunurluk-tarama.mjs`).
   Galeri: görsel bağlantısının adı bir kez okunur. İletişim: karta gizli `h2` eklendi (h1 → h3 atlaması).
+  QR Analiz: Ürünler tablosunda geniş sütun ürün adınındır; masa gruplarında "Pay" bütün grupların toplamına göredir;
+  tekil ziyaretçi masalar arasında toplanmaz ("—"); grup adları okunur biçimde ("Bahçe"), masalar doğal sırada
+  (2, 10'dan önce). Sepet olayları 14 yerine 90 gün saklanır (silinmiş eski kayıtlar geri gelmez).
 - **1.5.1** — Menü listesi artık sayfa HTML'iyle birlikte gelir (betik ya da ikinci istek kopsa da menü görünür; değişmediyse
   tekrar indirilmez). Google Fonts ilk çizimi bekletmez. WhatsApp düğmesi ürün penceresinin üstüne binmez.
 - **1.5.0** — Yeni modül **Paket Sipariş** (masada olmayan müşteri, porsiyon/ekstra dahil, WhatsApp'tan sipariş; lisansta
