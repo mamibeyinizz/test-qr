@@ -312,12 +312,12 @@
 }
 
 .qmo-kombin-new-price {
-    color: #c9a84c;
+    color: var(--rma-kampanya-fiyat, #c9a84c);
     font-weight: 700;
 }
 
 .rma-card-price-group .qmo-kombin-old-price + .qmo-kombin-new-price {
-    color: #c9a84c;
+    color: var(--rma-kampanya-fiyat, #c9a84c);
 }
 
 /* Fiyat kampanyası — üstü çizili eski fiyat + kampanyalı fiyat.
@@ -330,7 +330,7 @@
 }
 
 .rma-price-new {
-    color: #c9a84c;
+    color: var(--rma-kampanya-fiyat, #c9a84c);
     font-weight: 700;
 }
 

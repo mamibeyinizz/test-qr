@@ -23,6 +23,7 @@ if ( ! defined( 'RMA_PLUGIN_URL' ) ) {
 require_once __DIR__ . '/includes/class-filtre.php';
 require_once __DIR__ . '/includes/class-filtre-ikon.php';
 require_once __DIR__ . '/includes/trait-helpers.php';
+require_once __DIR__ . '/includes/trait-okunurluk.php';
 require_once __DIR__ . '/includes/trait-post-types.php';
 require_once __DIR__ . '/includes/trait-admin-columns.php';
 require_once __DIR__ . '/includes/trait-admin-pages.php';
@@ -75,6 +76,7 @@ class Restaurant_Menu_Automation {
     const RMA_CACHE_VERSION_OPTION = 'rma_cache_version';
 
     use RMA_Helpers_Trait;
+    use RMA_Okunurluk_Trait;
     use RMA_Post_Types_Trait;
     use RMA_Admin_Columns_Trait;
     use RMA_Admin_Pages_Trait;

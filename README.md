@@ -92,7 +92,8 @@ Test: `php tests/guncelleme-test.php` (sahte HTTP).
 ## Sürüm notları
 
 - **2.0.0** — Bu depo orijinal eklentiden ayrı numaralanır (`QRMS_TEST_SURUMU` açık kalır: resmi güncelleme üzerine yazamaz).
-  Menü: kategori başlığı rengi menü zemininde okunmuyorsa (3:1 altı) zemine göre koyu/açık basılır, okunan renk aynen kalır.
+  Menü: kendi zemininde okunmayan metin (4,5:1, büyük yazıda 3:1 altı) yalnız o yüzeyde okunur renge döner; okunan seçimler ve
+  koyu varsayılan aynen kalır (`trait-okunurluk.php`, denetim: `node tests/menu-okunurluk-tarama.mjs`).
   Galeri: görsel bağlantısının adı bir kez okunur. İletişim: karta gizli `h2` eklendi (h1 → h3 atlaması).
 - **1.5.1** — Menü listesi artık sayfa HTML'iyle birlikte gelir (betik ya da ikinci istek kopsa da menü görünür; değişmediyse
   tekrar indirilmez). Google Fonts ilk çizimi bekletmez. WhatsApp düğmesi ürün penceresinin üstüne binmez.

@@ -10,7 +10,7 @@
 	--qps-ikinci: var(--rma-desc, #c9c4b8);
 	--qps-cizgi: var(--rma-field-border, var(--rma-border, #3a3a44));
 	--qps-vurgu: var(--rma-accent, #c9a84c);
-	--qps-vurgu-metin: var(--rma-bg, #0a0a0c);
+	--qps-vurgu-metin: var(--rma-vurgu-metin, var(--rma-bg, #0a0a0c));
 	--qps-hata: #e5484d;
 	font-family: var(--rma-font-body, system-ui, sans-serif);
 }
@@ -51,7 +51,7 @@
 /* Ürün modalı bloğu (modal içinde, kök dışında) */
 .qrms-ps-modal {
 	--qps-metin: var(--rma-text, #f4f1ea); --qps-cizgi: var(--rma-field-border, var(--rma-border, #3a3a44));
-	--qps-vurgu: var(--rma-accent, #c9a84c); --qps-vurgu-metin: var(--rma-bg, #0a0a0c); --qps-ikinci: var(--rma-desc, #c9c4b8);
+	--qps-vurgu: var(--rma-accent, #c9a84c); --qps-vurgu-metin: var(--rma-vurgu-metin, var(--rma-bg, #0a0a0c)); --qps-ikinci: var(--rma-desc, #c9c4b8);
 	margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--qps-cizgi);
 }
 .qrms-ps-modal-satir { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }

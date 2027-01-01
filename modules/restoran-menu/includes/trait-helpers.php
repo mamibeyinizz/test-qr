@@ -570,7 +570,7 @@ trait RMA_Helpers_Trait {
             case 'dot':
                 $css = "
 .rma-nav-btn.active {
-    color: var(--rma-nav-active) !important;
+    color: var(--rma-nav-active-yazi, var(--rma-nav-active)) !important;
     border-bottom: none !important;
 }
 .rma-nav-btn.active::after {
@@ -586,7 +586,7 @@ trait RMA_Helpers_Trait {
             case 'none':
                 $css = "
 .rma-nav-btn.active {
-    color: var(--rma-nav-active) !important;
+    color: var(--rma-nav-active-yazi, var(--rma-nav-active)) !important;
     border-bottom: none !important;
 }";
                 break;
@@ -594,7 +594,7 @@ trait RMA_Helpers_Trait {
             default:
                 $css = "
 .rma-nav-btn.active {
-    color: var(--rma-nav-active) !important;
+    color: var(--rma-nav-active-yazi, var(--rma-nav-active)) !important;
     border-bottom: 3px solid var(--rma-nav-active) !important;
     text-shadow: 0 0 14px color-mix(in srgb, var(--rma-nav-active) 55%, transparent);
     font-weight: 600;
@@ -660,34 +660,6 @@ trait RMA_Helpers_Trait {
         $hex = sanitize_hex_color( $deger );
 
         return $hex ? $hex : $varsayilan;
-    }
-
-    /**
-     * İki rengin WCAG kontrast oranı.
-     *
-     * @param string $a Renk (#rgb / #rrggbb).
-     * @param string $b Renk.
-     * @return float Renklerden biri hex değilse ("transparent") ölçülemez: 21.
-     */
-    private function renk_kontrasti( $a, $b ) {
-        $isik = [];
-        foreach ( [ $a, $b ] as $renk ) {
-            $hex = ltrim( (string) sanitize_hex_color( $renk ), '#' );
-            if ( 3 === strlen( $hex ) ) {
-                $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
-            }
-            if ( 6 !== strlen( $hex ) ) {
-                return 21.0;
-            }
-            $toplam = 0.0;
-            foreach ( [ 0.2126, 0.7152, 0.0722 ] as $i => $agirlik ) {
-                $k       = hexdec( substr( $hex, $i * 2, 2 ) ) / 255;
-                $toplam += $agirlik * ( $k <= 0.03928 ? $k / 12.92 : pow( ( $k + 0.055 ) / 1.055, 2.4 ) );
-            }
-            $isik[] = $toplam;
-        }
-
-        return ( max( $isik ) + 0.05 ) / ( min( $isik ) + 0.05 );
     }
 
     /**

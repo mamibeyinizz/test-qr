@@ -26,7 +26,7 @@
 	border: 1px solid rgba(201, 168, 76, 0.55);
 	border-radius: 10px;
 	background: linear-gradient(180deg, rgba(28, 24, 15, 0.6), rgba(14, 12, 8, 0.75));
-	color: #e8d9a8;
+	color: var(--rma-sepet-dugme, #e8d9a8);
 	font: 600 13px/1 "Manrope", sans-serif;
 	cursor: pointer;
 	transition: transform 0.15s ease, background 0.2s ease, color 0.2s ease;
@@ -534,4 +534,4 @@
 .qmo-md .qmo-st button:hover,
 .qmo-md .qmo-st button:focus { background: rgba(201, 168, 76, 0.22); color: var(--qmo-gold2, #e8c766); }
 .qmo-md .qmo-add:not(.qmo-added):hover,
-.qmo-md .qmo-add:not(.qmo-added):focus { background: linear-gradient(180deg, rgba(48, 41, 24, 0.9), rgba(26, 22, 14, 0.95)); color: #e8d9a8; }
+.qmo-md .qmo-add:not(.qmo-added):focus { background: linear-gradient(180deg, rgba(48, 41, 24, 0.9), rgba(26, 22, 14, 0.95)); color: var(--rma-sepet-dugme, #e8d9a8); }
